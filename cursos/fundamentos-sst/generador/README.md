@@ -12,3 +12,9 @@ Requisitos: `npm i pptxgenjs react react-dom react-icons sharp` y las fuentes Mo
 node build_m1.js
 python3 transitions.py Modulo_01_Fundamentos_SST.pptx M1_final.pptx
 ```
+
+## Versión 2 (fotos realistas)
+
+- `img/canva/C1…C9.png`: imágenes referenciales generadas con IA en Canva (se rotulan así en cada diapositiva).
+- `img/wiki/`: fotos históricas de dominio público (Wikimedia Commons): retrato de Ramazzini (grabado, 1717) y fotos de Lewis W. Hine (1908 y 1910).
+- Las ilustraciones vectoriales de `art.js` quedan solo para los diagramas (pirámides, dominó, iceberg).

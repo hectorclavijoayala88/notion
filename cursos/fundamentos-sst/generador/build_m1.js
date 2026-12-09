@@ -12,6 +12,10 @@ const W = 13.333, H = 7.5;
 
 const png = async (svgStr, w) => "data:image/png;base64," + (await sharp(Buffer.from(svgStr), { density: 200 }).resize(w).png().toBuffer()).toString("base64");
 const pngFit = async (svgStr, w, ar) => "data:image/png;base64," + (await sharp(Buffer.from(svgStr), { density: 200 }).resize(w, Math.round(w / ar), { fit: "cover" }).png().toBuffer()).toString("base64");
+const photo = async (file, wIn, hIn, pos = "centre", px = 1600) => {
+  const w = Math.min(px, 1600), h = Math.round((w * hIn) / wIn);
+  return "data:image/jpeg;base64," + (await sharp(require("path").join(__dirname, "img", file)).resize(w, h, { fit: "cover", position: pos }).jpeg({ quality: 86 }).toBuffer()).toString("base64");
+};
 const icon = async (name, color, size = 256) => {
   const I = fa[name]; if (!I) throw new Error("Icono no existe: " + name);
   const s = RDS.renderToStaticMarkup(React.createElement(I, { color: "#" + color, size: String(size) }));
@@ -29,16 +33,24 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
 
   const img = {
     logo: await png(logoSvg, 400),
-    cover: await pngFit(A.cover(), 1000, 5.933 / 7.5),
-    factory: await pngFit(A.factory(), 1000, 6.6 / 7.5),
-    nearMiss: await png(A.nearMiss(), 1100),
-    press: await png(A.press(), 1100),
-    walk: await pngFit(A.walkTogether(), 1000, 6.4 / 7.5),
-    myth: await png(A.photoMyth(), 900),
     domino: await png(A.dominoes(), 1400),
     iceberg: await png(A.iceberg(), 1000),
     pyrH: await png(A.pyramid(["", "", "", ""], ["#E85D26", "#5B8DB8", "#1A2B4A", "#9AA5B4"]), 900),
     pyrB: await png(A.pyramid(["", "", "", ""], ["#E85D26", "#5B8DB8", "#1A2B4A", "#9AA5B4"]), 900),
+  };
+  const ph = {
+    cover: await photo("canva/C1.png", 5.933, 7.5),
+    d1: await photo("wiki/mill.jpg", 6.0, 7.5, "centre", 900),
+    d2: await photo("canva/C2.png", 6.0, 7.5, "centre", 900),
+    d3: await photo("canva/C4.png", 6.0, 7.5, "west", 900),
+    d4: await photo("canva/C5.png", 6.0, 7.5, "centre", 900),
+    d5: await photo("canva/C9.png", 6.0, 7.5, "centre", 900),
+    ramazzini: await photo("wiki/ramazzini.jpg", 1.7, 2.1, "north", 700),
+    breaker: await photo("wiki/breaker.jpg", 6.6, 7.5, "centre", 1000),
+    crane: await photo("canva/C3.png", 5.35, 4.16),
+    myth: await photo("canva/C6.png", 3.9, 3.9, "centre", 800),
+    walk: await photo("canva/C7.png", 6.4, 7.5, "centre", 642),
+    press: await photo("canva/C8.png", 5.6, 4.2),
   };
   const ic = {};
   const need = {
@@ -71,6 +83,8 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     s.addText(t.toUpperCase(), { x: 0.6, y: 0.4, w: 9, h: 0.3, fontFace: HF, bold: true, fontSize: 11, color, charSpacing: 4, margin: 0 });
   const title = (s, t, o = {}) =>
     s.addText(t, { x: 0.6, y: 0.72, w: o.w || 12, h: o.h || 0.8, fontFace: HF, bold: true, fontSize: o.size || 30, color: o.color || P.navy, margin: 0, valign: "top" });
+  const credit = (s, t, x, y, w, dark = true) =>
+    s.addText(t, { x, y, w, h: 0.25, fontFace: BF, fontSize: 8, italic: true, color: dark ? "FFFFFF" : "6B7686", margin: [0, 4, 0, 4], fill: dark ? { color: P.navy, transparency: 30 } : undefined, align: "right" });
   const bg = (s, c) => (s.background = { color: c });
   const circleIcon = (s, key, x, y, d, fill) => {
     s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: fill } });
@@ -78,21 +92,24 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   };
   const source = (s, t, dark = false) =>
     s.addText(t, { x: 0.6, y: 6.55, w: 12, h: 0.3, fontFace: BF, fontSize: 9, italic: true, color: dark ? P.gray : "6B7686", margin: 0 });
-  const divider = (num, name, sub, iconKey) => {
+  const divider = (num, name, sub, photoKey, cap) => {
     const s = pres.addSlide(); bg(s, P.navy);
-    s.addText(num, { x: 0.6, y: 1.2, w: 5, h: 3.2, fontFace: HF, bold: true, fontSize: 200, color: P.orange, margin: 0, valign: "middle" });
-    s.addText(name, { x: 0.6, y: 4.4, w: 8.5, h: 1.0, fontFace: HF, bold: true, fontSize: 40, color: P.white, margin: 0 });
-    s.addText(sub, { x: 0.6, y: 5.35, w: 8.5, h: 0.8, fontFace: QF, italic: true, fontSize: 20, color: P.gray, margin: 0 });
-    s.addShape(pres.shapes.OVAL, { x: 8.9, y: 1.4, w: 3.8, h: 3.8, fill: { color: P.sky, transparency: 70 } });
-    s.addShape(pres.shapes.OVAL, { x: 9.4, y: 1.9, w: 2.8, h: 2.8, fill: { color: P.bone } });
-    s.addImage({ data: ic[iconKey], x: 10.15, y: 2.65, w: 1.3, h: 1.3 });
+    s.addImage({ data: ph[photoKey], x: 7.333, y: 0, w: 6.0, h: 7.5 });
+    s.addShape(pres.shapes.RECTANGLE, { x: 7.333, y: 0, w: 6.0, h: 7.5, fill: { color: P.navy, transparency: 70 } });
+    s.addShape(pres.shapes.RECTANGLE, { x: 7.333, y: 0, w: 0.12, h: 7.5, fill: { color: P.orange } });
+    s.addText(num, { x: 0.6, y: 0.9, w: 6.5, h: 3.2, fontFace: HF, bold: true, fontSize: 200, color: P.orange, margin: 0, valign: "middle" });
+    s.addText(name, { x: 0.6, y: 4.2, w: 6.5, h: 1.3, fontFace: HF, bold: true, fontSize: 36, color: P.white, margin: 0, valign: "top" });
+    s.addText(sub, { x: 0.6, y: 5.5, w: 6.5, h: 0.8, fontFace: QF, italic: true, fontSize: 20, color: P.gray, margin: 0, valign: "top" });
+    credit(s, cap, 7.6, 6.65, 5.5);
     footer(s, true);
     return s;
   };
 
   // ============ 1. PORTADA ============
   let s = pres.addSlide(); bg(s, P.navy);
-  s.addImage({ data: img.cover, x: 7.4, y: 0, w: 5.933, h: 7.5 });
+  s.addImage({ data: ph.cover, x: 7.4, y: 0, w: 5.933, h: 7.5 });
+  s.addShape(pres.shapes.RECTANGLE, { x: 7.4, y: 0, w: 0.12, h: 7.5, fill: { color: P.orange } });
+  credit(s, "Imagen referencial generada con IA", 7.7, 7.1, 5.4);
   s.addImage({ data: img.logo, x: 0.6, y: 0.5, w: 1.1, h: 1.1 });
   s.addText("CURSO VIRTUAL · FUNDAMENTOS DE SEGURIDAD Y SALUD EN EL TRABAJO", { x: 0.6, y: 2.0, w: 6.6, h: 0.4, fontFace: HF, fontSize: 10, color: P.gray, charSpacing: 3, margin: 0 });
   s.addText("MÓDULO 01", { x: 0.6, y: 2.45, w: 6, h: 0.45, fontFace: HF, bold: true, fontSize: 16, color: P.orange, charSpacing: 4, margin: 0 });
@@ -140,7 +157,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s.addNotes("Objetivo general: proporcionar los fundamentos históricos, conceptuales y filosóficos de la SST, para comprender la importancia de la prevención y el rol del profesional SST.\nCompetencias — Saber: historia y marco conceptual, teorías de causalidad, elementos de cultura. Saber hacer: distinguir peligro de riesgo, aplicar el modelo de Bird, identificar comportamientos seguros e inseguros. Saber ser: valorar la seguridad como derecho, postura proactiva, compromiso con la mejora continua.");
 
   // ============ 4. DIVISOR 01 ============
-  s = divider("01", "Historia de la SST", "Del accidente laboral al derecho del trabajador", "FaHistoryW");
+  s = divider("01", "Historia de la SST", "Del accidente laboral al derecho del trabajador", "d1", "Lewis W. Hine, 1908 · Dominio público (Wikimedia Commons)");
   s.addNotes("La SST no nació como disciplina estructurada: es el resultado de siglos de sufrimiento, luchas obreras y reconocimiento progresivo de que el trabajo no debería costar la vida ni la salud.");
 
   // ============ 5. ORÍGENES ============
@@ -156,15 +173,18 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     s.addText(what, { x, y: 4.15, w: 2.3, h: 1.2, fontFace: BF, fontSize: 12, color: P.coal, align: "center", margin: 0, valign: "top" });
   });
   s.addShape(pres.shapes.RECTANGLE, { x: 8.55, y: 1.6, w: 4.2, h: 4.6, fill: { color: P.navy } });
-  s.addText("“¿Cuál es su oficio?”", { x: 8.85, y: 2.0, w: 3.7, h: 1.5, fontFace: QF, italic: true, fontSize: 30, color: P.white, margin: 0 });
-  s.addText("La pregunta que Ramazzini hacía a cada paciente, y que todo profesional de salud ocupacional debería hacer hoy.", { x: 8.85, y: 3.6, w: 3.6, h: 1.4, fontFace: BF, fontSize: 13, color: P.gray, margin: 0, valign: "top" });
-  s.addText("Ramazzini (1633–1714) · padre de la medicina del trabajo", { x: 8.85, y: 5.3, w: 3.6, h: 0.6, fontFace: HF, bold: true, fontSize: 10, color: P.orange, margin: 0 });
+  s.addImage({ data: ph.ramazzini, x: 8.85, y: 1.85, w: 1.7, h: 2.1 });
+  s.addText("“¿Cuál es su oficio?”", { x: 10.7, y: 1.85, w: 1.9, h: 2.1, fontFace: QF, italic: true, fontSize: 22, color: P.white, margin: 0, valign: "middle" });
+  credit(s, "Grabado, 1717 · Dominio público", 8.85, 3.98, 1.7);
+  s.addText("La pregunta que Ramazzini hacía a cada paciente, y que todo profesional de salud ocupacional debería hacer hoy.", { x: 8.85, y: 4.35, w: 3.6, h: 1.0, fontFace: BF, fontSize: 13, color: P.gray, margin: 0, valign: "top" });
+  s.addText("Ramazzini (1633–1714) · padre de la medicina del trabajo", { x: 8.85, y: 5.45, w: 3.6, h: 0.6, fontFace: HF, bold: true, fontSize: 10, color: P.orange, margin: 0 });
   footer(s);
   s.addNotes("Pregunta al grupo: ¿alguien sabe qué enfermedades sufrían los mineros en la antigüedad? Conectar la pregunta de Ramazzini con la anamnesis laboral actual.");
 
   // ============ 6. REVOLUCIÓN INDUSTRIAL ============
   s = pres.addSlide(); bg(s, P.white);
-  s.addImage({ data: img.factory, x: 0, y: 0, w: 6.6, h: 7.5 });
+  s.addImage({ data: ph.breaker, x: 0, y: 0, w: 6.6, h: 7.5 });
+  credit(s, "Breaker boys, Pensilvania · Lewis W. Hine, 1910 · Dominio público", 0.2, 7.1, 6.2);
   s.addText("1760–1840", { x: 7.1, y: 0.4, w: 5.5, h: 0.3, fontFace: HF, bold: true, fontSize: 11, color: P.orange, charSpacing: 4, margin: 0 });
   s.addText("Revolución Industrial: el punto de quiebre", { x: 7.1, y: 0.72, w: 5.7, h: 1.2, fontFace: HF, bold: true, fontSize: 28, color: P.navy, margin: 0, valign: "top" });
   const stats = [["14–16 h", "jornadas de trabajo"], ["5 años", "edad de inicio del trabajo infantil"], ["0", "protecciones en la maquinaria"]];
@@ -226,7 +246,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s.addNotes("ISO 45001:2018, primer estándar internacional de sistemas de gestión de SST, consolidó el enfoque preventivo y sistémico. La transformación cultural es el objetivo más ambicioso de la SST moderna.");
 
   // ============ 10. DIVISOR 02 ============
-  s = divider("02", "Conceptos fundamentales", "El lenguaje de la SST, sin confusiones", "FaBook");
+  s = divider("02", "Conceptos fundamentales", "El lenguaje de la SST, sin confusiones", "d2", "Imagen referencial generada con IA");
   s.addNotes("Confundir peligro con riesgo, o incidente con accidente, genera errores que se trasladan a decisiones incorrectas en el campo.");
 
   // ============ 11. PELIGRO vs RIESGO ============
@@ -258,8 +278,9 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s.addShape(pres.shapes.OVAL, { x: 3.95, y: 3.0, w: 2.7, h: 2.7, fill: { color: P.orange } });
   s.addText("Cuasi-accidente", { x: 3.95, y: 3.7, w: 2.7, h: 0.5, fontFace: HF, bold: true, fontSize: 16, color: P.navy, align: "center", margin: 0 });
   s.addText("near miss: pudo dañar y no dañó", { x: 4.2, y: 4.2, w: 2.2, h: 0.8, fontFace: BF, fontSize: 11, color: P.navy, align: "center", margin: 0 });
-  s.addImage({ data: img.nearMiss, x: 7.4, y: 1.9, w: 5.35, h: 4.16 });
-  s.addText("Una carga suspendida cae a 1 m de un trabajador, sin herir a nadie: ¡se reporta!", { x: 7.4, y: 6.1, w: 5.35, h: 0.5, fontFace: BF, fontSize: 12, bold: true, color: P.navy, margin: 0 });
+  s.addImage({ data: ph.crane, x: 7.4, y: 1.9, w: 5.35, h: 4.16 });
+  credit(s, "Imagen referencial generada con IA", 7.4, 5.81, 5.35);
+  s.addText("Si una carga suspendida cae a 1 m de un trabajador sin herir a nadie: cuasi-accidente. ¡Se reporta!", { x: 7.4, y: 6.1, w: 5.35, h: 0.5, fontFace: BF, fontSize: 12, bold: true, color: P.navy, margin: 0 });
   footer(s);
   s.addNotes("Incidente: evento relacionado con el trabajo que resulta o tiene el potencial de resultar en lesión, enfermedad o fatalidad. Incluye los cuasi-accidentes (ISO 45001:2018, 3.35 / D.E. 255).\nLos cuasi-accidentes son señales de alerta de que el sistema está fallando: oportunidades de oro para prevenir el accidente que aún no ha ocurrido.");
 
@@ -304,7 +325,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s.addNotes("Respuestas (no mostrar en pantalla): A) cuasi-accidente; B) enfermedad profesional (hipoacusia por ruido); C) condición insegura (piso mojado sin señalización).\nUsar el chat o una encuesta en vivo para que todos voten antes de revelar.");
 
   // ============ 15. DIVISOR 03 ============
-  s = divider("03", "Triángulo de Bird y causalidad", "¿Por qué ocurren los accidentes?", "FaProjectDiagram");
+  s = divider("03", "Triángulo de Bird y causalidad", "¿Por qué ocurren los accidentes?", "d3", "Imagen referencial generada con IA");
   s.addNotes("Varios investigadores del siglo XX desarrollaron modelos para explicar la causalidad de los accidentes. Comprenderlos es fundamental para diseñar estrategias preventivas efectivas.");
 
   // ============ 16. HEINRICH vs BIRD ============
@@ -375,7 +396,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s.addNotes("El modelo ILCI dice que cuando ocurre un accidente, la causa raíz casi siempre está en la falta de control del sistema de gestión. La investigación debe ir más allá del acto inseguro del trabajador.");
 
   // ============ 20. DIVISOR 04 ============
-  s = divider("04", "Cultura de seguridad", "“La forma en que hacemos las cosas aquí”", "FaUsers");
+  s = divider("04", "Cultura de seguridad", "“La forma en que hacemos las cosas aquí”", "d4", "Imagen referencial generada con IA");
   s.addNotes("Cultura de seguridad: conjunto de creencias, valores, actitudes y comportamientos compartidos por todos los miembros de una organización respecto a la seguridad y la salud.");
 
   // ============ 21. REASON: 5 SUBCULTURAS ============
@@ -445,7 +466,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   footer(s, true);
 
   // ============ 25. DIVISOR 05 ============
-  s = divider("05", "El rol del profesional SST", "Agente de cambio, no inspector de cascos", "FaUserTie");
+  s = divider("05", "El rol del profesional SST", "Agente de cambio, no inspector de cascos", "d5", "Imagen referencial generada con IA");
 
   // ============ 26. FUNCIONES ============
   s = pres.addSlide(); bg(s, P.white);
@@ -465,7 +486,8 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   // ============ 27. MITO DEL TÉCNICO DE LA FOTO ============
   s = pres.addSlide(); bg(s, P.bone);
   kicker(s, "05 · Desmitificando el rol"); title(s, "El mito del “técnico de la foto”", { w: 7.5 });
-  s.addImage({ data: img.myth, x: 0.6, y: 1.75, w: 3.9, h: 3.9 });
+  s.addImage({ data: ph.myth, x: 0.6, y: 1.75, w: 3.9, h: 3.9 });
+  credit(s, "Imagen referencial generada con IA", 0.6, 5.4, 3.9);
   s.addText("“Viene a multarnos, toma fotos, llena papeles y solo interrumpe el trabajo.”", { x: 0.6, y: 5.75, w: 3.9, h: 0.9, fontFace: QF, italic: true, fontSize: 13, color: "6B7686", margin: 0, valign: "top" });
   const myths = [["Tomar fotos y retirarse", "Caminar el proceso con el trabajador"], ["Observaciones sin seguimiento", "Soluciones técnicas hasta el cierre"], ["Prohibir sin explicar", "Educar y generar conciencia del riesgo"], ["Ser el “policía” de la seguridad", "Ser el asesor de confianza"], ["Ver la SST como un costo", "Demostrar con indicadores que reduce costos"]];
   s.addText("NO ES SST", { x: 4.9, y: 1.65, w: 3.6, h: 0.35, fontFace: HF, bold: true, fontSize: 11, color: P.gray, charSpacing: 3, margin: 0 });
@@ -482,7 +504,8 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
 
   // ============ 28. LA VERDAD ============
   s = pres.addSlide(); bg(s, P.white);
-  s.addImage({ data: img.walk, x: 0, y: 0, w: 6.4, h: 7.5 });
+  s.addImage({ data: ph.walk, x: 0, y: 0, w: 6.4, h: 7.5 });
+  credit(s, "Imagen referencial generada con IA", 0.2, 7.1, 6.0);
   s.addText("05 · LA VERDAD", { x: 7.0, y: 0.4, w: 5.5, h: 0.3, fontFace: HF, bold: true, fontSize: 11, color: P.orange, charSpacing: 4, margin: 0 });
   s.addText("Un buen profesional SST no interrumpe la producción: la protege.", { x: 7.0, y: 0.9, w: 5.75, h: 2.2, fontFace: HF, bold: true, fontSize: 28, color: P.navy, margin: 0, valign: "top" });
   const val = [["FaShieldAlt", "Reduce accidentes y ausentismo"], ["FaGavel", "Evita sanciones legales"], ["FaChartLineW", "Hace la organización más resiliente"]];
@@ -513,7 +536,8 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   // ============ 30. ACTIVIDAD PRÁCTICA ============
   s = pres.addSlide(); bg(s, P.white);
   kicker(s, "Actividad práctica · 30 min"); title(s, "Caso: la troqueladora", { w: 6 });
-  s.addImage({ data: img.press, x: 0.6, y: 1.6, w: 5.6, h: 4.36 });
+  s.addImage({ data: ph.press, x: 0.6, y: 1.6, w: 5.6, h: 4.2 });
+  credit(s, "Imagen referencial generada con IA", 0.6, 5.55, 5.6);
   const facts = ["Lesión en la mano al destrabar material", "Máquina sin guarda de protección", "Sin guantes: “incomodaban”", "Guarda averiada hace 3 semanas, sin reportar por presión de producción", "Sin procedimiento escrito para destrabar"];
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.6, y: 1.6, w: 6.15, h: 2.15, fill: { color: P.bone }, rectRadius: 0.1 });
   s.addText(facts.map((f, i) => ({ text: f, options: { bullet: true, breakLine: i < facts.length - 1 } })), { x: 6.8, y: 1.7, w: 5.8, h: 1.95, fontFace: BF, fontSize: 12, color: P.coal, margin: 0, valign: "middle", paraSpaceAfter: 2 });
@@ -558,6 +582,6 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s.addText("Ing. Héctor Clavijo Ayala  ·  #HablemosClarodeSST", { x: 0.6, y: 6.6, w: 12.13, h: 0.4, fontFace: BF, fontSize: 12, color: P.orange, align: "center", margin: 0 });
   n++;
 
-  await pres.writeFile({ fileName: "Modulo_01_Fundamentos_SST.pptx" });
+  await pres.writeFile({ fileName: "Modulo_01_Fundamentos_SST_v2.pptx" });
   console.log("OK", n, "slides");
 })().catch((e) => { console.error(e); process.exit(1); });
