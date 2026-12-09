@@ -23,3 +23,8 @@ python3 transitions.py Modulo_01_Fundamentos_SST.pptx M1_final.pptx
 
 - Se mantienen 32 diapositivas. La agenda de 4 h, el rompehielos, las 3 actividades de 10 min y las 2 pausas activas van en las notas del orador (diapositivas 2, 3, 11, 14, 17, 21, 24 y 30), no en pantalla.
 - `build_m1.js` guarda `dividers.json` con las diapositivas de sección; `transitions.py` lo lee para aplicar el efecto de empuje.
+
+## Módulo 2 — Marco normativo (5 h)
+
+- `build_m2.js`: 33 diapositivas, mismo modelo del M1 (agenda de 5 h, dinámicas y pausas en las notas del orador).
+- Por ahora reutiliza imágenes C3–C7 del M1; pendiente reemplazarlas por imágenes propias del tema.
