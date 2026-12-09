@@ -2,7 +2,9 @@ import zipfile,re,shutil,sys
 src,dst=sys.argv[1],sys.argv[2]
 zin=zipfile.ZipFile(src);zout=zipfile.ZipFile(dst,'w',zipfile.ZIP_DEFLATED)
 import json; div=set(json.load(open("dividers.json")))
-for it in zin.infolist():
+items=[i for i in zin.infolist() if not i.filename.endswith('/')]
+items.sort(key=lambda i: i.filename!='[Content_Types].xml')
+for it in items:
     d=zin.read(it.filename)
     m=re.match(r'ppt/slides/slide(\d+)\.xml$',it.filename)
     if m:
