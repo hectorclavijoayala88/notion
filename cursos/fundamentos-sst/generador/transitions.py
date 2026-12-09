@@ -1,7 +1,7 @@
 import zipfile,re,shutil,sys
 src,dst=sys.argv[1],sys.argv[2]
 zin=zipfile.ZipFile(src);zout=zipfile.ZipFile(dst,'w',zipfile.ZIP_DEFLATED)
-div={4,10,15,20,25}
+import json; div=set(json.load(open("dividers.json")))
 for it in zin.infolist():
     d=zin.read(it.filename)
     m=re.match(r'ppt/slides/slide(\d+)\.xml$',it.filename)
