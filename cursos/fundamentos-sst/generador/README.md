@@ -27,4 +27,4 @@ python3 transitions.py Modulo_01_Fundamentos_SST.pptx M1_final.pptx
 ## Módulo 2 — Marco normativo (5 h)
 
 - `build_m2.js`: 33 diapositivas, mismo modelo del M1 (agenda de 5 h, dinámicas y pausas en las notas del orador).
-- Por ahora reutiliza imágenes C3–C7 del M1; pendiente reemplazarlas por imágenes propias del tema.
+- `img/canva/N1…N5.png`: imágenes propias del M2 generadas con IA en Canva (portada, divisores 01–03 y caso). `N3_div.png` es el recorte de N3 para el divisor. El divisor 04 usa C5 del M1.
