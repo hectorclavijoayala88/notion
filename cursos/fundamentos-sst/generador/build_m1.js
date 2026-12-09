@@ -51,8 +51,6 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     myth: await photo("canva/C6.png", 3.9, 3.9, "centre", 800),
     walk: await photo("canva/C7.png", 6.4, 7.5, "centre", 642),
     press: await photo("canva/C8.png", 5.6, 4.2),
-    hz1: await photo("canva/C2.png", 5.9, 3.32),
-    hz2: await photo("canva/C3.png", 5.9, 3.32),
   };
   const ic = {};
   const need = {
@@ -72,7 +70,6 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   ic.FaCheckNavy = await icon("FaCheck", P.navy);
   ic.FaHardHatW = await icon("FaHardHat", P.white);
   ic.FaHistoryW = await icon("FaHistory", P.navy);
-  for (const [k, n2, c] of [["acStop", "FaStopwatch", P.navy], ["acWalk", "FaWalking", P.navy], ["acEye", "FaEye", P.navy], ["acMug", "FaMugHot", P.navy], ["acChat", "FaComments", P.navy], ["acSearch", "FaSearch", P.navy], ["acPoll", "FaPoll", P.navy], ["acCheck", "FaClipboardCheck", P.navy], ["acChatW", "FaComments", P.white]]) ic[k] = await icon(n2, c);
 
   // ---------- helpers ----------
   let n = 0;
@@ -88,11 +85,6 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     s.addText(t, { x: 0.6, y: 0.72, w: o.w || 12, h: o.h || 0.8, fontFace: HF, bold: true, fontSize: o.size || 30, color: o.color || P.navy, margin: 0, valign: "top" });
   const credit = (s, t, x, y, w, dark = true) =>
     s.addText(t, { x, y, w, h: 0.25, fontFace: BF, fontSize: 8, italic: true, color: dark ? "FFFFFF" : "6B7686", margin: [0, 4, 0, 4], fill: dark ? { color: P.navy, transparency: 30 } : undefined, align: "right" });
-  const activityTag = (s, mins, x = 0.6, y = 0.32) => {
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 2.6, h: 0.42, fill: { color: P.orange }, rectRadius: 0.21 });
-    s.addImage({ data: ic.acStop, x: x + 0.15, y: y + 0.08, w: 0.26, h: 0.26 });
-    s.addText("ACTIVIDAD · " + mins + " MIN", { x: x + 0.5, y, w: 2.05, h: 0.42, fontFace: HF, bold: true, fontSize: 11, color: P.navy, charSpacing: 2, valign: "middle", margin: 0 });
-  };
   const bg = (s, c) => (s.background = { color: c });
   const circleIcon = (s, key, x, y, d, fill) => {
     s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: fill } });
@@ -115,26 +107,6 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     return s;
   };
 
-  const pausa = (num, back) => {
-    const s = pres.addSlide(); bg(s, P.bone);
-    s.addText("PAUSA ACTIVA " + num, { x: 0.6, y: 0.4, w: 6, h: 0.3, fontFace: HF, bold: true, fontSize: 11, color: P.orange, charSpacing: 4, margin: 0 });
-    s.addShape(pres.shapes.OVAL, { x: 0.9, y: 1.3, w: 4.6, h: 4.6, fill: { color: P.navy } });
-    s.addShape(pres.shapes.OVAL, { x: 1.2, y: 1.6, w: 4.0, h: 4.0, fill: { color: P.navy }, line: { color: P.orange, width: 6 } });
-    s.addText("10:00", { x: 1.2, y: 2.6, w: 4.0, h: 1.3, fontFace: HF, bold: true, fontSize: 66, color: P.white, align: "center", valign: "middle", margin: 0 });
-    s.addText("minutos", { x: 1.2, y: 3.85, w: 4.0, h: 0.5, fontFace: QF, italic: true, fontSize: 20, color: P.gray, align: "center", margin: 0 });
-    s.addText("Practica lo que enseñamos: cuida tu cuerpo", { x: 6.4, y: 1.3, w: 6.3, h: 1.0, fontFace: HF, bold: true, fontSize: 26, color: P.navy, margin: 0, valign: "top" });
-    [["acWalk", "Ponte de pie y estira", "Cuello, hombros, espalda y muñecas"], ["acEye", "Descansa la vista", "Aléjate de la pantalla y mira a lo lejos"], ["acMug", "Hidrátate", "Un vaso de agua antes de volver"]].forEach(([k, t, d], i) => {
-      const y = 2.6 + i * 1.05;
-      s.addShape(pres.shapes.OVAL, { x: 6.4, y, w: 0.8, h: 0.8, fill: { color: P.white } });
-      s.addImage({ data: ic[k], x: 6.6, y: y + 0.2, w: 0.4, h: 0.4 });
-      s.addText([{ text: t, options: { bold: true, color: P.navy, fontFace: HF, breakLine: true } }, { text: d, options: { color: P.coal } }], { x: 7.4, y: y - 0.05, w: 5.3, h: 0.9, fontFace: BF, fontSize: 14, valign: "middle", margin: 0 });
-    });
-    s.addText("Al volver: " + back, { x: 6.4, y: 5.85, w: 6.3, h: 0.5, fontFace: HF, bold: true, fontSize: 14, color: P.orange, margin: 0 });
-    footer(s);
-    s.addNotes("Activa el temporizador de la plataforma (Zoom, Meet o Teams) o un cronómetro en pantalla compartida. Pide que dejen la cámara encendida si es posible.");
-    return s;
-  };
-
   // ============ 1. PORTADA ============
   let s = pres.addSlide(); bg(s, P.navy);
   s.addImage({ data: ph.cover, x: 7.4, y: 0, w: 5.933, h: 7.5 });
@@ -153,27 +125,22 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   n++;
   s.addNotes("Bienvenida. Presentarse brevemente (Ing. en SST + especialidad). Explicar la dinámica: 4 horas, 5 temas, una actividad práctica y una evaluación de 10 preguntas (aprobación 7/10).");
 
-  // ============ 2. AGENDA ============
+  // ============ 2. RUTA DEL MÓDULO ============
   s = pres.addSlide(); bg(s, P.bone);
-  kicker(s, "Agenda · 4 horas"); title(s, "Cómo vamos a usar el tiempo");
-  const agenda = [
-    ["0:00", "Bienvenida y rompehielos", "20 min", 0], ["0:20", "01 · Historia de la SST", "20 min", 0], ["0:40", "02 · Conceptos fundamentales", "35 min", 0],
-    ["1:15", "Pausa activa", "10 min", 1], ["1:25", "03 · Triángulo de Bird y causalidad", "35 min", 0],
-    ["2:00", "04 · Cultura de seguridad", "30 min", 0], ["2:30", "Pausa activa", "10 min", 1], ["2:40", "05 · Rol del profesional SST", "20 min", 0],
-    ["3:00", "Actividad práctica: caso troqueladora", "45 min", 2], ["3:45", "Puntos clave y evaluación", "15 min", 2],
-  ];
-  agenda.forEach(([t, name, d, kind], i) => {
-    const col = i < 5 ? 0 : 1, row = i % 5;
-    const x = 0.6 + col * 6.2, y = 1.8 + row * 0.92;
-    const fill = kind === 1 ? P.bone : P.white;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 5.95, h: 0.78, fill: { color: fill }, line: { color: kind === 1 ? P.gray : P.white, width: 1, dashType: kind === 1 ? "dash" : "solid" }, rectRadius: 0.08 });
-    s.addText(t, { x: x + 0.15, y: y + 0.14, w: 0.95, h: 0.5, fontFace: HF, bold: true, fontSize: 14, color: kind === 2 ? P.navy : P.white, fill: { color: kind === 2 ? P.orange : kind === 1 ? P.gray : P.navy }, align: "center", valign: "middle", margin: 0 });
-    s.addText(name, { x: x + 1.3, y, w: 3.4, h: 0.78, fontFace: kind === 1 ? BF : HF, bold: kind !== 1, italic: kind === 1, fontSize: 14, color: kind === 1 ? "6B7686" : P.navy, valign: "middle", margin: 0 });
-    s.addText(d, { x: x + 4.7, y, w: 1.1, h: 0.78, fontFace: BF, fontSize: 12, color: kind === 2 ? P.orange : "6B7686", bold: kind === 2, align: "right", valign: "middle", margin: 0 });
+  kicker(s, "Ruta del módulo"); title(s, "Lo que vamos a recorrer hoy");
+  const temas = [["FaHistory", "Historia de la SST"], ["FaBook", "Conceptos fundamentales"], ["FaProjectDiagram", "Triángulo de Bird y causalidad"], ["FaUsers", "Cultura de seguridad"], ["FaUserTie", "Rol del profesional SST"]];
+  temas.forEach(([k, t], i) => {
+    const x = 0.6 + i * 2.48;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.0, w: 2.25, h: 3.3, fill: { color: P.white }, rectRadius: 0.12, shadow: { type: "outer", color: "000000", blur: 8, offset: 2, angle: 90, opacity: 0.12 } });
+    s.addText(String(i + 1).padStart(2, "0"), { x: x + 0.25, y: 2.2, w: 1.5, h: 0.7, fontFace: HF, bold: true, fontSize: 32, color: P.orange, margin: 0 });
+    s.addImage({ data: ic[k], x: x + 0.25, y: 3.0, w: 0.7, h: 0.7 });
+    s.addText(t, { x: x + 0.25, y: 3.9, w: 1.85, h: 1.1, fontFace: HF, bold: true, fontSize: 15, color: P.navy, margin: 0, valign: "top" });
   });
-  s.addText("Horas contadas desde el inicio de la sesión · 4 actividades interactivas a lo largo de la clase", { x: 0.6, y: 6.5, w: 12, h: 0.3, fontFace: BF, italic: true, fontSize: 11, color: "6B7686", margin: 0 });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 5.65, w: 12.15, h: 0.85, fill: { color: P.navy }, rectRadius: 0.1 });
+  s.addText([{ text: "Cierre:  ", options: { bold: true, color: P.orange } }, { text: "actividad práctica con el Modelo de Bird  ·  evaluación de 10 preguntas (mínimo 7/10)", options: { color: P.white } }],
+    { x: 0.9, y: 5.65, w: 11.6, h: 0.85, fontFace: BF, fontSize: 14, valign: "middle", margin: 0 });
   footer(s);
-  s.addNotes("Agenda de referencia para 4 horas (240 min). Ajusta en vivo: si un tema se alarga, recorta el tiempo de discusión del siguiente, no la actividad práctica ni la evaluación.\nTemas 2, 3 y 4 incluyen una actividad de 10 minutos cada uno; el rompehielos va en la bienvenida.");
+  s.addNotes("AGENDA DE REFERENCIA (4 h = 240 min; horas contadas desde el inicio):\n0:00 Bienvenida y rompehielos (20 min)\n0:20 Tema 1 · Historia (20 min)\n0:40 Tema 2 · Conceptos + actividad 'Encuentra el peligro' + reto rápido (35 min)\n1:15 PAUSA ACTIVA 1 (10 min)\n1:25 Tema 3 · Bird y causalidad + encuesta 'Tu propia pirámide' (35 min)\n2:00 Tema 4 · Cultura + autodiagnóstico (30 min)\n2:30 PAUSA ACTIVA 2 (10 min)\n2:40 Tema 5 · Rol del profesional SST (20 min)\n3:00 Actividad práctica: caso troqueladora (30 min de trabajo + 15 de puesta en común)\n3:45 Puntos clave y evaluación (15 min)\nSi un tema se alarga, recorta la discusión del siguiente, no la actividad práctica ni la evaluación.");
 
   // ============ 3. OBJETIVOS ============
   s = pres.addSlide(); bg(s, P.white);
@@ -190,26 +157,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s.addText("Una base sólida para entender por qué prevenir y qué papel cumple el profesional SST en cualquier organización.", { x: 9.1, y: 2.2, w: 3.7, h: 2.8, fontFace: QF, italic: true, fontSize: 20, color: P.white, margin: 0, valign: "top" });
   s.addText("OBJETIVO GENERAL", { x: 9.1, y: 5.3, w: 3.7, h: 0.3, fontFace: HF, bold: true, fontSize: 10, color: P.orange, charSpacing: 3, margin: 0 });
   footer(s);
-  s.addNotes("Objetivo general: proporcionar los fundamentos históricos, conceptuales y filosóficos de la SST, para comprender la importancia de la prevención y el rol del profesional SST.\nCompetencias — Saber: historia y marco conceptual, teorías de causalidad, elementos de cultura. Saber hacer: distinguir peligro de riesgo, aplicar el modelo de Bird, identificar comportamientos seguros e inseguros. Saber ser: valorar la seguridad como derecho, postura proactiva, compromiso con la mejora continua.");
-
-  // ============ ROMPEHIELOS ============
-  s = pres.addSlide(); bg(s, P.navy);
-  activityTag(s, 10);
-  s.addText("¿Cuál es su oficio?", { x: 0.6, y: 1.1, w: 7.4, h: 1.2, fontFace: QF, italic: true, fontSize: 48, color: P.white, margin: 0, valign: "middle" });
-  s.addText("Preséntate en 3 datos:", { x: 0.6, y: 2.55, w: 7, h: 0.45, fontFace: HF, bold: true, fontSize: 16, color: P.orange, margin: 0 });
-  [["1", "Tu nombre y tu puesto"], ["2", "Dónde trabajas: sector o actividad"], ["3", "Un peligro que enfrentas a diario"]].forEach(([k, t], i) => {
-    const y = 3.2 + i * 0.85;
-    s.addShape(pres.shapes.OVAL, { x: 0.6, y, w: 0.62, h: 0.62, fill: { color: P.orange } });
-    s.addText(k, { x: 0.6, y, w: 0.62, h: 0.62, fontFace: HF, bold: true, fontSize: 18, color: P.navy, align: "center", valign: "middle", margin: 0 });
-    s.addText(t, { x: 1.45, y, w: 6.4, h: 0.62, fontFace: BF, fontSize: 18, color: P.white, valign: "middle", margin: 0 });
-  });
-  s.addText("Grupos grandes: respóndelo en el chat · máximo 30 segundos por persona", { x: 0.6, y: 5.95, w: 7.4, h: 0.4, fontFace: BF, italic: true, fontSize: 12, color: P.gray, margin: 0 });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.6, y: 1.1, w: 4.15, h: 5.2, fill: { color: P.bone }, rectRadius: 0.14 });
-  s.addImage({ data: ic.acChat, x: 9.95, y: 1.5, w: 1.4, h: 1.4 });
-  s.addText("Ramazzini hacía esta misma pregunta a cada paciente hace más de 300 años.", { x: 8.95, y: 3.15, w: 3.5, h: 1.5, fontFace: BF, fontSize: 15, color: P.navy, margin: 0, valign: "top", align: "center" });
-  s.addText("Hoy empieza por ti.", { x: 8.95, y: 4.9, w: 3.5, h: 0.8, fontFace: HF, bold: true, fontSize: 20, color: P.orange, margin: 0, align: "center", valign: "middle" });
-  footer(s, true);
-  s.addNotes("Objetivo: romper el hielo y obtener un diagnóstico del grupo (sectores, puestos y peligros frecuentes).\nAnota en una lista los peligros que mencionen: los reutilizarás en el tema 2 (peligro vs. riesgo) y en la actividad práctica.\nNo reveles todavía quién es Ramazzini: se presenta en la diapositiva de Los orígenes y conecta con esta pregunta.");
+  s.addNotes("Objetivo general: proporcionar los fundamentos históricos, conceptuales y filosóficos de la SST, para comprender la importancia de la prevención y el rol del profesional SST.\nCompetencias — Saber: historia y marco conceptual, teorías de causalidad, elementos de cultura. Saber hacer: distinguir peligro de riesgo, aplicar el modelo de Bird, identificar comportamientos seguros e inseguros. Saber ser: valorar la seguridad como derecho, postura proactiva, compromiso con la mejora continua.\n\nROMPEHIELOS «¿Cuál es su oficio?» (10 min, al terminar esta diapositiva): cada participante dice 1) su nombre y puesto, 2) su sector o actividad, 3) un peligro que enfrenta a diario. En grupos grandes, por el chat; máximo 30 segundos por persona.\nAnota los peligros que mencionen: los retomarás en el tema 2 y en la actividad práctica. No reveles aún quién es Ramazzini: en la diapositiva de Los orígenes se conecta con esta pregunta («Ramazzini hacía esta misma pregunta a cada paciente hace más de 300 años»).");
 
   // ============ 4. DIVISOR 01 ============
   s = divider("01", "Historia de la SST", "Del accidente laboral al derecho del trabajador", "d1", "Lewis W. Hine, 1908 · Dominio público (Wikimedia Commons)");
@@ -319,26 +267,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s.addText("Probabilidad de que ocurra el evento o la exposición × severidad del daño.", { x: 7.3, y: 4.35, w: 5.1, h: 0.9, fontFace: BF, fontSize: 15, color: P.white, margin: 0, valign: "top" });
   s.addText("ISO 45001:2018, 3.21", { x: 7.3, y: 5.7, w: 5, h: 0.3, fontFace: HF, bold: true, fontSize: 10, color: P.gray, margin: 0 });
   footer(s);
-  s.addNotes("Peligro (hazard): fuente, situación o acto con potencial de causar daño en términos de lesión o enfermedad (ISO 45001:2018, 3.19).\nRiesgo (risk): combinación de la probabilidad de un evento o exposición peligrosa y la severidad de la lesión o daño (ISO 45001:2018, 3.21). Un peligro siempre existe; el riesgo depende de la exposición.\nEjercicio: pedir al grupo un peligro de su puesto y preguntar qué haría subir o bajar el riesgo.");
-
-  // ============ ACTIVIDAD: ENCUENTRA EL PELIGRO ============
-  s = pres.addSlide(); bg(s, P.white);
-  activityTag(s, 10);
-  title(s, "Encuentra el peligro");
-  [["hz1", "A"], ["hz2", "B"]].forEach(([k, L], i) => {
-    const x = 0.6 + i * 6.25;
-    s.addImage({ data: ph[k], x, y: 1.65, w: 5.9, h: 3.32 });
-    s.addText(L, { x: x + 0.15, y: 1.8, w: 0.6, h: 0.6, fontFace: HF, bold: true, fontSize: 22, color: P.navy, fill: { color: P.orange }, align: "center", valign: "middle", margin: 0 });
-    credit(s, "Imagen referencial generada con IA", x, 4.72, 5.9);
-  });
-  [["acSearch", "¿Qué peligros identificas en cada imagen?"], ["acEye", "¿Quién está expuesto y con qué frecuencia?"], ["acPoll", "¿El riesgo es alto o bajo? ¿Qué lo haría subir o bajar?"]].forEach(([k, t], i) => {
-    const x = 0.6 + i * 4.15;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 5.25, w: 3.9, h: 1.2, fill: { color: P.bone }, rectRadius: 0.1 });
-    s.addImage({ data: ic[k], x: x + 0.2, y: 5.6, w: 0.5, h: 0.5 });
-    s.addText(t, { x: x + 0.85, y: 5.25, w: 2.9, h: 1.2, fontFace: BF, fontSize: 13, color: P.navy, valign: "middle", margin: 0 });
-  });
-  footer(s);
-  s.addNotes("Dinámica: 3 min en silencio para que cada uno anote peligros; luego 7 min de puesta en común en el chat o por micrófono.\nRefuerza la diferencia: el peligro es la fuente (carga suspendida, energía eléctrica, materiales inflamables, superficies); el riesgo depende de la exposición y de la severidad (Riesgo = P × C).\nImagen A: pasillo con señalización de riesgo eléctrico, inflamable y mecánico. Imagen B: izaje con zona delimitada.\nPregunta de cierre: en la imagen B, ¿qué controles ya existen? (delimitación, señalización) ¿Qué pasaría con el riesgo si alguien cruza la cinta?");
+  s.addNotes("Peligro (hazard): fuente, situación o acto con potencial de causar daño en términos de lesión o enfermedad (ISO 45001:2018, 3.19).\nRiesgo (risk): combinación de la probabilidad de un evento o exposición peligrosa y la severidad de la lesión o daño (ISO 45001:2018, 3.21). Un peligro siempre existe; el riesgo depende de la exposición.\nEjercicio: pedir al grupo un peligro de su puesto y preguntar qué haría subir o bajar el riesgo.\n\nACTIVIDAD «Encuentra el peligro» (10 min): vuelve a la foto del pasillo (portada de la sección 2) y luego usa la foto de la grúa (siguiente diapositiva). Preguntas: ¿qué peligros identificas?, ¿quién está expuesto y con qué frecuencia?, ¿el riesgo es alto o bajo y qué lo haría subir o bajar?\nDinámica: 3 min en silencio para anotar; 7 min de puesta en común. Pasillo: señalización de riesgo eléctrico, inflamable y mecánico. Grúa: izaje con zona delimitada; ¿qué controles ya existen? ¿qué pasa con el riesgo si alguien cruza la cinta?");
 
   // ============ 12. INCIDENTE / CUASI / ACCIDENTE ============
   s = pres.addSlide(); bg(s, P.white);
@@ -396,10 +325,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   });
   s.addText("Opciones:  accidente  ·  cuasi-accidente  ·  enfermedad profesional  ·  condición insegura", { x: 0.6, y: 5.8, w: 12.1, h: 0.5, fontFace: HF, bold: true, fontSize: 14, color: P.orange, align: "center", margin: 0 });
   footer(s, true);
-  s.addNotes("Respuestas (no mostrar en pantalla): A) cuasi-accidente; B) enfermedad profesional (hipoacusia por ruido); C) condición insegura (piso mojado sin señalización).\nUsar el chat o una encuesta en vivo para que todos voten antes de revelar.");
-
-  // ============ PAUSA 1 ============
-  pausa(1, "Triángulo de Bird y causalidad");
+  s.addNotes("Respuestas (no mostrar en pantalla): A) cuasi-accidente; B) enfermedad profesional (hipoacusia por ruido); C) condición insegura (piso mojado sin señalización).\nUsar el chat o una encuesta en vivo para que todos voten antes de revelar.\n\nPAUSA ACTIVA 1 (10 min) al terminar el reto: invita a ponerse de pie y estirar cuello, hombros, espalda y muñecas; descansar la vista mirando a lo lejos; hidratarse. Activa el temporizador de la plataforma. Al volver: Triángulo de Bird y causalidad.");
 
   // ============ 15. DIVISOR 03 ============
   s = divider("03", "Triángulo de Bird y causalidad", "¿Por qué ocurren los accidentes?", "d3", "Imagen referencial generada con IA");
@@ -435,26 +361,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s.addText("Lo que no se ve: lo que nadie reporta", { x: 7.9, y: 5.6, w: 4.85, h: 0.35, fontFace: BF, fontSize: 12, color: P.orange, margin: 0 });
   source(s, "Fuente: Bird (1969), proporción 1-10-30-600.", true);
   footer(s, true);
-  s.addNotes("Pregunta: en tu empresa, ¿se reportan los cuasi-accidentes? ¿Cuántos se registraron el último mes?");
-
-  // ============ ACTIVIDAD: TU PROPIA PIRÁMIDE ============
-  s = pres.addSlide(); bg(s, P.bone);
-  activityTag(s, 10);
-  title(s, "Tu propia pirámide");
-  s.addText("Encuesta en vivo", { x: 0.6, y: 1.45, w: 6, h: 0.4, fontFace: HF, bold: true, fontSize: 13, color: P.orange, margin: 0 });
-  s.addText("¿Cuántos cuasi-accidentes se reportaron en tu área el último mes?", { x: 0.6, y: 1.85, w: 7.2, h: 1.1, fontFace: HF, bold: true, fontSize: 22, color: P.navy, margin: 0, valign: "top" });
-  ["0", "1 a 5", "6 a 20", "Más de 20", "No sé / no se registran"].forEach((t, i) => {
-    const y = 3.15 + i * 0.66;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y, w: 7.2, h: 0.54, fill: { color: P.white }, line: { color: P.sky, width: 1.25 }, rectRadius: 0.27 });
-    s.addText(String.fromCharCode(65 + i), { x: 0.68, y: y + 0.06, w: 0.42, h: 0.42, fontFace: HF, bold: true, fontSize: 13, color: P.white, fill: { color: P.navy }, align: "center", valign: "middle", margin: 0 });
-    s.addText(t, { x: 1.3, y, w: 6.3, h: 0.54, fontFace: BF, fontSize: 15, color: P.coal, valign: "middle", margin: 0 });
-  });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.3, y: 1.45, w: 4.45, h: 4.95, fill: { color: P.navy }, rectRadius: 0.14 });
-  s.addImage({ data: img.pyrH, x: 9.3, y: 1.8, w: 2.45, h: 1.96 });
-  s.addText("Para reflexionar", { x: 8.6, y: 4.0, w: 3.9, h: 0.4, fontFace: HF, bold: true, fontSize: 13, color: P.orange, margin: 0 });
-  s.addText("Si tu respuesta fue A o E, la base de tu pirámide es invisible: los avisos existen, pero nadie los está escuchando.", { x: 8.6, y: 4.4, w: 3.9, h: 1.8, fontFace: BF, fontSize: 14, color: P.white, margin: 0, valign: "top" });
-  footer(s);
-  s.addNotes("Usa la función de encuesta de la plataforma o pide que respondan con la letra en el chat.\nNo se trata de comparar empresas: un número bajo casi nunca significa que no ocurren, sino que no se reportan (cultura de reporte, tema 4).\nPregunta de cierre: ¿qué impide que en tu área se reporten los cuasi-accidentes? Anota las respuestas: se retoman en el autodiagnóstico de cultura.");
+  s.addNotes("ENCUESTA «Tu propia pirámide» (10 min): ¿cuántos cuasi-accidentes se reportaron en tu área el último mes? A) 0 · B) 1 a 5 · C) 6 a 20 · D) más de 20 · E) no sé / no se registran. Usa la encuesta de la plataforma o la letra en el chat.\nReflexión: si la respuesta fue A o E, la base de la pirámide es invisible: los avisos existen, pero nadie los está escuchando. Un número bajo casi nunca significa que no ocurren, sino que no se reportan.\nPregunta de cierre: ¿qué impide que en tu área se reporten? Anota las respuestas para el autodiagnóstico de cultura.");
 
   // ============ 18. CADENA ILCI ============
   s = pres.addSlide(); bg(s, P.bone);
@@ -511,28 +418,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     s.addText([{ text: "Cultura " + t.toLowerCase(), options: { bold: true, color: P.navy, fontFace: HF, breakLine: true } }, { text: d, options: { color: P.coal } }], { x: 7.65, y: ty, w: 5.1, h: 0.8, fontFace: BF, fontSize: 13, margin: 0, valign: "middle" });
   });
   footer(s);
-  s.addNotes("Informada: los líderes saben lo que está pasando; los trabajadores reportan sin miedo a represalias.\nDe reporte: existe un sistema que permite y fomenta reportar incidentes, cuasi-accidentes y condiciones inseguras.\nJusta: diferencia errores humanos (capacitación) de violaciones deliberadas (consecuencias).\nFlexible: se adapta a alta demanda o emergencia sin comprometer la seguridad.\nDe aprendizaje: aprende de sus errores y los transforma en mejoras concretas.");
-
-  // ============ ACTIVIDAD: AUTODIAGNÓSTICO DE CULTURA ============
-  s = pres.addSlide(); bg(s, P.white);
-  activityTag(s, 10);
-  title(s, "¿Qué tan sólida es la cultura de tu organización?");
-  s.addText("Califica de 1 (no existe) a 5 (es sólida) cada subcultura de Reason", { x: 0.6, y: 1.5, w: 12, h: 0.4, fontFace: BF, fontSize: 14, color: P.coal, margin: 0 });
-  const subs2 = [["Informada", "Los líderes saben lo que realmente pasa"], ["De reporte", "Se reporta sin miedo a represalias"], ["Justa", "Se distingue el error de la violación deliberada"], ["Flexible", "Se adapta a la presión sin bajar la guardia"], ["De aprendizaje", "Cada evento se convierte en una mejora"]];
-  subs2.forEach(([t, d], i) => {
-    const y = 2.1 + i * 0.78;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y, w: 12.15, h: 0.66, fill: { color: i % 2 ? P.white : P.bone }, rectRadius: 0.08 });
-    s.addText([{ text: "Cultura " + t.toLowerCase() + "  ", options: { bold: true, color: P.navy, fontFace: HF } }, { text: d, options: { color: P.coal } }], { x: 0.85, y, w: 7.6, h: 0.66, fontFace: BF, fontSize: 14, valign: "middle", margin: 0 });
-    for (let k = 1; k <= 5; k++) {
-      const cx = 8.7 + (k - 1) * 0.8;
-      s.addShape(pres.shapes.OVAL, { x: cx, y: y + 0.1, w: 0.46, h: 0.46, fill: { color: P.white }, line: { color: k <= 2 ? P.orange : k === 3 ? P.gray : P.sky, width: 1.5 } });
-      s.addText(String(k), { x: cx, y: y + 0.1, w: 0.46, h: 0.46, fontFace: HF, bold: true, fontSize: 12, color: P.navy, align: "center", valign: "middle", margin: 0 });
-    }
-  });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 6.05, w: 12.15, h: 0.55, fill: { color: P.navy }, rectRadius: 0.08 });
-  s.addText([{ text: "Para compartir: ", options: { bold: true, color: P.orange } }, { text: "¿cuál es tu subcultura más débil y qué acción concreta la mejoraría?", options: { color: P.white } }], { x: 0.85, y: 6.05, w: 11.7, h: 0.55, fontFace: BF, fontSize: 14, valign: "middle", margin: 0 });
-  footer(s);
-  s.addNotes("Dinámica: 3 min de autoevaluación individual (pueden anotar sus puntajes); 7 min para que 3 o 4 voluntarios compartan su subcultura más débil y una acción concreta.\nConecta con la encuesta de cuasi-accidentes: una puntuación baja en 'de reporte' explica una base de pirámide invisible.\nEs una reflexión, no una medición formal de cultura: no la presentes como un instrumento validado.");
+  s.addNotes("Informada: los líderes saben lo que está pasando; los trabajadores reportan sin miedo a represalias.\nDe reporte: existe un sistema que permite y fomenta reportar incidentes, cuasi-accidentes y condiciones inseguras.\nJusta: diferencia errores humanos (capacitación) de violaciones deliberadas (consecuencias).\nFlexible: se adapta a alta demanda o emergencia sin comprometer la seguridad.\nDe aprendizaje: aprende de sus errores y los transforma en mejoras concretas.\n\nAUTODIAGNÓSTICO (10 min): cada participante califica a su organización de 1 (no existe) a 5 (es sólida) en las 5 subculturas. 3 min individuales; luego 3 o 4 voluntarios comparten su subcultura más débil y una acción concreta para mejorarla.\nConecta con la encuesta de cuasi-accidentes: una puntuación baja en «de reporte» explica una base de pirámide invisible. Es una reflexión, no un instrumento validado de medición de cultura.");
 
   // ============ 22. ACTO SEGURO vs INSEGURO ============
   s = pres.addSlide(); bg(s, P.white);
@@ -581,9 +467,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s.addText("No culpes al trabajador: mejora el sistema.", { x: 7.0, y: 3.9, w: 5.4, h: 1.6, fontFace: HF, bold: true, fontSize: 26, color: P.navy, margin: 0, valign: "middle" });
   source(s, "Fuente: Heinrich, H. W. (1931). Industrial Accident Prevention.", true);
   footer(s, true);
-
-  // ============ PAUSA 2 ============
-  pausa(2, "El rol del profesional SST");
+  s.addNotes("PAUSA ACTIVA 2 (10 min) al terminar el tema 4: estiramientos, descanso visual e hidratación, con el temporizador de la plataforma. Al volver: El rol del profesional SST.");
 
   // ============ 25. DIVISOR 05 ============
   s = divider("05", "El rol del profesional SST", "Agente de cambio, no inspector de cascos", "d5", "Imagen referencial generada con IA");
@@ -655,7 +539,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
 
   // ============ 30. ACTIVIDAD PRÁCTICA ============
   s = pres.addSlide(); bg(s, P.white);
-  kicker(s, "Actividad práctica · 30 min de trabajo + 15 de puesta en común"); title(s, "Caso: la troqueladora", { w: 6 });
+  kicker(s, "Actividad práctica · 30 min"); title(s, "Caso: la troqueladora", { w: 6 });
   s.addImage({ data: ph.press, x: 0.6, y: 1.6, w: 5.6, h: 4.2 });
   credit(s, "Imagen referencial generada con IA", 0.6, 5.55, 5.6);
   const facts = ["Lesión en la mano al destrabar material", "Máquina sin guarda de protección", "Sin guantes: “incomodaban”", "Guarda averiada hace 3 semanas, sin reportar por presión de producción", "Sin procedimiento escrito para destrabar"];
@@ -670,7 +554,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   });
   s.addText("Individual o en pareja · entrega máx. 2 páginas", { x: 6.6, y: 6.5, w: 6.1, h: 0.3, fontFace: HF, bold: true, fontSize: 10, color: P.orange, margin: 0 });
   footer(s);
-  s.addNotes("Caso: en una empresa manufacturera, un operario se lesiona la mano al retirar material atascado en una troqueladora. La máquina no tenía guarda. No usaba guantes porque 'incomodaban'. El supervisor sabía que la guarda estaba averiada desde hace 3 semanas, pero no lo reportó por presión de producción. No existía procedimiento escrito para el destascado.\nInstrucciones: 1) Clasificar el evento con las definiciones del módulo. 2) Identificar al menos 3 peligros y clasificarlos (mecánico, organizacional, comportamental…). 3) Modelo ILCI: a) falta de control; b) causas básicas; c) causas inmediatas. 4) Medidas preventivas con la jerarquía de controles (eliminación, sustitución, ingeniería, administrativos, EPP). 5) Rol del técnico SST: ¿qué acciones concretas habrían generado valor real?");
+  s.addNotes("Tiempo: 30 min de trabajo + 15 min de puesta en común.\nCaso: en una empresa manufacturera, un operario se lesiona la mano al retirar material atascado en una troqueladora. La máquina no tenía guarda. No usaba guantes porque 'incomodaban'. El supervisor sabía que la guarda estaba averiada desde hace 3 semanas, pero no lo reportó por presión de producción. No existía procedimiento escrito para el destascado.\nInstrucciones: 1) Clasificar el evento con las definiciones del módulo. 2) Identificar al menos 3 peligros y clasificarlos (mecánico, organizacional, comportamental…). 3) Modelo ILCI: a) falta de control; b) causas básicas; c) causas inmediatas. 4) Medidas preventivas con la jerarquía de controles (eliminación, sustitución, ingeniería, administrativos, EPP). 5) Rol del técnico SST: ¿qué acciones concretas habrían generado valor real?");
 
   // ============ 31. PUNTOS CLAVE ============
   s = pres.addSlide(); bg(s, P.navy);
@@ -703,6 +587,6 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   n++;
 
   require("fs").writeFileSync("dividers.json", JSON.stringify(dividers));
-  await pres.writeFile({ fileName: "Modulo_01_Fundamentos_SST_v2.pptx" });
+  await pres.writeFile({ fileName: "Modulo_01_Fundamentos_SST_v4.pptx" });
   console.log("OK", n, "slides");
 })().catch((e) => { console.error(e); process.exit(1); });

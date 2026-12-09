@@ -19,7 +19,7 @@ python3 transitions.py Modulo_01_Fundamentos_SST.pptx M1_final.pptx
 - `img/wiki/`: fotos históricas de dominio público (Wikimedia Commons): retrato de Ramazzini (grabado, 1717) y fotos de Lewis W. Hine (1908 y 1910).
 - Las ilustraciones vectoriales de `art.js` quedan solo para los diagramas (pirámides, dominó, iceberg).
 
-## Versión 3 (actividades, agenda y pausas)
+## Versión 4 (vigente): dinámicas en las notas del orador
 
-- Agenda de 4 h (reemplaza la "ruta del módulo"), rompehielos, 3 actividades de 10 min (Encuentra el peligro, Tu propia pirámide, Autodiagnóstico de cultura) y 2 pausas activas.
+- Se mantienen 32 diapositivas. La agenda de 4 h, el rompehielos, las 3 actividades de 10 min y las 2 pausas activas van en las notas del orador (diapositivas 2, 3, 11, 14, 17, 21, 24 y 30), no en pantalla.
 - `build_m1.js` guarda `dividers.json` con las diapositivas de sección; `transitions.py` lo lee para aplicar el efecto de empuje.
