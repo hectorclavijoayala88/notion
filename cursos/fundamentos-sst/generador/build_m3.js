@@ -34,12 +34,12 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
 
   const img = { logo: await png(logoSvg, 400) };
   const ph = {
-    cover: await photo("canva/C1.png", 5.933, 7.5, "centre", 642),
-    d1: await photo("canva/C2.png", 6.0, 7.5, "centre", 900),
-    d2: await photo("canva/C4.png", 6.0, 7.5, "west", 900),
-    d3: await photo("canva/C9.png", 6.0, 7.5, "centre", 900),
-    d4: await photo("canva/C8.png", 6.0, 7.5, "centre", 900),
-    caseImg: await photo("canva/C5.png", 5.6, 3.9),
+    cover: await photo("canva/R1.png", 5.933, 7.5, "centre", 642),
+    d1: await photo("canva/R2.png", 6.0, 7.5, "centre", 900),
+    d2: await photo("canva/R3_div.png", 6.0, 7.5, "centre", 760),
+    d3: await photo("canva/R4.png", 6.0, 7.5, "centre", 900),
+    d4: await photo("canva/R5.png", 6.0, 7.5, "centre", 900),
+    caseImg: await photo("canva/R6.png", 5.6, 3.9),
   };
   const ic = {};
   const need = {
