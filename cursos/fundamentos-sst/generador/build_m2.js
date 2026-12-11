@@ -39,7 +39,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     d2: await photo("canva/N3_div.png", 6.0, 7.5, "centre", 760),
     d3: await photo("canva/N4.png", 6.0, 7.5, "centre", 900),
     d4: await photo("canva/C5.png", 6.0, 7.5, "west", 900),
-    crane: await photo("canva/N5.png", 5.6, 3.9),
+    crane: await photo("canva/C4.png", 5.6, 3.9),
   };
   const ic = {};
   const need = {
@@ -101,6 +101,50 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     s.addText(t, { x, y, w: d, h: d, fontFace: HF, bold: true, fontSize: size, color, align: "center", valign: "middle", margin: 0 });
   };
 
+  // ---------- plantilla de concepto (igual que M3, M4 y M5) ----------
+  const RX = 5.65, RW = 7.1;
+  const concept = (k, ttl, sym, def, how, o = {}) => {
+    const s = pres.addSlide(); bg(s, o.bg || P.white);
+    kicker(s, k); title(s, ttl, { size: o.titleSize || 30 });
+    card(s, 0.6, 1.7, 4.7, 4.85, P.navy);
+    s.addText(sym, { x: 0.9, y: 1.85, w: 4.1, h: 0.85, fontFace: HF, bold: true, fontSize: o.symSize || 32, color: P.orange, margin: 0, valign: "middle" });
+    s.addText("¿QUÉ ES?", { x: 0.9, y: 2.8, w: 4.1, h: 0.3, fontFace: HF, bold: true, fontSize: 10, color: P.gray, charSpacing: 3, margin: 0 });
+    s.addText(def, { x: 0.9, y: 3.12, w: 4.1, h: o.defH || 2.0, fontFace: BF, fontSize: o.defSize || 14, color: P.white, margin: 0, valign: "top" });
+    s.addShape(pres.shapes.RECTANGLE, { x: 0.9, y: 5.2, w: 0.8, h: 0.05, fill: { color: P.orange } });
+    s.addText(o.howLabel || "FUENTE", { x: 0.9, y: 5.32, w: 4.1, h: 0.3, fontFace: HF, bold: true, fontSize: 10, color: P.gray, charSpacing: 3, margin: 0 });
+    s.addText(how, { x: 0.9, y: 5.62, w: 4.1, h: 0.85, fontFace: BF, fontSize: o.howSize || 12, color: "D6DCE4", margin: 0, valign: "top" });
+    return s;
+  };
+  const key = (s, t, y = 5.85, h = 0.7) => {
+    card(s, RX, y, RW, h, P.orange, 0.08);
+    s.addText([{ text: "Dato clave:  ", options: { bold: true } }, { text: t }], { x: RX + 0.25, y, w: RW - 0.5, h, fontFace: BF, fontSize: 12.5, color: P.navy, margin: 0, valign: "middle" });
+  };
+  const sub = (s, t, x, y, w) => s.addText(t, { x, y, w, h: 0.35, fontFace: HF, bold: true, fontSize: 13, color: P.navy, margin: 0 });
+  const example = (s, t, y, h = 1.0) => {
+    card(s, RX, y, RW, h, P.bone, 0.08);
+    s.addText([{ text: "EJEMPLO  ", options: { bold: true, color: P.orange, fontFace: HF } }, { text: t, options: { color: P.navy } }], { x: RX + 0.25, y, w: RW - 0.5, h, fontFace: BF, fontSize: 12.5, margin: 0, valign: "middle" });
+  };
+  const cells = (s, items, cols, y, ch, fill = P.bone, fs = 12.5) => {
+    const gap = 0.15, cw = (RW - gap * (cols - 1)) / cols;
+    items.forEach(([k, t], i) => {
+      const x = RX + (i % cols) * (cw + gap), yy = y + Math.floor(i / cols) * (ch + gap);
+      card(s, x, yy, cw, ch, fill, 0.08);
+      circleIcon(s, k, x + 0.15, yy + (ch - 0.5) / 2, 0.5, P.white);
+      s.addText(t, { x: x + 0.8, y: yy, w: cw - 0.9, h: ch, fontFace: HF, bold: true, fontSize: fs, color: P.navy, margin: 0, valign: "middle" });
+    });
+  };
+  const tcard = (s, x, y, w, h, t, d, fill = P.bone, tc = P.navy, fs = 12) => {
+    card(s, x, y, w, h, fill, 0.08);
+    s.addText(t, { x: x + 0.2, y: y + 0.12, w: w - 0.4, h: 0.35, fontFace: HF, bold: true, fontSize: 13, color: fill === P.navy ? P.orange : tc, margin: 0 });
+    s.addText(d, { x: x + 0.2, y: y + 0.5, w: w - 0.4, h: h - 0.6, fontFace: BF, fontSize: fs, color: fill === P.navy ? P.white : P.coal, margin: 0, valign: "top" });
+  };
+  // cifra grande (porcentajes, plazos)
+  const bigfig = (s, num, label, y = 1.7, h = 1.45) => {
+    card(s, RX, y, RW, h, P.navy, 0.1);
+    s.addText(num, { x: RX + 0.3, y, w: 2.6, h, fontFace: HF, bold: true, fontSize: 54, color: P.orange, margin: 0, valign: "middle" });
+    s.addText(label, { x: RX + 2.9, y, w: RW - 3.2, h, fontFace: BF, fontSize: 13, color: P.white, margin: 0, valign: "middle" });
+  };
+
   // ============ 1. PORTADA ============
   let s = pres.addSlide(); bg(s, P.navy);
   s.addImage({ data: ph.cover, x: 7.4, y: 0, w: 5.933, h: 7.5 });
@@ -117,7 +161,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s.addText([{ text: "Ing. Héctor Clavijo Ayala", options: { bold: true, color: P.white, breakLine: true } }, { text: "Consultor en Seguridad y Salud en el Trabajo", options: { color: P.gray } }],
     { x: 0.6, y: 6.1, w: 6.7, h: 0.7, fontFace: BF, fontSize: 12, margin: 0 });
   n++;
-  s.addNotes("Bienvenida al Módulo 2. Este es el módulo más normativo del curso: 5 horas, 7 subtemas, una actividad práctica (diagnóstico normativo de Constructora Andina S.A.) y una evaluación de 10 preguntas (aprobación 7/10).\nNormativa que se estudia: D.E. 255 (2024), Código del Trabajo, IESS / CD 513, Acuerdos MDT, SUT, OSHA 29 CFR e ISO 45001:2018.\nIdea fuerza (Introducción del PDF): conocer las leyes, reglamentos y estándares aplicables no es una opción; es una responsabilidad legal y ética de todo profesional vinculado al ámbito laboral.\n\nREPASO DEL M1 (3 min): ¿qué diferencia hay entre peligro y riesgo? ¿cuál es el primer eslabón de la cadena ILCI? (falta de control). Conecta: la normativa es parte del «control» que exige la gestión.");
+  s.addNotes("Bienvenida al Módulo 2. Este es el módulo más normativo del curso: 5 horas, 7 subtemas, una actividad práctica (diagnóstico normativo de Industrias del Litoral S.A.) y una evaluación de 10 preguntas (aprobación 7/10).\nNormativa que se estudia: D.E. 255 (2024), Código del Trabajo, IESS / CD 513, Acuerdos MDT, SUT, OSHA 29 CFR e ISO 45001:2018.\nIdea fuerza (Introducción del PDF): conocer las leyes, reglamentos y estándares aplicables no es una opción; es una responsabilidad legal y ética de todo profesional vinculado al ámbito laboral.\n\nREPASO DEL M1 (3 min): ¿qué diferencia hay entre peligro y riesgo? ¿cuál es el primer eslabón de la cadena ILCI? (falta de control). Conecta: la normativa es parte del «control» que exige la gestión.");
 
   // ============ 2. RUTA DEL MÓDULO ============
   s = pres.addSlide(); bg(s, P.bone);
@@ -131,10 +175,10 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     s.addText(t, { x: x + 0.2, y: 3.7, w: 1.3, h: 1.3, fontFace: HF, bold: true, fontSize: 13, color: P.navy, margin: 0, valign: "top" });
   });
   card(s, 0.6, 5.6, 12.15, 0.85, P.navy, 0.1);
-  s.addText([{ text: "Cierre:  ", options: { bold: true, color: P.orange } }, { text: "diagnóstico normativo de una constructora  ·  evaluación de 10 preguntas (mínimo 7/10)", options: { color: P.white } }],
+  s.addText([{ text: "Cierre:  ", options: { bold: true, color: P.orange } }, { text: "diagnóstico normativo de una empresa  ·  evaluación de 10 preguntas (mínimo 7/10)", options: { color: P.white } }],
     { x: 0.9, y: 5.6, w: 11.6, h: 0.85, fontFace: BF, fontSize: 14, valign: "middle", margin: 0 });
   footer(s);
-  s.addNotes("AGENDA DE REFERENCIA (5 h = 300 min; horas contadas desde el inicio):\n0:00 Bienvenida, repaso del M1 y rompehielos (15 min)\n0:15 2.1 Sistema jurídico laboral ecuatoriano + dinámica «¿Quién manda?» (35 min)\n0:50 2.2 Decreto Ejecutivo 255 + autochequeo del Art. 15 (40 min)\n1:30 PAUSA ACTIVA 1 (10 min)\n1:40 2.3 Acuerdos Ministeriales del MDT (20 min)\n2:00 2.4 Resolución CD 513 — IESS (30 min)\n2:30 PAUSA ACTIVA 2 (10 min)\n2:40 2.5 SUT: obligaciones y sanciones + «Mi calendario SUT» (30 min)\n3:10 2.6 OSHA (20 min)\n3:30 2.7 ISO 45001:2018 + reto de comparación (25 min)\n3:55 PAUSA BREVE (5 min)\n4:00 Actividad práctica: Constructora Andina S.A. (30 min de trabajo + 15 de puesta en común)\n4:45 Puntos clave y evaluación (15 min)\nSi un tema se alarga, recorta OSHA (es referente, no norma obligatoria en Ecuador), no la actividad práctica ni la evaluación.");
+  s.addNotes("AGENDA DE REFERENCIA (5 h = 300 min; horas contadas desde el inicio):\n0:00 Bienvenida, repaso del M1 y rompehielos (15 min)\n0:15 2.1 Sistema jurídico laboral ecuatoriano + dinámica «¿Quién manda?» (35 min)\n0:50 2.2 Decreto Ejecutivo 255 + autochequeo del Art. 15 (40 min)\n1:30 PAUSA ACTIVA 1 (10 min)\n1:40 2.3 Acuerdos Ministeriales del MDT (20 min)\n2:00 2.4 Resolución CD 513 — IESS (30 min)\n2:30 PAUSA ACTIVA 2 (10 min)\n2:40 2.5 SUT: obligaciones y sanciones + «Mi calendario SUT» (30 min)\n3:10 2.6 OSHA (20 min)\n3:30 2.7 ISO 45001:2018 + reto de comparación (25 min)\n3:55 PAUSA BREVE (5 min)\n4:00 Actividad práctica: Industrias del Litoral S.A. (30 min de trabajo + 15 de puesta en común)\n4:45 Puntos clave y evaluación (15 min)\nSi un tema se alarga, recorta OSHA (es referente, no norma obligatoria en Ecuador), no la actividad práctica ni la evaluación.");
 
   // ============ 3. OBJETIVOS ============
   s = pres.addSlide(); bg(s, P.white);
@@ -232,13 +276,13 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s.addText("255", { x: 6.4, y: 1.3, w: 4.0, h: 2.0, fontFace: HF, bold: true, fontSize: 130, color: P.orange, margin: 0, valign: "middle" });
   s.addText("expedido el 2 de mayo de 2024", { x: 6.4, y: 3.3, w: 6, h: 0.4, fontFace: BF, bold: true, fontSize: 14, color: P.white, margin: 0 });
   s.addText("Reglamento de Seguridad y Salud en el Trabajo actualmente en vigor en Ecuador.", { x: 0.6, y: 4.3, w: 12.1, h: 0.9, fontFace: HF, bold: true, fontSize: 24, color: P.white, margin: 0, valign: "top" });
-  s.addText("Derogó toda norma de igual o menor jerarquía que se le oponga.", { x: 0.6, y: 5.3, w: 12.1, h: 0.6, fontFace: QF, italic: true, fontSize: 19, color: P.gray, margin: 0 });
+  s.addText("Derogó toda norma de igual o menor jerarquía que se le oponga o sea anterior, salvo dos transitorias.", { x: 0.6, y: 5.3, w: 12.1, h: 0.6, fontFace: QF, italic: true, fontSize: 19, color: P.gray, margin: 0 });
   footer(s, true);
-  s.addNotes("El Decreto Ejecutivo N° 255, expedido el 2 de mayo de 2024 y vigente desde su publicación en el Registro Oficial, reemplazó al histórico Decreto Ejecutivo 2393 (vigente desde 1986) y derogó toda norma de igual o menor jerarquía que se le oponga. Constituye el Reglamento de Seguridad y Salud en el Trabajo actualmente en vigor en Ecuador.\nPregunta 1 de la evaluación.");
+  s.addNotes("El Decreto Ejecutivo N° 255, expedido el 2 de mayo de 2024 y vigente desde su publicación en el Registro Oficial, reemplazó al histórico Decreto Ejecutivo 2393 (vigente desde 1986) y, por su Disposición Derogatoria Única, derogó «toda norma de igual o menor jerarquía que se oponga o sea anterior», salvo lo dispuesto en las Disposiciones Transitorias Décima Segunda y Décima Tercera. La Décima Segunda mantuvo vigentes los Arts. 21 a 184 del D.E. 2393 (excepto los Arts. 64, 65 y 67) hasta que el MDT emitiera la normativa técnica, que hoy es el Anexo 3. Por eso el 2393 no desapareció de golpe. Constituye el Reglamento de Seguridad y Salud en el Trabajo actualmente en vigor en Ecuador.\nPregunta 1 de la evaluación.");
 
   // ============ 11. NUEVE TÍTULOS ============
   s = pres.addSlide(); bg(s, P.bone);
-  kicker(s, "2.2 · Estructura del D.E. 255"); title(s, "Nueve Títulos, 72 artículos y tres Anexos");
+  kicker(s, "2.2 · Estructura del D.E. 255"); title(s, "Nueve Títulos y 72 artículos");
   const tit = [["I", "Generalidades", "1–3"], ["II", "Gestión nacional de SST", "4–8"], ["III", "Actores en materia de SST", "9–14"], ["IV", "Empleadores y trabajadores", "15–17"], ["V", "Responsables y sus funciones", "18–29"], ["VI", "Organismos paritarios", "30–39"], ["VII", "Seguridad y prevención de riesgos", "40–62"], ["VIII", "Salud en el trabajo", "63–68"], ["IX", "Accidentes y enfermedades profesionales", "69–72"]];
   tit.forEach(([r, t, a], i) => {
     const col = i % 3, row = Math.floor(i / 3), x = 0.6 + col * 4.1, y = 1.75 + row * 1.5;
@@ -253,8 +297,8 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
 
   // ============ 12. TRES ANEXOS ============
   s = pres.addSlide(); bg(s, P.white);
-  kicker(s, "2.2 · Los 3 Anexos"); title(s, "Parte integrante del Reglamento y de cumplimiento obligatorio");
-  const anx = [["FaClipboardCheck", "Anexo 1", "Lista de verificación", "Autoevaluación del empleador y base de las inspecciones especializadas del MDT.", "CONTROLA"], ["FaLayerGroup", "Anexo 2", "Nivel de riesgo por actividad", "Clasifica las actividades (bajo, medio, alto) por código CIIU. Con el número de trabajadores, define los responsables de SST (Art. 18).", "CLASIFICA"], ["FaTools", "Anexo 3", "Norma técnica de seguridad e higiene", "Instalaciones, iluminación, ventilación, ruido, señalización, orden… Desarrolla el Título VII.", "EXIGE"]];
+  kicker(s, "2.2 · Los 3 Anexos"); title(s, "Tres Anexos que desarrollan el D.E. 255");
+  const anx = [["FaClipboardCheck", "Anexo 1", "Lista de verificación", "Lista oficial de la inspección especializada del MDT: cada ítem se califica cumple / no cumple / no aplica.", "CONTROLA"], ["FaLayerGroup", "Anexo 2", "Nivel de riesgo por actividad", "Clasifica las actividades (bajo, medio, alto) por código CIIU. Con el número de trabajadores, define los responsables de SST (Art. 18).", "CLASIFICA"], ["FaTools", "Anexo 3", "Norma técnica de seguridad e higiene", "Higiene industrial, riesgos ergonómicos y psicosociales, y seguridad en el trabajo. Reemplaza a los Arts. 21–184 del D.E. 2393.", "EXIGE"]];
   anx.forEach(([k, a, t, d, verb], i) => {
     const x = 0.6 + i * 4.1;
     card(s, x, 1.95, 3.85, 4.1, P.bone);
@@ -264,9 +308,47 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     s.addText(t, { x: x + 0.3, y: 3.4, w: 3.3, h: 0.7, fontFace: HF, bold: true, fontSize: 14, color: P.sky, margin: 0, valign: "top" });
     s.addText(d, { x: x + 0.3, y: 4.15, w: 3.3, h: 1.8, fontFace: BF, fontSize: 12, color: P.coal, margin: 0, valign: "top" });
   });
-  s.addText("En una inspección del MDT, los tres Anexos se revisan junto con el articulado principal.", { x: 0.6, y: 6.3, w: 12.1, h: 0.4, fontFace: QF, italic: true, fontSize: 15, color: P.navy, margin: 0 });
+  s.addText("Expedidos como Anexos 1, 2 y 3 del AM MDT-2024-196 (Disp. Generales Sexta a Octava), en cumplimiento de las Transitorias Décima Segunda y Décima Tercera del D.E. 255.", { x: 0.6, y: 6.2, w: 12.1, h: 0.55, fontFace: BF, italic: true, fontSize: 11.5, color: P.navy, margin: 0, valign: "top" });
   footer(s);
-  s.addNotes("Anexo 1 — Lista de Verificación de Cumplimiento de Obligaciones de SST: instrumento oficial de autoevaluación y control que permite al empleador y a los inspectores del MDT verificar el nivel de cumplimiento. Base para las inspecciones especializadas del MDT.\nAnexo 2 — Tabla de Clasificación del Nivel de Riesgo de las Actividades Económicas: clasifica todas las actividades económicas según su nivel de riesgo (bajo, medio, alto), con base en el código CIIU. Junto con el número de trabajadores, determina los responsables de SST obligatorios (monitor o técnico de seguridad e higiene y personal de salud) conforme al Art. 18.\nAnexo 3 — Norma Técnica en Seguridad e Higiene del Trabajo: requisitos técnicos para los lugares y centros de trabajo (instalaciones, iluminación, ventilación, ruido, señalización, orden, entre otros). Es el desarrollo técnico operativo del Título VII.\nArticulación: el Anexo 1 es la herramienta de control y verificación; el Anexo 2 determina el nivel de riesgo y, con ello, el personal SST obligatorio; el Anexo 3 desarrolla los requisitos técnicos. Pregunta 2 de la evaluación.");
+  s.addNotes("Visión de conjunto; las tres diapositivas siguientes desarrollan cada Anexo.\nAnexo 1 — Lista de Verificación de Cumplimiento de Obligaciones de SST: la lista oficial que usa la inspección especializada del MDT; el empleador puede usarla como autoevaluación.\nAnexo 2 — Tabla de Clasificación del Nivel de Riesgo de las Actividades Económicas: bajo, medio o alto por código de actividad. Junto con el número de trabajadores, determina los responsables de SST obligatorios (D.E. 255, Art. 18).\nAnexo 3 — Norma Técnica en Seguridad e Higiene del Trabajo: tres Títulos (higiene industrial; riesgos ergonómicos y psicosociales; seguridad en el trabajo). Es la normativa técnica que ordenó la Transitoria Décima Segunda del D.E. 255 y que reemplaza a los Arts. 21–184 del D.E. 2393.\nAtribución precisa: el texto del D.E. 255 no contiene anexos; termina con la Disposición Final y la firma (Olón, 2 de mayo de 2024). Sus Transitorias Décima Segunda y Décima Tercera ordenaron al MDT emitir la norma técnica y actualizar la clasificación por nivel de riesgo. El AM MDT-2024-196 lo hizo: sus Disposiciones Generales Sexta, Séptima y Octava remiten a los Anexos 1, 2 y 3, y la lista oficial cita la norma técnica como «Acuerdo Ministerial 196 (2024) Anexo 3». En la práctica se les llama «Anexos del D.E. 255» porque lo desarrollan; en un informe o en una respuesta a una inspección, cita el acuerdo.\nPregunta 2 de la evaluación.");
+
+  // ============ 12a. ANEXO 1 ============
+  s = concept("2.2 · Anexo 1 de 3", "Anexo 1: la lista que usa el inspector", "Lista de verificación",
+    "Lista de verificación de cumplimiento de obligaciones de SST para empresas e instituciones públicas y privadas, talleres artesanales y organizaciones de la economía popular y solidaria.",
+    "AM MDT-2024-196, Disposición General Sexta y Anexo 1.", { symSize: 26 });
+  sub(s, "Cómo está organizada", RX, 1.7, RW);
+  cells(s, [["FaFileAlt", "Datos generales de la empresa"], ["FaClipboardCheck", "Gestión administrativa y técnica"], ["FaTools", "Procedimientos operativos básicos"], ["FaHospital", "Servicios permanentes"]], 2, 2.15, 0.8);
+  tcard(s, RX, 4.15, RW, 1.5, "Cada ítem se califica igual", "Cumple · No cumple · No aplica, con la norma que lo exige y el medio de verificación. El porcentaje de incumplimiento es uno de los criterios para fijar la multa (AM 196, Art. 28).");
+  key(s, "úsala como autoevaluación antes de que llegue la inspección: es la misma lista que llevará el MDT.");
+  footer(s);
+  s.addNotes("Qué es: la Lista de Verificación de Cumplimiento de Obligaciones de SST. La Disposición General Sexta del AM MDT-2024-196 dispone que la Dirección de Seguridad en el Trabajo y Prevención de Riesgos Laborales la emita «para empresas e instituciones públicas y privadas, talleres artesanales y organizaciones de economía popular y solidaria, constante en el Anexo 1», y que pueda actualizarla de oficio.\nEstructura (texto del Anexo 1): datos generales de la empresa (número de trabajadores por grupo, centros de trabajo, horario); normativa legal en SST con la organización de la SST (gestión administrativa y gestión técnica); procedimientos operativos básicos (vigilancia de la salud, accidentes y enfermedades profesionales, inspecciones internas, entre otros) y servicios permanentes (por ejemplo, botiquín, con base en el Código del Trabajo). Cada ítem se marca como cumple, no cumple o no aplica, e indica su base legal: cita artículos del D.E. 255, del AM 196 y la norma técnica como «Acuerdo Ministerial 196 (2024) Anexo 3».\nRelación con las sanciones: el AM 196, Art. 28, usa el porcentaje de incumplimiento en la lista de verificación como criterio para fijar la multa.\nSobre la atribución: los tres Anexos desarrollan el D.E. 255, pero se expidieron como anexos del AM MDT-2024-196 (Disposiciones Generales Sexta, Séptima y Octava). Si un participante dice «el Anexo 1 del D.E. 255», no es un error grave de fondo: es la forma habitual de llamarlos; la cita formal es la del acuerdo.\nActividad sugerida: pide a cada participante que descargue la lista y marque cinco ítems de su empresa.");
+
+  // ============ 12b. ANEXO 2 ============
+  s = concept("2.2 · Anexo 2 de 3", "Anexo 2: cuánto riesgo tiene tu actividad", "Nivel de riesgo",
+    "Tabla de clasificación del nivel de riesgo de las actividades económicas en materia de seguridad y prevención de riesgos laborales.",
+    "AM MDT-2024-196, Disposición General Séptima y Anexo 2.\nD.E. 255, Disp. Transitoria Décima Tercera.", { symSize: 28, howSize: 11 });
+  sub(s, "Tres niveles por código de actividad", RX, 1.7, RW);
+  [["Bajo", P.bone, P.navy], ["Medio", P.sky, P.white], ["Alto", P.navy, P.white]].forEach(([t, f, c], i) => {
+    const x = RX + i * 2.4;
+    card(s, x, 2.15, 2.3, 1.0, f, 0.08);
+    s.addText("Riesgo " + t, { x, y: 2.15, w: 2.3, h: 1.0, fontFace: HF, bold: true, fontSize: 17, color: c === P.white ? P.white : P.navy, align: "center", valign: "middle", margin: 0 });
+  });
+  example(s, "Cada actividad aparece con su código, por ejemplo «A0111.12 Cultivo de maíz — Riesgo Bajo». Busca el código de tu empresa, no su nombre comercial.", 3.35, 1.15);
+  tcard(s, RX, 4.65, RW, 1.05, "Para qué sirve", "Nivel de riesgo + número de trabajadores = responsables de SST obligatorios (D.E. 255, Art. 18).", P.bone, P.navy, 12);
+  key(s, "una clasificación equivocada lleva a contratar menos responsables de SST de los que exige la ley.");
+  footer(s);
+  s.addNotes("Qué es: la Tabla de Clasificación de nivel de riesgo de las actividades económicas en materia de seguridad y prevención de riesgos laborales. La Disposición General Séptima del AM MDT-2024-196 dispone su actualización, «constante en el Anexo 2». El D.E. 255, en su Disposición Transitoria Décima Tercera, había ordenado al ente rector actualizar esa clasificación en cinco meses.\nFormato: lista cada actividad con su código (por ejemplo, A0111.12 Cultivo de maíz), su descripción y su nivel de riesgo: bajo, medio o alto.\nUso práctico: el nivel de riesgo, junto con el número de trabajadores del lugar o centro de trabajo, define qué responsables de SST debe designar el empleador (monitor o técnico de seguridad e higiene y personal de salud), según la tabla del D.E. 255, Art. 18 (siguiente bloque).\nConsejo: busca por el código de la actividad económica, no por el nombre comercial ni por lo que «parece» la empresa. Dos empresas del mismo sector pueden tener códigos con niveles distintos.\nNo afirmes cuántas actividades hay en cada nivel: la tabla es extensa y puede actualizarse.");
+
+  // ============ 12c. ANEXO 3 ============
+  s = concept("2.2 · Anexo 3 de 3", "Anexo 3: los requisitos técnicos", "Norma técnica",
+    "Norma Técnica en Seguridad e Higiene del Trabajo: establece los lineamientos técnicos para la seguridad en el trabajo y la prevención de riesgos laborales en los lugares y centros de trabajo.",
+    "AM MDT-2024-196, Disposición General Octava y Anexo 3, Art. 1.\nD.E. 255, Disp. Transitoria Décima Segunda.", { howSize: 11 });
+  sub(s, "Tres Títulos", RX, 1.7, RW);
+  cells(s, [["FaFlask", "Título I · Higiene industrial: riesgos físicos, químicos y biológicos"], ["FaUsers", "Título II · Riesgos ergonómicos y psicosociales"], ["FaHardHat", "Título III · Seguridad en el trabajo: locativos, máquinas, eléctricos, incendios…"]], 1, 2.15, 0.78, P.bone, 12);
+  tcard(s, RX, 4.85, RW, 0.85, "Obligatoria para todos", "Para todos los empleadores definidos en el D.E. 255 (Anexo 3, Art. 1).", P.bone, P.navy, 12);
+  key(s, "reemplazó a los Arts. 21–184 del D.E. 2393, que siguieron vigentes hasta que se emitió esta norma.");
+  footer(s);
+  s.addNotes("Qué es: la Norma Técnica en Seguridad e Higiene del Trabajo. Su Art. 1 dice que tiene por objeto «establecer los lineamientos técnicos para la seguridad en el trabajo y la prevención de riesgos laborales en los lugares y/o centros de trabajo» y que es de cumplimiento obligatorio para todos los empleadores definidos en el D.E. 255; también aplica a empleadores que comparten un mismo centro de trabajo, con el deber de colaborar.\nOrigen: el D.E. 255, Disposición Transitoria Décima Segunda, ordenó al ente rector emitir la normativa técnica en cinco meses y mantuvo vigentes, mientras tanto, los Arts. 21 a 184 del D.E. 2393 (excepto los Arts. 64, 65 y 67). El AM MDT-2024-196, Disposición General Octava, dispone la emisión de esa normativa, «constante en el Anexo 3».\nEstructura: Título I Higiene industrial (riesgos físicos, químicos y biológicos); Título II Prevención de riesgos ergonómicos y psicosociales; Título III Seguridad en el trabajo (riesgos locativos, mecánicos, eléctricos, incendios y explosiones, entre otros). En el M3 vimos qué artículos corresponden a cada categoría.\nCómo citarlo: la propia lista de verificación oficial lo cita como «Acuerdo Ministerial 196 (2024) Anexo 3».");
 
   // ============ 13. ART. 15 ============
   s = pres.addSlide(); bg(s, P.bone);
@@ -293,6 +375,39 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   });
   footer(s);
   s.addNotes("Cambios clave (recuadro del PDF): (1) su ámbito (Art. 2) incluye expresamente a servidores públicos, Fuerzas Armadas y entidades de seguridad, trabajadores remunerados del hogar, autónomos y sin relación de dependencia; (2) reconoce los riesgos psicosociales como categoría propia (Arts. 40 y 46); (3) fija responsables de SST según número de trabajadores y nivel de riesgo (Art. 18); (4) exige aplicar la jerarquía de controles (Anexo 3); (5) introduce los Servicios Integrales de Salud en el Trabajo; (6) incluye tres Anexos.\nSus disposiciones transitorias dieron a las autoridades plazos de 5 a 6 meses para expedir la normativa complementaria.\n\nPAUSA ACTIVA 1 (10 min) al terminar esta diapositiva: de pie, estiramiento de cuello, hombros, espalda y muñecas; descanso visual mirando a lo lejos; hidratación. Temporizador de la plataforma. Al volver: Acuerdos Ministeriales del MDT.");
+
+  // ============ 14a. RESPONSABLES DE SST ============
+  s = concept("2.2 · D.E. 255, Arts. 18–21", "Responsables de SST: quién y cuántos", "Responsables de SST",
+    "Monitores o técnicos de seguridad e higiene del trabajo y personal de salud en el trabajo que el empleador designa según el número de trabajadores del centro de trabajo y su nivel de riesgo laboral.",
+    "D.E. 255 (2024), Art. 18.\nNivel de riesgo: Anexo 2.", { symSize: 26, defSize: 13 });
+  tcard(s, RX, 1.7, 3.45, 1.6, "Monitor de SHT · Art. 19", "Trabajador designado que acredita competencias, conocimientos y experiencia; actúa solo en su centro de trabajo.", P.bone, P.navy, 11.5);
+  tcard(s, RX + 3.65, 1.7, 3.45, 1.6, "Técnico de SHT · Art. 20", "Profesional con título de tercer o cuarto nivel en SST, registrado por el órgano rector de Educación Superior.", P.bone, P.navy, 11.5);
+  sub(s, "Personal de salud en el trabajo (tabla del Art. 18)", RX, 3.45, RW);
+  const sal = [["1–99", "Médico con 4.º nivel en SST, de visita periódica"], ["100+", "Médico con 4.º nivel en SST y enfermería"], ["300+", "Se incluye un profesional en psicología"], ["1000+", "Se incluye un médico especialista en Medicina del Trabajo"]];
+  sal.forEach(([nn, t], i) => {
+    const x = RX + (i % 2) * 3.6, y = 3.9 + Math.floor(i / 2) * 0.9;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 3.5, h: 0.8, fill: { color: P.white }, line: { color: P.gray, width: 0.75 }, rectRadius: 0.08 });
+    s.addText(nn, { x: x + 0.1, y, w: 0.95, h: 0.8, fontFace: HF, bold: true, fontSize: 15, color: P.orange, margin: 0, valign: "middle" });
+    s.addText(t, { x: x + 1.05, y, w: 2.35, h: 0.8, fontFace: BF, fontSize: 10.5, color: P.navy, margin: 0, valign: "middle" });
+  });
+  key(s, "cuenta los trabajadores del centro de trabajo y busca tu código en el Anexo 2 antes de decidir.");
+  footer(s);
+  s.addNotes("Base legal — D.E. 255, Art. 18: «Los empleadores, conforme el número de trabajadores que laboren en el lugar y/o centro de trabajo, y el nivel de riesgo laboral, designarán los monitores o técnicos de seguridad e higiene del trabajo y personal de salud en el trabajo», según la tabla del mismo artículo.\nSeguridad e higiene (tabla del Art. 18): cruza el tamaño (micro 1–9, pequeña 10–49, mediana A 50–99, mediana B 100–199, grande 200 o más) con el nivel de riesgo (bajo, medio, alto). En las empresas pequeñas y de menor riesgo basta un monitor por centro de trabajo; a mayor tamaño o riesgo se exige un técnico, y en las grandes un técnico adicional por cada 200 trabajadores (riesgo bajo o medio) o por cada 100 (riesgo alto). Revisa la tabla original con los participantes: la copia de texto disponible no permite reproducir celda por celda con seguridad.\nPersonal de salud (tabla del Art. 18): de 1 a 99 trabajadores, un médico con formación de cuarto nivel en SST de visita periódica; desde 100, médico con cuarto nivel en SST y un profesional de enfermería; a partir de 300 se incluye un profesional en psicología; a partir de 1000, un médico con especialidad en Medicina del Trabajo.\nArt. 19 (monitor): trabajador designado por el empleador que acredite competencias, conocimientos y experiencia en seguridad e higiene; cumple sus funciones únicamente en su centro de trabajo. Art. 20 (técnico): profesional con título de tercer y/o cuarto nivel en SST, registrado por el órgano rector en Educación Superior. Art. 21 (médico): cuarto nivel en SST, o médico general con especialidad en Medicina del Trabajo (mínimo 3 años de estudio). Art. 22: los responsables tienen independencia profesional.\nRegistro: los responsables de SST se registran en el SUT con vigencia de 12 meses (AM MDT-2024-196, Art. 20).");
+
+  // ============ 14b. ORGANISMOS PARITARIOS ============
+  s = concept("2.2 · D.E. 255, Arts. 30–34", "Organismos paritarios: la voz de los trabajadores", "Organismos paritarios",
+    "Instancias internas de participación en SST, integradas por los trabajadores del centro de trabajo, para mejorar las condiciones de trabajo, su protección y la productividad. La participación es voluntaria, rotativa y sin remuneración adicional.",
+    "D.E. 255 (2024), Arts. 30–34.\nRegistro en el SUT: AM MDT-2024-196, Art. 20.", { symSize: 24, defSize: 12.5, defH: 2.05, howSize: 11 });
+  const par = [["50 o más", "Comité de SST", "3 representantes de los trabajadores y 3 del empleador, con suplentes. Sesiona cada 2 meses; funciones por 2 años (Art. 32)."], ["10 a 49", "Delegado de SST", "Principal y suplente, elegidos democráticamente por los trabajadores (Art. 33)."], ["1 a 9", "Participación directa", "Todos participan, en coordinación con el responsable de SST (Art. 34)."]];
+  par.forEach(([nn, t, d], i) => {
+    const y = 1.7 + i * 1.35;
+    card(s, RX, y, RW, 1.2, i === 0 ? P.navy : P.bone, 0.08);
+    s.addText(nn, { x: RX + 0.2, y, w: 1.7, h: 1.2, fontFace: HF, bold: true, fontSize: 18, color: P.orange, margin: 0, valign: "middle" });
+    s.addText([{ text: t, options: { bold: true, breakLine: true, fontFace: HF, fontSize: 13 } }, { text: d, options: { fontSize: 11.5 } }], { x: RX + 1.95, y, w: RW - 2.15, h: 1.2, fontFace: BF, color: i === 0 ? P.white : P.navy, margin: 0, valign: "middle" });
+  });
+  key(s, "con exactamente 10 trabajadores, el D.E. 255 pide delegado, pero el AM 196 lo registra en el grupo «1 a 10».", 5.85, 0.7);
+  footer(s);
+  s.addNotes("Definición — D.E. 255, Art. 30: «Los organismos paritarios son instancias internas de participación en materia de seguridad y salud en el trabajo, integrados por los trabajadores del lugar y/o centro de trabajo, con el objetivo de mejorar las condiciones de trabajo, su protección y la productividad laboral. La participación en organismos paritarios será voluntaria, rotativa y sin remuneración adicional».\nArt. 31: para pertenecer, el trabajador debe laborar en ese centro de trabajo y haber aprobado la capacitación que determine el ente rector del trabajo.\nArt. 32 — Comité (50 o más trabajadores): 3 representantes de los trabajadores elegidos por mayoría simple y 3 designados por el empleador, cada uno con su suplente. Eligen presidente y secretario (si el presidente representa al empleador, el secretario representa a los trabajadores, y viceversa). Funciones por dos años, con posibilidad de reelección. Sesiona ordinariamente cada 2 meses y extraordinariamente ante un accidente de trabajo, una presunta enfermedad profesional, después de una inspección o a petición motivada. Acuerdos por mayoría simple; si no la hay, voto dirimente de los responsables de SST.\nArt. 33 — Delegado (10 a 49): un delegado principal y su suplente, elegidos democráticamente por los trabajadores.\nArt. 34 — Participación (1 a 9): todos los trabajadores participan de forma activa, en coordinación con el responsable de SST.\nPunto fino para explicar, no un error del material: el AM MDT-2024-196 agrupa las vigencias del SUT en «1 a 10» (12 meses) y «más de 10» (24 meses). Una empresa con exactamente 10 trabajadores debe tener delegado según el D.E. 255, Art. 33, pero cae en el grupo «1 a 10» del AM 196 a efectos de registro. Si surge la duda, recomienda consultar a la Dirección Regional del Trabajo.");
 
   // ============ 15. ACUERDOS MDT ============
   s = pres.addSlide(); bg(s, P.bone);
@@ -333,25 +448,81 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s = divider("03", "IESS y SUT", "Prestaciones, avisos, registros y sanciones", "d3", "Imagen referencial generada con IA");
   s.addNotes("Dos frentes que el empleador debe atender: ante el IESS (Seguro General de Riesgos del Trabajo, CD 513) y ante el MDT a través del Sistema Único de Trabajo (SUT).");
 
-  // ============ 18. AT vs EP (CD 513) ============
-  s = pres.addSlide(); bg(s, P.bone);
-  kicker(s, "2.4 · Resolución CD 513 — IESS"); title(s, "El SGRT cubre dos contingencias");
-  const cont = [["FaUserInjured", "Accidente de trabajo", "Suceso imprevisto y repentino que ocasione lesión corporal, perturbación funcional, invalidez o muerte inmediata o posterior, con ocasión o como consecuencia del trabajo.", P.navy, P.white], ["FaUserMd", "Enfermedad profesional u ocupacional", "Afección crónica causada de manera directa por el ejercicio de la profesión o labores, y que produce incapacidad.", P.white, P.navy]];
-  cont.forEach(([k, t, d, fill, tc], i) => {
-    const x = 0.6 + i * 6.2;
-    card(s, x, 1.85, 5.95, 3.7, fill);
-    circleIcon(s, k, x + 0.35, 2.15, 1.0, i === 0 ? P.orange : P.bone);
-    s.addText(t, { x: x + 1.55, y: 2.15, w: 4.2, h: 1.0, fontFace: HF, bold: true, fontSize: 20, color: tc, margin: 0, valign: "middle" });
-    s.addText(d, { x: x + 0.35, y: 3.4, w: 5.3, h: 1.9, fontFace: BF, fontSize: 14, color: tc, margin: 0, valign: "top" });
-  });
-  s.addText("Ecuador adopta el listado de enfermedades profesionales de la OIT como referencia.", { x: 0.6, y: 5.85, w: 12.1, h: 0.5, fontFace: QF, italic: true, fontSize: 16, color: P.navy, margin: 0 });
+  // ============ 18a. ACCIDENTE DE TRABAJO ============
+  s = concept("2.4 · CD 513 — Concepto 1 de 6", "Accidente de trabajo", "Accidente de trabajo",
+    "Todo suceso imprevisto y repentino que sobrevenga por causa, consecuencia o con ocasión del trabajo, originado por la actividad laboral relacionada con el puesto, que ocasione lesión corporal o perturbación funcional, una incapacidad, o la muerte inmediata o posterior.",
+    "Resolución CD 513 (IESS), Art. 11.\nD.E. 255 (2024), Art. 3, num. 1.", { symSize: 26, defSize: 12.5, defH: 2.05 });
+  sub(s, "Tres elementos que deben concurrir", RX, 1.7, RW);
+  cells(s, [["FaExclamationTriangle", "Suceso imprevisto y repentino"], ["FaBriefcase", "Por causa, consecuencia u ocasión del trabajo"], ["FaUserInjured", "Lesión, perturbación funcional, incapacidad o muerte"]], 1, 2.15, 0.62, P.bone, 12);
+  example(s, "En Industrias del Litoral S.A., un operador se corta la mano con una cizalla durante su turno: es un accidente de trabajo.", 4.5, 1.15);
+  key(s, "el aviso al IESS se presenta en el término de 10 días desde el siniestro (CD 513, Art. 44).");
   footer(s);
-  s.addNotes("La Resolución C.D. 513, aprobada por el Consejo Directivo del IESS, establece el Reglamento del Seguro General de Riesgos del Trabajo (SGRT). Regula las prestaciones económicas y asistenciales que el IESS otorga a los trabajadores afectados por accidentes de trabajo o enfermedades profesionales u ocupacionales.\nYa vimos estas definiciones en el M1: aquí el foco es qué consecuencias tienen para el empleador y para el trabajador.");
+  s.addNotes("Definición — CD 513, Art. 11: «Para efectos de este Reglamento, accidente del trabajo es todo suceso imprevisto y repentino que sobrevenga por causa, consecuencia o con ocasión del trabajo originado por la actividad laboral relacionada con el puesto de trabajo, que ocasione en el afiliado lesión corporal o perturbación funcional, una incapacidad, o la muerte inmediata o posterior». El mismo artículo extiende el concepto a los trabajadores sin relación de dependencia o autónomos.\nArt. 12 — eventos calificados como AT: en el lugar de trabajo o fuera de él con ocasión del trabajo; en misión o comisión de servicio; por acción de terceros, del empleador o de otro trabajador durante las tareas; durante pausas si el trabajador está a disposición del empleador; en actividades gremiales o sindicales; el accidente in itinere (trayecto domicilio–trabajo sin interrupciones ni desvíos por interés personal, que debe comprobarse).\nArt. 13 — no se consideran AT, entre otros: embriaguez o efecto de drogas (salvo que un tercero lo provoque dolosamente), accidente provocado intencionalmente, riña, juego o intento de suicidio, delito con sentencia condenatoria y caso fortuito o fuerza mayor ajena al trabajo.\nPregunta al grupo: ¿una caída en la escalera de la casa mientras se teletrabaja es AT? Deja que discutan con los Arts. 11 y 12; la respuesta depende de que se compruebe la relación con el trabajo.");
+
+  // ============ 18b. ENFERMEDAD PROFESIONAL ============
+  s = concept("2.4 · CD 513 — Concepto 2 de 6", "Enfermedad profesional u ocupacional", "Enfermedad profesional",
+    "Afecciones crónicas causadas de manera directa por el ejercicio de la profesión u ocupación que realiza el trabajador y como resultado de la exposición a factores de riesgo, que producen o no incapacidad laboral.",
+    "Resolución CD 513 (IESS), Art. 6.\nD.E. 255 (2024), Art. 3, num. 25.", { symSize: 24 });
+  sub(s, "¿Cómo se reconoce?", RX, 1.7, RW);
+  tcard(s, RX, 2.15, 3.45, 1.85, "Lista de la OIT", "Son enfermedades profesionales las publicadas en la lista de la Organización Internacional del Trabajo.");
+  tcard(s, RX + 3.65, 2.15, 3.45, 1.85, "Calificación de la CVIRP", "O las que determine la CVIRP, comprobando la relación causa–efecto con el informe técnico del SGRT.");
+  example(s, "Un operador de prensa expuesto durante años a ruido sin protección presenta pérdida auditiva: se notifica como presunta enfermedad profesional.", 4.2, 1.45);
+  key(s, "«producen o no incapacidad»: hay enfermedad profesional aunque el trabajador siga trabajando. Aviso: 10 días (Art. 45).");
+  footer(s);
+  s.addNotes("Definición — CD 513, Art. 6: «Enfermedades Profesionales u Ocupacionales. Son afecciones crónicas, causadas de una manera directa por el ejercicio de la profesión u ocupación que realiza el trabajador y como resultado de la exposición a factores de riesgo, que producen o no incapacidad laboral».\nSegundo inciso: «Se considerarán enfermedades profesionales u ocupacionales las publicadas en la lista de la Organización Internacional del Trabajo OIT, así como las que determinare la CVIRP para lo cual se deberá comprobar la relación causa–efecto entre el trabajo desempeñado y la enfermedad crónica resultante en el asegurado, a base del informe técnico del SGRT».\nCorrección respecto de la versión anterior de esta diapositiva: decía «y que produce incapacidad». El texto de la CD 513 dice lo contrario: «que producen o no incapacidad laboral». Es una diferencia importante: la empresa debe notificar la presunta enfermedad aunque el trabajador no haya dejado de trabajar.\nAviso: en el término de 10 días desde el diagnóstico presuntivo (CD 513, Art. 45). Los factores de riesgo de las EP están en el Art. 9 y la relación causa–efecto en el Art. 10.\nCVIRP: Comité de Valuación de Incapacidades y de Responsabilidad Patronal. SGRT: Seguro General de Riesgos del Trabajo.");
+
+  // ============ 18c. INCAPACIDAD TEMPORAL ============
+  s = concept("2.4 · CD 513 — Concepto 3 de 6", "Incapacidad temporal: no puede ir a trabajar, por ahora", "Incapacidad temporal",
+    "La del trabajador que, por una enfermedad profesional o un accidente de trabajo, está imposibilitado temporalmente para concurrir a laborar y recibe atención médica, quirúrgica, hospitalaria o de rehabilitación, incluidos los períodos de observación.",
+    "Resolución CD 513 (IESS), Arts. 20–25.", { symSize: 26, defSize: 12.5, defH: 2.05, titleSize: 28 });
+  tcard(s, RX, 1.7, 3.45, 1.9, "1 · Subsidio", "Desde el día siguiente, por el período que señale el médico tratante, hasta 1 año (Art. 22).", P.bone, P.navy, 12);
+  tcard(s, RX + 3.65, 1.7, 3.45, 1.9, "2 · Pensión provisional", "Si persiste la imposibilidad: 80 % del promedio de 360 días, hasta 12 meses (Arts. 24–25).", P.bone, P.navy, 12);
+  tcard(s, RX, 3.8, RW, 1.85, "Estabilidad laboral · Art. 21", "El IESS notifica al empleador la obligación de mantener la relación laboral mientras el trabajador recibe el subsidio y durante el año de pensión provisional.", P.navy, P.navy, 12.5);
+  key(s, "al terminar la pensión provisional, la CVIRP decide: incapacidad permanente o recuperación (Art. 24).");
+  footer(s);
+  s.addNotes("Definición — CD 513, Art. 20: «Es la que se produce cuando el trabajador, debido a una enfermedad profesional u ocupacional; o accidente de trabajo, se encuentra imposibilitado temporalmente para concurrir a laborar, y recibe atención médica, quirúrgica, hospitalaria o de rehabilitación y tratándose de períodos de observación». Calificada, genera derecho a subsidio y a pensión provisional, según corresponda.\nArt. 22 — Subsidio: desde el día siguiente de producida la incapacidad, por el período que señale el médico tratante, hasta un (1) año, en los porcentajes que fija la normativa de subsidios económicos del IESS (no los cites de memoria: remite a esa normativa).\nArts. 24–25 — Pensión provisional: si al terminar el período de subsidio persiste la imposibilidad, previa valoración médica; no puede superar 12 meses; equivale al 80 % del promedio mensual de la remuneración de aportación de los 360 días anteriores al accidente o a la calificación de la enfermedad. El afiliado debe someterse a los tratamientos y evaluaciones; si no lo hace, se suspende el pago.\nAl concluir, nueva valoración: la CVIRP resuelve si hay incapacidad permanente parcial, total, absoluta o recuperación (Art. 24).\nArt. 21 — Estabilidad: la unidad de Riesgos del Trabajo notifica al empleador la obligación de mantener la relación laboral durante el subsidio y el año de pensión provisional.");
+
+  // ============ 18d. INCAPACIDAD PERMANENTE PARCIAL ============
+  s = concept("2.4 · CD 513 — Concepto 4 de 6", "Incapacidad permanente parcial: queda una secuela", "Permanente parcial",
+    "La que deja al trabajador, por un AT o una EP, reducciones anatómicas o perturbaciones funcionales definitivas: una secuela para su profesión u ocupación habitual, sin impedirle realizar las tareas fundamentales.",
+    "Resolución CD 513 (IESS), Arts. 28–32 y Disposición Final Segunda.", { symSize: 26, defSize: 13, howSize: 11, titleSize: 28 });
+  card(s, RX, 1.7, RW, 1.0, P.navy, 0.1);
+  s.addText("INDEMNIZACIÓN = % CVIRP × PROMEDIO MENSUAL × 60", { x: RX + 0.25, y: 1.7, w: RW - 0.5, h: 1.0, fontFace: HF, bold: true, fontSize: 16, color: P.white, margin: 0, valign: "middle", align: "center" });
+  tcard(s, RX, 2.9, 3.45, 1.55, "Pago único", "Indemnización global única, pagadera una sola vez (Art. 32).", P.bone, P.navy, 12);
+  tcard(s, RX + 3.65, 2.9, 3.45, 1.55, "Varios siniestros", "Los grados se suman, pero el total no supera el 80 % (Art. 31).", P.bone, P.navy, 12);
+  card(s, RX, 4.65, RW, 1.05, P.bone, 0.08);
+  s.addImage({ data: ic.FaExclamationTriangle, x: RX + 0.25, y: 4.9, w: 0.55, h: 0.55 });
+  s.addText([{ text: "Tope: dos cifras en la misma norma. ", options: { bold: true } }, { text: "El Art. 32 dice 100 SBU; la Disposición Final Segunda fija un máximo de 50 SBU." }], { x: RX + 1.0, y: 4.65, w: RW - 1.2, h: 1.05, fontFace: BF, fontSize: 12, color: P.navy, margin: 0, valign: "middle" });
+  key(s, "el porcentaje de incapacidad lo fija la CVIRP con el Cuadro Valorativo del Segundo Anexo de la CD 513 (Art. 30).");
+  footer(s);
+  s.addNotes("Definición — CD 513, Art. 28: «Es la que se produce cuando el trabajador, como consecuencia de una enfermedad profesional u ocupacional, o accidente de trabajo; y que debido a que presenta reducciones anatómicas o perturbaciones funcionales definitivas; presenta una secuela de su siniestro para el ejercicio de la profesión u ocupación habitual, sin impedirle realizar las tareas fundamentales».\nArt. 29: derecho a indemnización, sin perjuicio de la pensión de vejez. Art. 30: la CVIRP dictamina el grado con el Cuadro Valorativo de Incapacidades Permanentes Parciales (Segundo Anexo de la CD 513). Art. 31: puede elevarse hasta un 10 % por factores de ponderación; si hay nuevos siniestros, los grados se suman, pero el total no supera el 80 %.\nArt. 32 — Cuantía: porcentaje de incapacidad × promedio mensual de la remuneración de aportación del año anterior × 60 mensualidades (cinco años de protección), pagadero por una sola vez, «con un límite máximo de cien (100) salarios básicos unificados».\nATENCIÓN — conflicto en la misma resolución: la Disposición Final Segunda dice que, por la relación entre egresos e ingresos del seguro, «se determina un máximo de cincuenta (50) salarios básicos unificados del trabajador en general para la entrega de la prestación por indemnización». La Disposición General Séptima también usa 50 SBU para la reliquidación por agravamiento. No enseñes una sola cifra como definitiva: explica que hay dos y que el valor aplicado debe confirmarse con el IESS o con la versión vigente y codificada de la CD 513.\nSi la pregunta 9 de la evaluación pregunta por el tope, revisa su redacción en el material del instructor antes de aplicarla.");
+
+  // ============ 18e. INCAPACIDAD PERMANENTE TOTAL ============
+  s = concept("2.4 · CD 513 — Concepto 5 de 6", "Incapacidad permanente total: no puede volver a su oficio", "Permanente total",
+    "La que inhabilita al trabajador para todas o las fundamentales tareas de su profesión u oficio habitual, y es compatible con la realización de una tarea distinta a la que ocasionó la incapacidad.",
+    "Resolución CD 513 (IESS), Arts. 33–35.", { symSize: 28, titleSize: 28 });
+  bigfig(s, "80 %", "Pensión mensual del promedio de la remuneración base de aportación de los 360 días anteriores (Art. 34).");
+  tcard(s, RX, 3.35, 3.45, 2.3, "Otra tarea, sí", "Puede hacer una tarea distinta a la que causó la incapacidad. Para volver a cotizar necesita autorización del Director del SGRT (Art. 33).", P.bone, P.navy, 11.5);
+  tcard(s, RX + 3.65, 3.35, 3.45, 2.3, "Supervivientes", "Si el asegurado fallece, causa pensiones de viudedad y orfandad (Art. 34).", P.bone, P.navy, 11.5);
+  key(s, "inhabilita para su oficio habitual, no para todo trabajo: esa es la diferencia con la absoluta.");
+  footer(s);
+  s.addNotes("Definición — CD 513, Art. 33: «Es aquella que inhabilita al trabajador para la realización de todas o las fundamentales tareas de su profesión u oficio habitual, y es compatible con la realización de una tarea distinta a la que ocasionó esta incapacidad». Se produce por reducciones anatómicas o perturbaciones funcionales definitivas.\nVolver a cotizar: con autorización expresa del Director del Seguro General de Riesgos, según su capacidad laboral remanente (Art. 33).\nArt. 34 — Pensión: 80 % del promedio mensual de la remuneración base de aportación de los 360 días anteriores a la fecha del accidente o de la calificación de la enfermedad; si no acredita 360 días, el promedio del tiempo aportado. Causa pensiones de viudedad y orfandad.\nArt. 35: la pensión cesa, entre otras causas, por ingresar al Seguro General Obligatorio sin autorización, por negarse a los tratamientos o por acogerse a la jubilación por invalidez.\nEjemplo para el aula: un soldador que pierde la visión de un ojo podría no volver a soldar, pero sí trabajar en bodega. Aclara que la calificación siempre la hace la CVIRP.");
+
+  // ============ 18f. INCAPACIDAD PERMANENTE ABSOLUTA ============
+  s = concept("2.4 · CD 513 — Concepto 6 de 6", "Incapacidad permanente absoluta: ninguna ocupación", "Permanente absoluta",
+    "La que inhabilita por completo al asegurado para toda profesión u ocupación y le obliga a requerir de otra persona para su cuidado y atención permanente.",
+    "Resolución CD 513 (IESS), Arts. 36–39.", { symSize: 26, titleSize: 28 });
+  bigfig(s, "100 %", "Pensión mensual del promedio de la remuneración de los 360 días anteriores (Art. 38).");
+  tcard(s, RX, 3.35, 3.45, 2.3, "Causas · Art. 37", "Además, el artículo enumera lesiones de origen laboral que producen esta incapacidad, como hemiplejía o cuadriplejía.", P.bone, P.navy, 11.5);
+  tcard(s, RX + 3.65, 3.35, 3.45, 2.3, "Supervivientes", "Si el asegurado fallece, causa pensiones de viudedad y orfandad (Art. 38).", P.bone, P.navy, 11.5);
+  key(s, "temporal → parcial → total → absoluta: a mayor pérdida de capacidad, mayor prestación.");
+  footer(s);
+  s.addNotes("Definición — CD 513, Art. 36: «Es aquella que le inhabilita por completo al asegurado para el ejercicio de toda profesión u ocupación, requiriendo de otra persona para su cuidado y atención permanente». Se produce por un AT o una EP con reducciones anatómicas o perturbaciones funcionales definitivas.\nArt. 37: también producen IPA ciertas lesiones de origen laboral, entre ellas la alteración orgánica o funcional que produzca hemiplejía o cuadriplejía, y otras lesiones definitivas que no permitan una actividad laboral rentable (lee la lista completa en la norma si te preguntan).\nArt. 38 — Pensión: 100 % del promedio mensual de la remuneración de los 360 días anteriores. Causa pensiones de viudedad y orfandad. Art. 39: causas de cesación.\nCierre del bloque: la diapositiva siguiente reúne las cinco prestaciones en una sola referencia rápida.");
 
   // ============ 19. PRESTACIONES ============
   s = pres.addSlide(); bg(s, P.white);
-  kicker(s, "2.4 · Prestaciones del SGRT"); title(s, "Más grave la incapacidad, mayor la prestación");
-  const pre = [["IT", "Incapacidad temporal", "Subsidio desde el día siguiente, hasta 1 año; luego pensión provisional hasta 12 meses", "Arts. 20–24", P.gray, P.navy], ["IPP", "Permanente parcial", "Indemnización global única: % × promedio × 60 mensualidades (máx. 100 SBU)", "Arts. 28–32", P.sky, P.white], ["IPT", "Permanente total", "Pensión mensual del 80 % del promedio de remuneración", "Arts. 33–34", P.navy, P.white], ["IPA", "Permanente absoluta", "Pensión mensual del 100 % del promedio de remuneración", "Arts. 36–38", P.navy, P.white], ["†", "Muerte", "Montepío (viudedad y orfandad) y auxilio de funerales", "Arts. 40–42", P.coal, P.white]];
+  kicker(s, "2.4 · Referencia rápida"); title(s, "Más grave la incapacidad, mayor la prestación");
+  const pre = [["IT", "Incapacidad temporal", "Subsidio desde el día siguiente, hasta 1 año; luego pensión provisional (80 %) hasta 12 meses", "Arts. 20–24", P.gray, P.navy], ["IPP", "Permanente parcial", "Indemnización global única: % × promedio × 60 (tope: 100 SBU en el Art. 32; 50 SBU en la Disp. Final 2.ª)", "Arts. 28–32", P.sky, P.white], ["IPT", "Permanente total", "Pensión mensual del 80 % del promedio de remuneración", "Arts. 33–34", P.navy, P.white], ["IPA", "Permanente absoluta", "Pensión mensual del 100 % del promedio de remuneración", "Arts. 36–38", P.navy, P.white], ["†", "Muerte", "Montepío (viudedad y orfandad) y auxilio de funerales", "Arts. 40–42", P.coal, P.white]];
   pre.forEach(([ab, t, d, a, fill, tc], i) => {
     const x = 0.6 + i * 2.45, hh = 3.0 + i * 0.3, y = 6.25 - hh;
     s.addShape(pres.shapes.RECTANGLE, { x, y, w: 2.3, h: hh, fill: { color: fill } });
@@ -361,7 +532,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     s.addText("CD 513, " + a, { x: x + 0.2, y: 5.85, w: 1.95, h: 0.3, fontFace: HF, bold: true, fontSize: 9, color: i === 0 ? P.navy : i === 1 ? P.white : P.gray, margin: 0 });
   });
   footer(s);
-  s.addNotes("Estructura de prestaciones (2.4.2):\nIT — Art. 20: subsidio (Art. 22) desde el día siguiente a la incapacidad, hasta 1 año, en los porcentajes de la normativa de subsidios del IESS; si persiste, pensión provisional (Art. 24) hasta 12 meses. Estabilidad laboral garantizada (Art. 21).\nIPP — Art. 28: indemnización global única (Art. 32): % de incapacidad fijado por la CVIRP × promedio mensual de aportación × 60 mensualidades; pago único con un máximo de 100 SBU (pregunta 9 de la evaluación).\nIPT — Art. 33: pensión mensual (Art. 34) del 80 % del promedio mensual de la remuneración de aportación (último año o 5 mejores años, si es mayor). Compatible con una tarea distinta.\nIPA — Art. 36: pensión mensual (Art. 38) del 100 %. Inhabilita para toda profesión y requiere cuidado permanente de otra persona.\nMuerte — Art. 40: pensiones de montepío (Art. 41) y auxilio de funerales (Art. 42), según la Ley de Seguridad Social y la reglamentación del IESS.\nLa prevención de riesgos (Arts. 4 y 51–57) y la asistencia médica y rehabilitación (Arts. 4, 18 y 59–61) también son prestaciones del SGRT (tabla 2.1.4).");
+  s.addNotes("Estructura de prestaciones (2.4.2):\nIT — Art. 20: subsidio (Art. 22) desde el día siguiente a la incapacidad, hasta 1 año, en los porcentajes de la normativa de subsidios del IESS; si persiste, pensión provisional (Arts. 24–25) del 80 %, hasta 12 meses. Estabilidad laboral garantizada (Art. 21).\nIPP — Art. 28: indemnización global única (Art. 32): % de incapacidad fijado por la CVIRP × promedio mensual de aportación × 60 mensualidades; pago único. Tope: el Art. 32 dice 100 SBU, pero la Disposición Final Segunda de la misma CD 513 fija un máximo de 50 SBU; explica ambas cifras (pregunta 9 de la evaluación: revisa su redacción).\nIPT — Art. 33: pensión mensual (Art. 34) del 80 % del promedio mensual de la remuneración de aportación (360 días anteriores). Compatible con una tarea distinta.\nIPA — Art. 36: pensión mensual (Art. 38) del 100 %. Inhabilita para toda profesión y requiere cuidado permanente de otra persona.\nMuerte — Art. 40: pensiones de montepío (Art. 41) y auxilio de funerales (Art. 42), según la Ley de Seguridad Social y la reglamentación del IESS.\nLa prevención de riesgos (Arts. 4 y 51–57) y la asistencia médica y rehabilitación (Arts. 4, 18 y 59–61) también son prestaciones del SGRT (tabla 2.1.4).");
 
   // ============ 20. OBLIGACIONES IESS ============
   s = pres.addSlide(); bg(s, P.navy);
@@ -378,7 +549,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s.addImage({ data: ic.FaExclamationTriangle, x: 0.95, y: 5.45, w: 0.7, h: 0.7 });
   s.addText([{ text: "Si no notificas a tiempo, ", options: { bold: true, color: P.navy } }, { text: "el SGRT puede imputar al empleador el costo total de las prestaciones (gastos médicos y rentas) y el MDT puede multar.", options: { color: P.coal } }], { x: 1.9, y: 5.15, w: 10.6, h: 1.3, fontFace: BF, fontSize: 14, margin: 0, valign: "middle" });
   footer(s, true);
-  s.addNotes("Obligaciones ante el IESS (2.4.3): aviso de AT en el término de 10 días desde el siniestro (Art. 44); aviso de EP en el término de 10 días desde el diagnóstico médico presuntivo (Art. 45); remitir cada año, en enero, los índices de frecuencia, gravedad y tasa de riesgo (Art. 57). Además: evaluaciones médicas pre ocupacionales, periódicas, de reintegro y de retiro (D.E. 255, Art. 3) en el formulario FEMO; implementar el Sistema de Gestión de SST conforme a las normas técnicas del IESS; investigar los AT con la metodología del IESS; colaborar con los auditores del SGRT; registrar en el SUT el programa de vigilancia de la salud, con vigencia de 12 meses (AM MDT-2024-196, Arts. 19–20).\nConsecuencia del incumplimiento: si el empleador no notifica oportunamente un AT, el SGRT puede imputarle el costo total de las prestaciones pagadas al trabajador, incluidos gastos médicos y rentas. Además, el MDT puede multar conforme al AM MDT-2024-196. El término de 10 días (Art. 44) corre desde la fecha del siniestro. Según el PDF, un aviso presentado después de 3 años no genera derecho a prestaciones (Art. 22).\n«Término» se cuenta en días hábiles: es la pregunta 3 de la evaluación.\n\nPAUSA ACTIVA 2 (10 min) al terminar esta diapositiva. Al volver: el SUT.");
+  s.addNotes("Obligaciones ante el IESS (2.4.3): aviso de AT en el término de 10 días desde el siniestro (Art. 44); aviso de EP en el término de 10 días desde el diagnóstico médico presuntivo (Art. 45); remitir cada año, en enero, los índices de frecuencia, gravedad y tasa de riesgo (Art. 57). Además: implementar los mecanismos de prevención de riesgos del trabajo de la CD 513, Art. 55 (identificación, medición, evaluación y control de factores de riesgo, vigilancia ambiental y de la salud); investigar los accidentes de trabajo y la presunción de enfermedades profesionales (D.E. 255, Art. 15, num. 8); colaborar con las investigaciones de las unidades de Riesgos del Trabajo (CD 513, Art. 56); realizar las evaluaciones médicas pre ocupacional, periódica, de reintegro y de retiro (D.E. 255, Art. 3, num. 14) y registrar en el SUT el programa de vigilancia de la salud, con vigencia de 12 meses (AM MDT-2024-196, Arts. 19–20).\nCorrección respecto de la versión anterior: se retiraron el «formulario FEMO» (no aparece en la CD 513 ni en el D.E. 255) y el «Sistema de Gestión conforme a las normas técnicas del IESS»: la CD 513 derogó el SART (CD 333) en su Disposición Final Primera, y lo exigible hoy son los mecanismos de prevención del Art. 55.\nConsecuencia del incumplimiento: si el empleador no notifica oportunamente un AT, el SGRT puede imputarle el costo total de las prestaciones pagadas al trabajador, incluidos gastos médicos y rentas. Además, el MDT puede multar conforme al AM MDT-2024-196. El término de 10 días (Art. 44) corre desde la fecha del siniestro. Según el PDF, un aviso presentado después de 3 años no genera derecho a prestaciones (Art. 22).\n«Término» se cuenta en días hábiles: es la pregunta 3 de la evaluación.\n\nPAUSA ACTIVA 2 (10 min) al terminar esta diapositiva. Al volver: el SUT.");
 
   // ============ 21. SUT VIGENCIAS ============
   s = pres.addSlide(); bg(s, P.bone);
@@ -392,10 +563,10 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     s.addText(lbl, { x: bx + m * unit + 0.12, y, w: 1.4, h: 0.55, fontFace: HF, bold: true, fontSize: 12, color: m === 24 ? P.navy : P.sky, margin: 0, valign: "middle" });
   });
   card(s, 0.6, 5.85, 12.15, 0.75, P.white, 0.1);
-  s.addText([{ text: "Además:  ", options: { bold: true, color: P.orange } }, { text: "matriz de riesgos (inicial, periódica e inmediata ante accidentes o cambios) · avisos al IESS (10 días) · índices (enero)", options: { color: P.navy } }], { x: 0.85, y: 5.85, w: 11.7, h: 0.75, fontFace: BF, fontSize: 12.5, margin: 0, valign: "middle" });
+  s.addText([{ text: "No es SUT, es IESS:  ", options: { bold: true, color: P.orange } }, { text: "avisos de AT y EP en 10 días (CD 513, Arts. 44–45) e índices en enero (Art. 57), por el sistema del IESS.", options: { color: P.navy } }], { x: 0.85, y: 5.85, w: 11.7, h: 0.75, fontFace: BF, fontSize: 12.5, margin: 0, valign: "middle" });
   source(s, "Vigencias: AM MDT-2024-196, Arts. 19–20. Los nombres de los módulos de la plataforma pueden cambiar.");
   footer(s);
-  s.addNotes("¿Qué es el SUT? Plataforma digital del MDT (www.trabajo.gob.ec) en la que los empleadores gestionan en línea sus procesos laborales, incluido el registro, reporte y control de los documentos de SST. Uso obligatorio para todos los empleadores del sector privado con relación de dependencia.\nMódulos (2.5.1): Registro de Empleador (una vez, se actualiza ante cambios). Reglamento de higiene y seguridad (más de 10 trabajadores): aprobación por la Dirección Regional del Trabajo; se descarga en 15 días tras su aprobación (MDT-2024-196, Art. 19); vigencia 24 meses (Art. 20). Plan de Prevención de Riesgos Laborales (1 a 10 trabajadores): reemplaza al reglamento en empresas pequeñas (Art. 18); 12 meses. Organismos paritarios: 24 meses (más de 10) / 12 meses (1 a 10). Responsables de SST (monitor, técnico y personal de salud): 12 meses. Programas de prevención de riesgos psicosociales y de consumo de alcohol, tabaco u otras drogas; plan anual de capacitaciones; prevención de amenazas naturales y riesgos antrópicos; vigilancia de la salud: registro anual (Art. 19), 12 meses. Matriz de riesgos laborales (D.E. 255, Art. 47): inicial, periódica e inmediata ante accidentes o cambios. Accidentes y EP: aviso al IESS (CD 513, Arts. 44 y 45), término de 10 días. Índices de siniestralidad (IF, IG y tasa de riesgo; CD 513, Art. 57): anual (enero).\n\nEJERCICIO «Mi calendario SUT» (8 min): con esta tabla, cada participante anota en qué mes vence el próximo registro de su empresa (o de una empresa que conozca). Pregunta al grupo: ¿quién no sabe la fecha? Ese es el primer hallazgo.");
+  s.addNotes("¿Qué es el SUT? Plataforma digital del MDT (www.trabajo.gob.ec) en la que los empleadores gestionan en línea sus procesos laborales, incluido el registro, reporte y control de los documentos de SST. Uso obligatorio para todos los empleadores del sector privado con relación de dependencia.\nMódulos (2.5.1): Registro de Empleador (una vez, se actualiza ante cambios). Reglamento de higiene y seguridad (más de 10 trabajadores): aprobación por la Dirección Regional del Trabajo; se descarga en 15 días tras su aprobación (MDT-2024-196, Art. 19); vigencia 24 meses (Art. 20). Plan de Prevención de Riesgos Laborales (1 a 10 trabajadores): reemplaza al reglamento en empresas pequeñas (Art. 18); 12 meses. Organismos paritarios: 24 meses (más de 10) / 12 meses (1 a 10). Responsables de SST (monitor, técnico y personal de salud): 12 meses. Programas de prevención de riesgos psicosociales y de consumo de alcohol, tabaco u otras drogas; plan anual de capacitaciones; prevención de amenazas naturales y riesgos antrópicos; vigilancia de la salud: registro anual (Art. 19), 12 meses. Lo que NO es un registro del SUT (corrección respecto de la versión anterior): los avisos de accidente y de enfermedad profesional (CD 513, Arts. 43–45, término de 10 días) y los índices de siniestralidad (IF, IG y tasa de riesgo; CD 513, Art. 57, en enero) se presentan al IESS. La matriz de riesgos (D.E. 255, Art. 47: inicial, periódica e inmediata ante accidentes o cambios) no figura entre los registros de los Arts. 18–20 del AM 196: es el sustento técnico del reglamento o plan de prevención y de los programas, y el inspector la pide en la visita.\n\nEJERCICIO «Mi calendario SUT» (8 min): con esta tabla, cada participante anota en qué mes vence el próximo registro de su empresa (o de una empresa que conozca). Pregunta al grupo: ¿quién no sabe la fecha? Ese es el primer hallazgo.");
 
   // ============ 22. SANCIONES ============
   s = pres.addSlide(); bg(s, P.white);
@@ -423,8 +594,8 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s.addImage({ data: ic.FaCalW, x: 0.95, y: 2.15, w: 0.9, h: 0.9 });
   s.addText("Un calendario de obligaciones SUT con alertas mensuales.", { x: 0.95, y: 3.25, w: 4.4, h: 1.6, fontFace: QF, italic: true, fontSize: 22, color: P.white, margin: 0, valign: "top" });
   s.addText("En una inspección, el MDT revisa el historial de registros y su vigencia.", { x: 0.95, y: 5.0, w: 4.4, h: 1.1, fontFace: BF, fontSize: 13, color: P.gray, margin: 0, valign: "top" });
-  s.addText("Los tres errores más comunes", { x: 6.1, y: 1.8, w: 6.6, h: 0.5, fontFace: HF, bold: true, fontSize: 17, color: P.navy, margin: 0 });
-  const err = [["FaFileAlt", "Subir documentos con formato incorrecto"], ["FaSyncAlt", "No actualizar la matriz de riesgos tras cambios de proceso"], ["FaUserMd", "No registrar al médico ocupacional"]];
+  s.addText("Tres errores que conviene evitar", { x: 6.1, y: 1.8, w: 6.6, h: 0.5, fontFace: HF, bold: true, fontSize: 17, color: P.navy, margin: 0 });
+  const err = [["FaFileAlt", "Subir documentos con formato incorrecto"], ["FaSyncAlt", "Dejar vencer los registros anuales (responsables y programas)"], ["FaUserMd", "No registrar al personal de salud que exige el Art. 18"]];
   err.forEach(([k, t], i) => {
     const y = 2.5 + i * 1.3;
     card(s, 6.1, y, 6.65, 1.1, P.white, 0.1);
@@ -432,7 +603,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     s.addText(t, { x: 7.15, y, w: 5.4, h: 1.1, fontFace: BF, bold: true, fontSize: 14, color: P.navy, margin: 0, valign: "middle" });
   });
   footer(s);
-  s.addNotes("No esperes el vencimiento de los plazos para actualizar el SUT. Establece en tu empresa un calendario de obligaciones SUT con alertas mensuales. Los errores más comunes son: (1) subir documentos con formato incorrecto; (2) no actualizar la matriz de riesgos tras cambios de proceso; (3) no registrar el médico ocupacional. En una inspección especializada, el MDT revisa el historial de registros del SUT y su vigencia.");
+  s.addNotes("No esperes el vencimiento de los plazos para actualizar el SUT. Establece en tu empresa un calendario de obligaciones SUT con alertas mensuales. Tres errores que conviene evitar (experiencia práctica, no estadística oficial): (1) subir documentos con formato incorrecto; (2) dejar vencer los registros de 12 meses (responsables de SST y programas); (3) no registrar al personal de salud que exige el D.E. 255, Art. 18. En una inspección especializada, el MDT revisa el historial de registros del SUT y su vigencia.");
 
   // ============ 24. DIVISOR 04 ============
   s = divider("04", "Referentes internacionales", "OSHA e ISO 45001:2018", "d4", "Imagen referencial generada con IA");
@@ -541,7 +712,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   kicker(s, "2.7 · Tabla comparativa"); title(s, "D.E. 255 vs ISO 45001 vs OSHA");
   const hdr = (t) => ({ text: t, options: { bold: true, color: P.white, fill: { color: P.navy }, fontFace: HF, fontSize: 13, align: "center" } });
   const rowC = (a, b, c, d, i) => [{ text: a, options: { bold: true, color: P.navy, fontFace: HF, fill: { color: i % 2 ? P.white : P.bone } } }, { text: b, options: { fill: { color: i % 2 ? P.white : P.bone } } }, { text: c, options: { fill: { color: i % 2 ? P.white : P.bone } } }, { text: d, options: { fill: { color: i % 2 ? P.white : P.bone } } }];
-  const tb = [["Naturaleza", "Obligatoria (ley nacional)", "Voluntaria (certificación)", "Obligatoria (en EE.UU.)"], ["Alcance", "Ecuador", "Internacional", "EE.UU. (y multinacionales)"], ["Enfoque", "Requisitos técnicos y administrativos", "Sistema de gestión (proceso)", "Estándares técnicos por industria"], ["Estructura", "9 Títulos + 3 Anexos", "Cláusulas 1–10 (HLS)", "Partes 1904–1928 del 29 CFR"], ["Mejora continua", "Mencionada (implícita)", "Ciclo PHVA (explícito)", "Estándares de cumplimiento"], ["Participación", "Comité (50+), delegado (10–49) o directa (1–9)", "Consulta y participación activa", "Derecho a conocer riesgos"], ["Certificación", "No aplica (es ley)", "Por tercera parte", "No; inspección estatal"]];
+  const tb = [["Naturaleza", "Obligatoria (ley nacional)", "Voluntaria (certificación)", "Obligatoria (en EE.UU.)"], ["Alcance", "Ecuador", "Internacional", "EE.UU. (y multinacionales)"], ["Enfoque", "Requisitos técnicos y administrativos", "Sistema de gestión (proceso)", "Estándares técnicos por industria"], ["Estructura", "9 Títulos; Anexos 1–3 (AM 196)", "Cláusulas 1–10 (HLS)", "Partes 1904–1928 del 29 CFR"], ["Mejora continua", "Mencionada (implícita)", "Ciclo PHVA (explícito)", "Estándares de cumplimiento"], ["Participación", "Comité (50+), delegado (10–49) o directa (1–9)", "Consulta y participación activa", "Derecho a conocer riesgos"], ["Certificación", "No aplica (es ley)", "Por tercera parte", "No; inspección estatal"]];
   const rows = [[{ text: "", options: { fill: { color: P.navy } } }, hdr("D.E. 255 (Ecuador)"), hdr("ISO 45001:2018"), hdr("OSHA (EE.UU.)")], ...tb.map((r, i) => rowC(...r, i))];
   s.addTable(rows, { x: 0.6, y: 1.7, w: 12.15, colW: [2.25, 3.4, 3.2, 3.3], rowH: 0.6, fontFace: BF, fontSize: 12, color: P.coal, valign: "middle", border: { type: "solid", pt: 0.5, color: "DDDDDD" }, margin: [3, 8, 3, 8] });
   footer(s);
@@ -549,10 +720,10 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
 
   // ============ 31. ACTIVIDAD ============
   s = pres.addSlide(); bg(s, P.white);
-  kicker(s, "Actividad práctica · 45 min"); title(s, "Caso: Constructora Andina S.A.", { w: 12 });
+  kicker(s, "Actividad práctica · 45 min"); title(s, "Caso: Industrias del Litoral S.A.", { w: 12 });
   s.addImage({ data: ph.crane, x: 0.6, y: 1.6, w: 5.6, h: 3.9 });
   credit(s, "Imagen referencial generada con IA", 0.6, 5.25, 5.6);
-  s.addText([{ text: "85 trabajadores", options: { bold: true, color: P.navy } }, { text: "  ·  edificios residenciales  ·  3 obras  ·  Quito", options: { color: P.coal } }], { x: 0.6, y: 5.65, w: 5.6, h: 0.4, fontFace: BF, fontSize: 12, margin: 0 });
+  s.addText([{ text: "85 trabajadores", options: { bold: true, color: P.navy } }, { text: "  ·  metalmecánica  ·  2 líneas  ·  Guayaquil", options: { color: P.coal } }], { x: 0.6, y: 5.65, w: 5.6, h: 0.4, fontFace: BF, fontSize: 12, margin: 0 });
   s.addText("Lo que encontró el inspector del MDT", { x: 6.6, y: 1.6, w: 6.1, h: 0.4, fontFace: HF, bold: true, fontSize: 14, color: P.orange, margin: 0 });
   const hall = ["Sin Reglamento Interno de SST aprobado ni registrado en el SUT", "Accidente de hace 12 días (fractura de cúbito) sin aviso al IESS", "Sin médico ocupacional: «no es obligatorio para nuestro tamaño»", "Matriz de riesgos de 2021, sin riesgos psicosociales", "Sin Comité de Seguridad y Salud en el Trabajo"];
   hall.forEach((t, i) => {
@@ -563,12 +734,12 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   card(s, 6.6, 5.6, 6.15, 0.9, P.navy, 0.1);
   s.addText([{ text: "Tu tarea: ", options: { bold: true, color: P.orange } }, { text: "infracciones con su artículo · comité · consecuencias del aviso tardío · médico ocupacional · plan de 90 días", options: { color: P.white } }], { x: 6.85, y: 5.6, w: 5.75, h: 0.9, fontFace: BF, fontSize: 12, margin: 0, valign: "middle" });
   footer(s);
-  s.addNotes("Tiempo: 30 min de trabajo + 15 min de puesta en común. Materiales: hoja de trabajo (descargable desde la plataforma) y acceso al SUT (opcional). Competencia: evaluar el cumplimiento normativo de una organización.\nCaso: Constructora Andina S.A., Quito. 85 trabajadores; construcción de edificios residenciales; fundada en 2015; 3 obras en curso. En una visita de inspección del MDT se detectó: 1) no tiene Reglamento Interno de SST aprobado y registrado en el SUT; 2) no ha notificado al IESS un accidente de trabajo ocurrido hace 12 días (fractura de cúbito); 3) no cuenta con médico ocupacional (alega que no es obligatorio para su tamaño); 4) matriz de riesgos desactualizada (2021) y sin riesgos psicosociales; 5) no ha conformado el Comité de SST.\nPreguntas: 1. Identifica TODAS las infracciones y, para cada una, cita el artículo del D.E. 255, de su Anexo 3 o de la CD 513 que se incumple. 2. ¿Qué norma obliga a tener Comité de SST y cómo debe integrarse? (pista: D.E. 255, Arts. 30–33). 3. Accidente no notificado: ¿qué consecuencias legales enfrenta ante el IESS y el MDT? Fundamenta con la CD 513. 4. ¿Es correcto que no necesita médico ocupacional? Revisa el Art. 18 del D.E. 255 y el Anexo 2 (nivel de riesgo de la construcción) para 85 trabajadores. 5. Elabora un plan de acción de 90 días, priorizando por urgencia legal.\nCriterios de evaluación: identificación correcta y completa de las infracciones; aplicación precisa de la normativa con artículos específicos; coherencia del plan con los plazos normativos; calidad del análisis. Puntuación máxima: 10 puntos.\nDinámica sugerida: grupos de 3–4 en salas paralelas; cada grupo presenta una pregunta en la puesta en común y los demás completan.");
+  s.addNotes("Tiempo: 30 min de trabajo + 15 min de puesta en común. Materiales: hoja de trabajo (descargable desde la plataforma) y acceso al SUT (opcional). Competencia: evaluar el cumplimiento normativo de una organización.\nCaso (empresa ficticia): Industrias del Litoral S.A., Guayaquil. 85 trabajadores en total; manufactura metalmecánica (corte, doblado y soldadura de piezas); dos líneas de producción. Es la misma empresa ficticia del resto del curso, vista aquí como planta completa. En una visita de inspección del MDT se detectó: 1) no tiene Reglamento Interno de SST aprobado y registrado en el SUT; 2) no ha notificado al IESS un accidente de trabajo ocurrido hace 12 días (fractura de cúbito); 3) no cuenta con médico ocupacional (alega que no es obligatorio para su tamaño); 4) matriz de riesgos desactualizada (2021) y sin riesgos psicosociales; 5) no ha conformado el Comité de SST.\nPreguntas: 1. Identifica TODAS las infracciones y, para cada una, cita el artículo del D.E. 255, del Anexo 3 (norma técnica del AM MDT-2024-196) o de la CD 513 que se incumple. 2. ¿Qué norma obliga a tener Comité de SST y cómo debe integrarse? (pista: D.E. 255, Arts. 30–33). 3. Accidente no notificado: ¿qué consecuencias legales enfrenta ante el IESS y el MDT? Fundamenta con la CD 513. 4. ¿Es correcto que no necesita médico ocupacional? Revisa el Art. 18 del D.E. 255 (de 1 a 99 trabajadores se exige un médico con cuarto nivel en SST de visita periódica) y busca en el Anexo 2 el código de su actividad para conocer su nivel de riesgo. 5. Elabora un plan de acción de 90 días, priorizando por urgencia legal.\nCriterios de evaluación: identificación correcta y completa de las infracciones; aplicación precisa de la normativa con artículos específicos; coherencia del plan con los plazos normativos; calidad del análisis. Puntuación máxima: 10 puntos.\nDinámica sugerida: grupos de 3–4 en salas paralelas; cada grupo presenta una pregunta en la puesta en común y los demás completan.");
 
   // ============ 32. PUNTOS CLAVE ============
   s = pres.addSlide(); bg(s, P.navy);
   kicker(s, "Puntos clave"); title(s, "Lo que te llevas hoy", { color: P.white });
-  const keys = ["Constitución > Convenios OIT > Código del Trabajo > D.E. 255 > Acuerdos MDT > normas de la empresa", "El D.E. 255 reemplazó al 2393: 9 Títulos y 3 Anexos", "CD 513: aviso de accidente en el término de 10 días", "SUT: registros con vigencia; multas de 3 a 20 SBU", "OSHA 1910 y 1926: referentes técnicos, no ley en Ecuador", "ISO 45001: voluntaria, 10 cláusulas, ciclo PHVA"];
+  const keys = ["Constitución > Convenios OIT > Código del Trabajo > D.E. 255 > Acuerdos MDT > normas de la empresa", "El D.E. 255 reemplazó al 2393; los Anexos 1–3 lo desarrollan", "CD 513: aviso de accidente en el término de 10 días", "SUT: registros con vigencia; multas de 3 a 20 SBU", "OSHA 1910 y 1926: referentes técnicos, no ley en Ecuador", "ISO 45001: voluntaria, 10 cláusulas, ciclo PHVA"];
   keys.forEach((t, i) => {
     const col = i % 3, row = Math.floor(i / 3), x = 0.6 + col * 4.1, y = 1.85 + row * 2.3;
     card(s, x, y, 3.85, 2.05, i === 2 ? P.bone : P.coal);
@@ -576,7 +747,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     s.addText(t, { x: x + 0.3, y: y + 0.8, w: 3.3, h: 1.15, fontFace: HF, bold: true, fontSize: i === 0 ? 12.5 : 15, color: i === 2 ? P.navy : P.white, margin: 0, valign: "top" });
   });
   footer(s, true);
-  s.addNotes("Resumen del módulo (tabla del PDF): D.E. 255 (2024) es el Reglamento de SST vigente; reemplazó al D.E. 2393; 9 Títulos y 3 Anexos (lista de verificación, clasificación de riesgo por actividad económica y norma técnica). Jerarquía: Constitución > Convenios OIT > Código del Trabajo > D.E. 255 > Acuerdos MDT > normas empresariales. CD 513 regula el SGRT; aviso de accidente: término de 10 días (Art. 44). SUT: plataforma del MDT para registrar las obligaciones de SST con sus vigencias (AM MDT-2024-196); multas de 3 a 20 SBU según el Mandato 8 y los criterios del AM 196. OSHA 29 CFR: estándar técnico de EE.UU.; las Partes 1910 y 1926 son las más relevantes. ISO 45001:2018: norma voluntaria de SG-SST, estructura HLS de 10 cláusulas, ciclo PHVA, sustituye a OHSAS 18001:2007, certificable.\nRetoma la lista del rompehielos «La norma que me pidieron»: pide que ubiquen cada obligación en su norma.\nEVALUACIÓN: 10 preguntas, 1 punto cada una, mínimo 7/10. Las respuestas están en el material del instructor; no las muestres en pantalla.");
+  s.addNotes("Resumen del módulo (tabla del PDF): D.E. 255 (2024) es el Reglamento de SST vigente; reemplazó al D.E. 2393; 9 Títulos; lo desarrollan los Anexos 1–3 expedidos con el AM MDT-2024-196 (lista de verificación, clasificación de riesgo por actividad económica y norma técnica). Jerarquía: Constitución > Convenios OIT > Código del Trabajo > D.E. 255 > Acuerdos MDT > normas empresariales. CD 513 regula el SGRT; aviso de accidente: término de 10 días (Art. 44). SUT: plataforma del MDT para registrar las obligaciones de SST con sus vigencias (AM MDT-2024-196); multas de 3 a 20 SBU según el Mandato 8 y los criterios del AM 196. OSHA 29 CFR: estándar técnico de EE.UU.; las Partes 1910 y 1926 son las más relevantes. ISO 45001:2018: norma voluntaria de SG-SST, estructura HLS de 10 cláusulas, ciclo PHVA, sustituye a OHSAS 18001:2007, certificable.\nRetoma la lista del rompehielos «La norma que me pidieron»: pide que ubiquen cada obligación en su norma.\nEVALUACIÓN: 10 preguntas, 1 punto cada una, mínimo 7/10. Las respuestas están en el material del instructor; no las muestres en pantalla.");
 
   // ============ 33. CIERRE ============
   s = pres.addSlide(); bg(s, P.navy);
@@ -593,7 +764,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   });
   s.addText("Ing. Héctor Clavijo Ayala  ·  #HablemosClarodeSST", { x: 0.6, y: 6.6, w: 12.13, h: 0.4, fontFace: BF, fontSize: 12, color: P.orange, align: "center", margin: 0 });
   n++;
-  s.addNotes("Referencias del módulo: Constitución (2008); D.E. 255 (2024) y Anexos 1–3; Código del Trabajo (Arts. 42, 45, 410); IESS (2016) Resolución C.D. 513; AM MDT-2024-196, MDT-2017-0082 y MDT-2017-0135; Decisión 584 de la CAN y Resolución 957; OSHA 29 CFR Part 1910; ISO 45001:2018; SUT (www.trabajo.gob.ec).");
+  s.addNotes("Referencias del módulo: Constitución (2008); D.E. 255 (2024); AM MDT-2024-196 y sus Anexos 1–3; Código del Trabajo (Arts. 42, 45, 410); IESS (2016) Resolución C.D. 513; AM MDT-2024-196, MDT-2017-0082 y MDT-2017-0135; Decisión 584 de la CAN y Resolución 957; OSHA 29 CFR Part 1910; ISO 45001:2018; SUT (www.trabajo.gob.ec).");
 
   require("fs").writeFileSync("dividers.json", JSON.stringify(dividers));
   await pres.writeFile({ fileName: "Modulo_02_Marco_normativo.pptx" });
