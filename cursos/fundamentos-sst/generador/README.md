@@ -6,7 +6,9 @@ Modelo visual aprobado como prueba en el Módulo 1 (marca #HablemosClarodeSST).
 - `build_m1.js`: arma el PPTX del Módulo 1 (PptxGenJS). Copiar como `build_mN.js` para cada módulo.
 - `transitions.py`: agrega transiciones (fundido; empuje en los divisores de sección).
 
-Requisitos: `npm i pptxgenjs react react-dom react-icons sharp` y las fuentes Montserrat, Inter y Playfair Display.
+Requisitos: `npm i pptxgenjs react react-dom react-icons sharp` y las fuentes Montserrat y Playfair Display.
+
+**Tipografía:** títulos y cuerpo en Montserrat; citas en Playfair Display. Se dejó de usar Inter en el cuerpo porque, si no está instalada en el equipo, PowerPoint la sustituye por otra fuente y el texto ajustado se descuadra (palabras repetidas al saltar de línea).
 
 ```
 node build_m1.js

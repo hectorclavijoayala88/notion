@@ -7,7 +7,7 @@ const fa = require("react-icons/fa");
 const A = require("./art");
 
 const P = { navy: "1A2B4A", orange: "E85D26", bone: "F5F3EF", sky: "5B8DB8", coal: "2C2C2C", gray: "9AA5B4", white: "FFFFFF" };
-const HF = "Montserrat", BF = "Inter", QF = "Playfair Display";
+const HF = "Montserrat", BF = "Montserrat", QF = "Playfair Display";
 const W = 13.333, H = 7.5;
 
 const png = async (svgStr, w) => "data:image/png;base64," + (await sharp(Buffer.from(svgStr), { density: 200 }).resize(w).png().toBuffer()).toString("base64");
