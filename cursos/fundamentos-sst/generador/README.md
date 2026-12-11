@@ -41,3 +41,9 @@ python3 transitions.py Modulo_01_Fundamentos_SST.pptx M1_final.pptx
 
 - `build_m4.js`: 36 diapositivas (v2: en el bloque 01 cada concepto —dB, dB(A), lux, ppm y mg/m³, TWA, TLV/PEL/VLA, tipos de TLV, LEL, WBGT, m/s² A(8) y fracciones— tiene su diapositiva con «¿Qué es?» y «¿Cómo se mide?», más una referencia rápida) (agenda de 180 min, rompehielos, dinámicas y pausa en las notas del orador; caso de 45 min y evaluación en la plataforma).
 - `img/canva/H1…H6.png`: imágenes propias generadas con IA en Canva (portada, divisores 01–04 y caso). `H4_div.png` es el recorte de H4 para el divisor 03.
+
+## Módulo 5 — Ergonomía y factores psicosociales
+
+- Generador: `build_m5.js` (42 diapositivas). Imágenes `img/canva/E1.png` a `E6.png` (Canva, referenciales con IA).
+- Estructura: portada, ruta + agenda (4 h) en notas, objetivos; 01 Conceptos y escalas (MET, Borg, RULA, REBA, RWL, LI, TME, CoPsoQ, burnout, NTP + referencia rápida); 02 Ergonomía; 03 Factores psicosociales; 04 Intervención; caso Industrias del Litoral S.A. (40 min); puntos clave; cierre.
+- Correcciones al material, verificadas en el D.E. 255, su Anexo 3 y la CD 513 (PDF en Drive) y en fuentes del INSST: NTP 703 (CoPsoQ) vs. NTP 926 (F-PSICO); CoPsoQ-istas21 v2 en 6 grupos; Anexo 3 Arts. 20–22 y 28; jerarquía "control sobre el trabajador" (D.E. 255, Art. 49); cifra ×15 acotada a Silverstein y col. (1987); WBGT sin cifras; MET del Compendio 2024; Total Worker Health (NIOSH); ISO 45001 6.1.2.1; CD 513 Primer Anexo 2.3 y 2.4. Detalle en las notas del orador.
