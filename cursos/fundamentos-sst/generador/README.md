@@ -37,5 +37,5 @@ python3 transitions.py Modulo_01_Fundamentos_SST.pptx M1_final.pptx
 
 ## Módulo 4 — Higiene industrial (3 h)
 
-- `build_m4.js`: 30 diapositivas (agenda de 180 min, rompehielos, dinámicas y pausa en las notas del orador; caso de 45 min y evaluación en la plataforma).
+- `build_m4.js`: 36 diapositivas (v2: en el bloque 01 cada concepto —dB, dB(A), lux, ppm y mg/m³, TWA, TLV/PEL/VLA, tipos de TLV, LEL, WBGT, m/s² A(8) y fracciones— tiene su diapositiva con «¿Qué es?» y «¿Cómo se mide?», más una referencia rápida) (agenda de 180 min, rompehielos, dinámicas y pausa en las notas del orador; caso de 45 min y evaluación en la plataforma).
 - `img/canva/H1…H6.png`: imágenes propias generadas con IA en Canva (portada, divisores 01–04 y caso). `H4_div.png` es el recorte de H4 para el divisor 03.

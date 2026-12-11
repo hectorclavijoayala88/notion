@@ -103,10 +103,10 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     card(s, x, y, w, 0.42, fill, 0.2);
     s.addText(t, { x, y, w, h: 0.42, fontFace: HF, bold: true, fontSize: 11, color, align: "center", valign: "middle", margin: 0 });
   };
-  const formula = (s, label, f, x, y, w, h, dark = true) => {
+  const formula = (s, label, f, x, y, w, h, dark = true, fs = 20) => {
     card(s, x, y, w, h, dark ? P.navy : P.bone, 0.1);
     s.addText(label, { x: x + 0.3, y: y + 0.15, w: w - 0.6, h: 0.3, fontFace: HF, bold: true, fontSize: 10, color: P.orange, charSpacing: 3, margin: 0 });
-    s.addText(f, { x: x + 0.3, y: y + 0.45, w: w - 0.6, h: h - 0.55, fontFace: HF, bold: true, fontSize: 20, color: dark ? P.white : P.navy, margin: 0, valign: "middle" });
+    s.addText(f, { x: x + 0.3, y: y + 0.45, w: w - 0.6, h: h - 0.55, fontFace: HF, bold: true, fontSize: fs, color: dark ? P.white : P.navy, margin: 0, valign: "middle" });
   };
 
   // ============ 1. PORTADA ============
@@ -142,7 +142,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s.addText([{ text: "Cierre:  ", options: { bold: true, color: P.orange } }, { text: "evaluación higiénica de una fábrica de muebles  ·  evaluación de 10 preguntas en la plataforma (mínimo 7/10)", options: { color: P.white } }],
     { x: 0.9, y: 5.6, w: 11.6, h: 0.85, fontFace: BF, fontSize: 14, valign: "middle", margin: 0 });
   footer(s);
-  s.addNotes("AGENDA DE REFERENCIA (3 h = 180 min; horas contadas desde el inicio):\n0:00 Bienvenida, repaso del M3, objetivos y rompehielos (10 min)\n0:10 Bloque 01 · Conceptos y unidades + concepto y objetivos de la higiene industrial (30 min)\n0:40 Bloque 02 · Agentes físicos + dinámica «¿Cuánto tiempo puedo estar aquí?» (25 min)\n1:05 PAUSA ACTIVA (10 min)\n1:15 Bloque 03 · Agentes químicos, HDS y agentes biológicos + dinámica «Encuentra la sección 8» (25 min)\n1:40 Bloque 04 · Evaluación higiénica, valores límite y vigilancia de la salud (25 min)\n2:05 Caso práctico: fábrica de muebles (30 min de trabajo + 15 de puesta en común)\n2:50 Puntos clave y cierre (10 min)\nLa evaluación (10 preguntas, unos 20 min según el material) se rinde en la plataforma al terminar la sesión.\nEl material propone 60–90 min para el caso; en esta sesión de 3 h se reduce a 45 min. Si el tiempo no alcanza, los pasos 5 y 6 del caso (exámenes médicos y párrafo para la gerencia) pueden quedar como tarea.\nSi un bloque se alarga, recorta radiaciones y agentes biológicos (se presentan como panorama), no el ruido, la HDS ni el IE, que se usan en el caso.");
+  s.addNotes("AGENDA DE REFERENCIA (3 h = 180 min; horas contadas desde el inicio):\n0:00 Bienvenida, repaso del M3, objetivos y rompehielos (10 min)\n0:10 Bloque 01 · Conceptos y unidades (una diapositiva por concepto: qué es y cómo se mide) + referencia rápida + concepto y objetivos de la higiene industrial (40 min)\n0:50 Bloque 02 · Agentes físicos + dinámica «¿Cuánto tiempo puedo estar aquí?» (20 min)\n1:10 PAUSA ACTIVA (10 min)\n1:20 Bloque 03 · Agentes químicos, HDS y agentes biológicos + dinámica «Encuentra la sección 8» (20 min)\n1:40 Bloque 04 · Evaluación higiénica, valores límite y vigilancia de la salud (25 min)\n2:05 Caso práctico: fábrica de muebles (30 min de trabajo + 15 de puesta en común)\n2:50 Puntos clave y cierre (10 min)\nLa evaluación (10 preguntas, unos 20 min según el material) se rinde en la plataforma al terminar la sesión.\nEl material propone 60–90 min para el caso; en esta sesión de 3 h se reduce a 45 min. Si el tiempo no alcanza, los pasos 5 y 6 del caso (exámenes médicos y párrafo para la gerencia) pueden quedar como tarea.\nSi un bloque se alarga, recorta radiaciones y agentes biológicos (se presentan como panorama), no el ruido, la HDS ni el IE, que se usan en el caso.");
 
   // ============ 3. OBJETIVOS ============
   s = pres.addSlide(); bg(s, P.white);
@@ -165,132 +165,227 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s = divider("01", "Conceptos y unidades", "El lenguaje del higienista", "d1", AI);
   s.addNotes("Antes de hablar de agentes, construimos el lenguaje técnico del módulo. La higiene industrial trabaja con unidades propias —decibeles, luxes, partes por millón, porcentajes de explosividad— que tienen su propia lógica. Entender qué mide cada unidad y por qué se usa es el primer paso para interpretar correctamente un informe de evaluación higiénica.");
 
+  // ---------- plantilla de concepto: ¿qué es? / ¿cómo se mide? ----------
+  const RX = 5.65, RW = 7.1;
+  const concept = (k, ttl, sym, def, how, o = {}) => {
+    const s = pres.addSlide(); bg(s, o.bg || P.white);
+    kicker(s, k); title(s, ttl);
+    card(s, 0.6, 1.7, 4.7, 4.85, P.navy);
+    s.addText(sym, { x: 0.9, y: 1.85, w: 4.1, h: 0.85, fontFace: HF, bold: true, fontSize: o.symSize || 36, color: P.orange, margin: 0, valign: "middle" });
+    s.addText("¿QUÉ ES?", { x: 0.9, y: 2.8, w: 4.1, h: 0.3, fontFace: HF, bold: true, fontSize: 10, color: P.gray, charSpacing: 3, margin: 0 });
+    s.addText(def, { x: 0.9, y: 3.12, w: 4.1, h: o.defH || 2.0, fontFace: BF, fontSize: o.defSize || 14, color: P.white, margin: 0, valign: "top" });
+    s.addShape(pres.shapes.RECTANGLE, { x: 0.9, y: 5.2, w: 0.8, h: 0.05, fill: { color: P.orange } });
+    s.addText("¿CÓMO SE MIDE?", { x: 0.9, y: 5.32, w: 4.1, h: 0.3, fontFace: HF, bold: true, fontSize: 10, color: P.gray, charSpacing: 3, margin: 0 });
+    s.addText(how, { x: 0.9, y: 5.62, w: 4.1, h: 0.85, fontFace: BF, fontSize: 12, color: "D6DCE4", margin: 0, valign: "top" });
+    return s;
+  };
+  const key = (s, t, y = 5.85, h = 0.7) => {
+    card(s, RX, y, RW, h, P.orange, 0.08);
+    s.addText([{ text: "Dato clave:  ", options: { bold: true } }, { text: t }], { x: RX + 0.25, y, w: RW - 0.5, h, fontFace: BF, fontSize: 12.5, color: P.navy, margin: 0, valign: "middle" });
+  };
+  const sub = (s, t, x, y, w) => s.addText(t, { x, y, w, h: 0.35, fontFace: HF, bold: true, fontSize: 13, color: P.navy, margin: 0 });
+
   // ============ 5. DECIBEL ============
-  s = pres.addSlide(); bg(s, P.white);
-  kicker(s, "0.1 · Decibel"); title(s, "El ruido se mide en una escala logarítmica");
-  card(s, 0.6, 1.75, 4.6, 2.4, P.navy, 0.1);
-  s.addText("60 dB + 60 dB =", { x: 0.9, y: 1.95, w: 4.0, h: 0.6, fontFace: HF, bold: true, fontSize: 24, color: P.white, margin: 0 });
-  s.addText("63 dB", { x: 0.9, y: 2.55, w: 4.0, h: 0.9, fontFace: HF, bold: true, fontSize: 48, color: P.orange, margin: 0 });
-  s.addText("no 120 dB", { x: 0.9, y: 3.45, w: 4.0, h: 0.5, fontFace: QF, italic: true, fontSize: 18, color: P.gray, margin: 0 });
-  s.addText([{ text: "Doble de intensidad: ", options: { bold: true, color: P.navy } }, { text: "+3 dB", options: { color: P.orange, bold: true, breakLine: true } }, { text: "Diez veces la intensidad: ", options: { bold: true, color: P.navy } }, { text: "+10 dB", options: { color: P.orange, bold: true } }],
-    { x: 0.6, y: 4.4, w: 4.6, h: 0.9, fontFace: BF, fontSize: 14, margin: 0, valign: "top" });
-  s.addText("Los decibeles no se suman de forma aritmética.", { x: 0.6, y: 5.4, w: 4.6, h: 0.6, fontFace: QF, italic: true, fontSize: 15, color: P.coal, margin: 0 });
-  const dbs = [[30, "Biblioteca, susurro", P.sky], [60, "Conversación a 1 m", P.sky], [85, "Límite de acción OSHA (8 h)", "F4A27F"], [90, "Límite permisible OSHA (8 h)", "F4A27F"], [100, "Motosierra · máx. 15 min sin EPP (ACGIH)", P.orange], [110, "Martillo neumático · máx. ≈ 1,5 min (ACGIH)", P.orange], [130, "Umbral del dolor", P.navy], [140, "Daño instantáneo posible", P.navy]];
+  s = concept("0.1 · Unidad del ruido", "Decibel (dB)", "dB",
+    "La unidad que mide la intensidad del sonido. No es lineal: es una escala logarítmica. Si la intensidad física se duplica, el nivel sube solo 3 dB; si se multiplica por 10, sube 10 dB.",
+    "Con sonómetro o dosímetro. La escala va de 0 dB (umbral de audición) a 140 dB (umbral del dolor).");
+  card(s, RX, 1.7, 2.3, 4.0, P.bone);
+  s.addText([{ text: "60 dB", options: { breakLine: true } }, { text: "+ 60 dB", options: { breakLine: true } }, { text: "= 63 dB", options: { color: P.orange, fontSize: 30, breakLine: true } }], { x: RX + 0.2, y: 1.85, w: 1.95, h: 2.4, fontFace: HF, bold: true, fontSize: 22, color: P.navy, margin: 0, valign: "top" });
+  s.addText("no 120 dB: los decibeles no se suman de forma aritmética", { x: RX + 0.2, y: 4.3, w: 1.95, h: 1.3, fontFace: QF, italic: true, fontSize: 12.5, color: P.coal, margin: 0, valign: "top" });
+  const dbs = [[30, "Biblioteca, susurro", P.sky], [60, "Conversación a 1 m", P.sky], [80, "Tráfico intenso, aspiradora", P.sky], [85, "Límite de acción OSHA (8 h)", "F4A27F"], [90, "Límite permisible OSHA (8 h)", "F4A27F"], [100, "Motosierra: máx. 15 min sin EPP", P.orange], [110, "Martillo neumático: máx. ≈ 1,5 min", P.orange], [130, "Umbral del dolor", P.navy], [140, "Daño instantáneo posible", P.navy]];
   dbs.forEach(([v, t, c], i) => {
-    const y = 1.75 + i * 0.56, bw = (v / 140) * 3.4;
-    s.addText(v + " dB", { x: 5.6, y, w: 0.95, h: 0.44, fontFace: HF, bold: true, fontSize: 12, color: P.navy, margin: 0, valign: "middle" });
-    s.addShape(pres.shapes.RECTANGLE, { x: 6.55, y: y + 0.07, w: bw, h: 0.3, fill: { color: c } });
-    s.addText(t, { x: 6.65 + bw, y, w: 12.75 - (6.65 + bw), h: 0.44, fontFace: BF, fontSize: 11, color: P.coal, margin: 0, valign: "middle" });
+    const y = 1.7 + i * 0.445, x0 = RX + 3.25, bw = (v / 140) * 1.5;
+    s.addText(v + " dB", { x: RX + 2.5, y, w: 0.75, h: 0.4, fontFace: HF, bold: true, fontSize: 10.5, color: P.navy, margin: 0, valign: "middle" });
+    s.addShape(pres.shapes.RECTANGLE, { x: x0, y: y + 0.09, w: bw, h: 0.22, fill: { color: c } });
+    s.addText(t, { x: x0 + bw + 0.1, y, w: RX + RW - (x0 + bw + 0.1), h: 0.4, fontFace: BF, fontSize: 10, color: P.coal, margin: 0, valign: "middle" });
   });
-  source(s, "Escala de referencia y tiempos con el criterio ACGIH (tasa de intercambio de 3 dB) · Sección 0.1 del módulo.");
+  key(s, "dos ruidos iguales juntos suman 3 dB; tiempos máximos según ACGIH (tasa de intercambio de 3 dB).", 5.9, 0.65);
   footer(s);
-  s.addNotes("El decibel mide la intensidad del sonido en una escala logarítmica: cuando la intensidad física se duplica, el nivel solo sube 3 dB; cuando se multiplica por 10, sube 10 dB. Por eso no se pueden sumar decibeles de forma aritmética: 60 dB + 60 dB = 63 dB.\n¿Por qué logarítmica? El oído percibe desde 0 dB (umbral de audición) hasta 140 dB (umbral del dolor). En escala lineal, el sonido más fuerte sería 10.000.000.000.000 veces más intenso que el más suave; la escala logarítmica comprime ese rango de 0 a 140.\nTabla completa del módulo: 0 dB silencio absoluto; 30 dB biblioteca; 60 dB conversación; 80 dB tráfico intenso, aspiradora (riesgo leve con exposición prolongada); 85 dB límite de acción OSHA (8 h, audiometría obligatoria en OSHA); 90 dB límite permisible OSHA (8 h); 100 dB motosierra, taladro neumático (máx. 15 min sin EPP, ACGIH); 110 dB concierto de rock, martillo neumático (máx. ≈ 1,5 min sin EPP, ACGIH); 130 dB despegue de avión a 30 m (umbral del dolor); 140 dB disparo junto al oído (daño instantáneo posible).\nPregunta al grupo: si dos compresores de 90 dB funcionan juntos, ¿cuánto marca el sonómetro? (93 dB).");
+  s.addNotes("DEFINICIÓN (0.1 del material): el decibel mide la intensidad del sonido. No es una unidad lineal: es una escala logarítmica. Cada vez que la intensidad física del sonido se duplica, el nivel en decibeles solo aumenta 3 dB; cuando la intensidad se multiplica por 10, el nivel aumenta 10 dB. Por eso no se pueden «sumar decibeles» de forma aritmética: 60 dB + 60 dB = 63 dB, no 120 dB.\n¿Por qué logarítmica? El oído percibe desde 0 dB (umbral de audición) hasta 140 dB (umbral del dolor). En escala lineal, el sonido más fuerte sería 10.000.000.000.000 veces más intenso que el más suave; la escala logarítmica comprime ese rango de 0 a 140.\nTabla completa: 0 dB silencio absoluto; 30 dB biblioteca, susurro; 60 dB conversación a 1 m; 80 dB tráfico intenso, aspiradora (riesgo leve con exposición prolongada); 85 dB límite de acción OSHA (8 h; audiometría obligatoria en OSHA); 90 dB límite permisible OSHA (8 h; controles obligatorios); 100 dB motosierra, taladro neumático (máx. 15 min sin EPP, ACGIH, tasa de 3 dB); 110 dB concierto de rock, martillo neumático (máx. ≈ 1,5 min sin EPP, ACGIH); 130 dB despegue de avión a 30 m (umbral del dolor); 140 dB disparo junto al oído (daño instantáneo posible).\nPregunta al grupo: si dos compresores de 90 dB funcionan juntos, ¿cuánto marca el sonómetro? (93 dB).");
 
-  // ============ 6. dB(A) y LUX ============
-  s = pres.addSlide(); bg(s, P.bone);
-  kicker(s, "0.1 – 0.2 · dB(A) y lux"); title(s, "Medir como oye el oído y donde trabaja el ojo");
-  card(s, 0.6, 1.75, 5.9, 4.7, P.white);
-  circleIcon(s, "FaHeadphones", 0.9, 2.0, 0.85, P.bone);
-  s.addText("dB(A): ponderación A", { x: 1.95, y: 2.0, w: 4.4, h: 0.85, fontFace: HF, bold: true, fontSize: 19, color: P.navy, margin: 0, valign: "middle" });
-  s.addText("El oído es más sensible a las frecuencias medias (1 000–4 000 Hz). El filtro A aproxima el resultado a lo que el oído realmente percibe.", { x: 0.9, y: 3.05, w: 5.3, h: 1.4, fontFace: BF, fontSize: 13.5, color: P.coal, margin: 0, valign: "top" });
-  pill(s, "Todos los límites de ruido: en dB(A)", 0.9, 4.6, 5.3);
-  pill(s, "Sonómetro: filtro A · respuesta lenta (Slow)", 0.9, 5.2, 5.3, P.navy, P.white);
-  card(s, 6.85, 1.75, 5.9, 4.7, P.white);
-  circleIcon(s, "FaSun", 7.15, 2.0, 0.85, P.bone);
-  s.addText("Lux: iluminancia", { x: 8.2, y: 2.0, w: 4.4, h: 0.85, fontFace: HF, bold: true, fontSize: 19, color: P.navy, margin: 0, valign: "middle" });
-  const lx = [["100 lx", "Bodega, pasillo de planta"], ["300 lx", "Oficina: escritura, monitores"], ["500 lx", "Tornería, ensamble general"], ["1 000 lx", "Electrónica, inspección fina"]];
+  // ============ 6. dB(A) ============
+  s = concept("0.1 · Ponderación A", "dB(A): el decibel como lo oye el oído", "dB(A)",
+    "Nivel sonoro al que se le aplica la ponderación A: un filtro matemático que aproxima el resultado a lo que el oído humano realmente percibe. El oído es más sensible a las frecuencias medias (1 000–4 000 Hz) y menos a las bajas y muy altas.",
+    "Sonómetro configurado en filtro A y respuesta lenta (Slow), como se exige en las mediciones de higiene industrial.", { defSize: 13.5 });
+  const cmp = [["dB", "Nivel sin ponderar: no considera cómo percibe el oído cada frecuencia.", P.bone, P.navy], ["dB(A)", "Nivel ponderado con el filtro A: se aproxima a la sensibilidad del oído humano.", P.navy, P.white]];
+  cmp.forEach(([t, d, f, c], i) => {
+    const x = RX + i * 3.65;
+    card(s, x, 1.7, 3.45, 2.6, f);
+    s.addText(t, { x: x + 0.25, y: 1.85, w: 3.0, h: 0.7, fontFace: HF, bold: true, fontSize: 28, color: P.orange, margin: 0 });
+    s.addText(d, { x: x + 0.25, y: 2.6, w: 3.0, h: 1.6, fontFace: BF, fontSize: 13, color: c, margin: 0, valign: "top" });
+  });
+  card(s, RX, 4.5, RW, 1.15, P.bone, 0.08);
+  s.addImage({ data: ic.FaHeadphones, x: RX + 0.3, y: 4.77, w: 0.6, h: 0.6 });
+  s.addText("Por eso TODOS los límites de exposición ocupacional a ruido se expresan en dB(A).", { x: RX + 1.15, y: 4.5, w: RW - 1.4, h: 1.15, fontFace: HF, bold: true, fontSize: 15, color: P.navy, margin: 0, valign: "middle" });
+  key(s, "si el sonómetro no está en filtro A y respuesta lenta, el resultado no es comparable con los límites.", 5.85, 0.7);
+  footer(s);
+  s.addNotes("DEFINICIÓN (0.1 del material, «dB vs. dB(A)»): el oído humano es más sensible a las frecuencias medias (1 000–4 000 Hz) y menos a las bajas y muy altas. La ponderación A [dB(A)] aplica un filtro matemático para que el resultado se aproxime a lo que el oído realmente percibe. Por eso TODOS los límites de exposición ocupacional a ruido se expresan en dB(A).\nCómo se mide: en campo, el sonómetro siempre debe estar configurado en filtro A y respuesta lenta (Slow) para mediciones de higiene industrial.\nConexión con la evaluación del módulo (pregunta 1): un sonómetro registra 85 dB(A); la «A» indica que el nivel fue ponderado con el filtro A para aproximarse a la sensibilidad del oído. No es un modo digital, ni un promedio de jornada, ni un filtro de frecuencias bajas.");
+
+  // ============ 7. LUX ============
+  s = concept("0.2 · Unidad de iluminación", "Lux (lx): la luz que llega al puesto", "lux",
+    "Mide cuánta luz llega a una superficie: la iluminancia. 1 lux = 1 lumen por metro cuadrado.",
+    "Con luxómetro, directamente sobre el plano de trabajo del operador.", { defH: 1.0 });
+  s.addText([{ text: "No es el lumen ", options: { bold: true, color: P.orange } }, { text: "(luz que produce una fuente) ", options: { color: P.white } }, { text: "ni la candela ", options: { bold: true, color: P.orange } }, { text: "(intensidad luminosa en una dirección).", options: { color: P.white } }],
+    { x: 0.9, y: 4.0, w: 4.1, h: 1.1, fontFace: BF, fontSize: 12.5, margin: 0, valign: "top" });
+  sub(s, "Niveles de referencia", RX, 1.7, RW);
+  const lx = [["1 lx", "Luna llena en noche despejada"], ["50 lx", "Pasillo poco iluminado"], ["100 lx", "Almacenamiento general: bodega, pasillo de planta"], ["300 lx", "Oficina estándar: escritura, lectura, monitores"], ["500 lx", "Trabajo técnico medio: tornería, ensamble"], ["1 000 lx", "Precisión: electrónica, inspección visual fina"], ["10 000 lx", "Día nublado en exterior"], ["100 000 lx", "Sol directo al mediodía"]];
   lx.forEach(([v, t], i) => {
-    const y = 3.05 + i * 0.5;
-    s.addText(v, { x: 7.15, y, w: 1.3, h: 0.42, fontFace: HF, bold: true, fontSize: 13, color: P.orange, margin: 0, valign: "middle" });
-    s.addText(t, { x: 8.45, y, w: 4.1, h: 0.42, fontFace: BF, fontSize: 12.5, color: P.coal, margin: 0, valign: "middle" });
+    const y = 2.1 + i * 0.44;
+    if (i % 2 === 0) s.addShape(pres.shapes.RECTANGLE, { x: RX, y, w: RW, h: 0.44, fill: { color: P.bone } });
+    s.addText(v, { x: RX + 0.15, y, w: 1.45, h: 0.44, fontFace: HF, bold: true, fontSize: 12, color: i === 3 ? P.orange : P.navy, margin: 0, valign: "middle" });
+    s.addText(t, { x: RX + 1.65, y, w: RW - 1.8, h: 0.44, fontFace: BF, fontSize: 11.5, color: P.coal, margin: 0, valign: "middle" });
   });
-  s.addText("Se mide sobre el plano real de trabajo, no en la lámpara.", { x: 7.15, y: 5.2, w: 5.4, h: 0.9, fontFace: QF, italic: true, fontSize: 15, color: P.navy, margin: 0, valign: "top" });
+  key(s, "dos lámparas idénticas pueden dar resultados distintos según la altura de montaje, el color de las paredes y las sombras.", 5.85, 0.7);
   footer(s);
-  s.addNotes("dB frente a dB(A): el oído humano es más sensible a las frecuencias medias (1 000–4 000 Hz) y menos a las bajas y muy altas. La ponderación A aplica un filtro matemático para que el resultado se aproxime a lo que el oído percibe. Por eso todos los límites de exposición ocupacional a ruido se expresan en dB(A). En campo, el sonómetro debe estar en filtro A y respuesta lenta (Slow) para mediciones de higiene industrial.\nLux: mide cuánta luz llega a una superficie (iluminancia); 1 lux = 1 lumen por metro cuadrado. No es el lumen (luz que produce una fuente) ni la candela (intensidad en una dirección). Se mide con un luxómetro sobre el plano de trabajo. Ejemplo del material: 300 lux sobre un escritorio = nivel mínimo para trabajo de oficina (D.E. 255, Anexo 3, Art. 10).\nTabla de referencia completa: 1 lx luna llena; 50 lx pasillo poco iluminado; 100 lx almacenamiento general; 300 lx oficina; 500 lx trabajo técnico medio; 1 000 lx precisión; 10 000 lx día nublado; 100 000 lx sol directo al mediodía.\nAtención: dos lámparas idénticas pueden dar resultados muy distintos según la altura de montaje, el color de las paredes y las sombras. Siempre se mide sobre el plano real de trabajo del operador.");
+  s.addNotes("DEFINICIÓN (0.2 del material): el lux mide cuánta luz llega a una superficie: la iluminancia. 1 lux = 1 lumen por metro cuadrado. No mide cuánta luz produce una fuente (eso es el lumen), ni la intensidad luminosa en una dirección (eso es la candela). Es lo que se mide con un luxómetro directamente sobre el plano de trabajo.\nEjemplo del material: 300 lux sobre un escritorio = nivel mínimo para trabajo de oficina (D.E. 255, Anexo 3, Art. 10).\nTabla de referencia: 1 lx luna llena; 50 lx pasillo poco iluminado; 100 lx almacenamiento general (bodega, pasillo de planta); 300 lx oficina estándar; 500 lx trabajo técnico medio (tornería, ensamble general); 1 000 lx precisión (electrónica, inspección visual fina); 10 000 lx día nublado; 100 000 lx sol directo al mediodía.\nAtención: un luxómetro mide la luz que llega al plano de trabajo, no la que sale de la lámpara. Dos lámparas idénticas pueden dar resultados muy distintos según la altura de montaje, el color de las paredes y la presencia de sombras. Siempre se mide sobre el plano real de trabajo del operador.");
 
-  // ============ 7. ppm, mg/m3, TWA ============
-  s = pres.addSlide(); bg(s, P.white);
-  kicker(s, "0.3 – 0.4 · Concentración y TWA"); title(s, "¿Cuánto contaminante hay en el aire?");
-  card(s, 0.6, 1.75, 3.9, 2.2, P.bone);
-  s.addText([{ text: "ppm", options: { bold: true, color: P.orange, fontSize: 26, breakLine: true } }, { text: "Gases y vapores. Relación de volúmenes: 1 mL por cada 1 000 000 mL de aire.", options: { color: P.coal, fontSize: 13, breakLine: true } }, { text: "Tolueno: TLV-TWA 20 ppm", options: { color: P.navy, italic: true, fontSize: 12 } }],
-    { x: 0.85, y: 1.85, w: 3.45, h: 2.0, fontFace: BF, margin: 0, valign: "top" });
-  card(s, 0.6, 4.15, 3.9, 2.25, P.bone);
-  s.addText([{ text: "mg/m³", options: { bold: true, color: P.orange, fontSize: 26, breakLine: true } }, { text: "Polvos, humos y neblinas. Masa de contaminante por metro cúbico de aire.", options: { color: P.coal, fontSize: 13, breakLine: true } }, { text: "Polvo de madera dura: TLV 1 mg/m³", options: { color: P.navy, italic: true, fontSize: 12 } }],
-    { x: 0.85, y: 4.25, w: 3.45, h: 2.05, fontFace: BF, margin: 0, valign: "top" });
-  formula(s, "CONVERSIÓN (25 °C · 1 atm)", "mg/m³ = ppm × PM / 24,45", 4.85, 1.75, 7.9, 1.2);
-  s.addText("Tolueno (PM 92):  20 × 92 / 24,45 = 75,3 mg/m³", { x: 4.85, y: 3.0, w: 7.9, h: 0.45, fontFace: BF, italic: true, fontSize: 13, color: P.navy, margin: 0 });
-  formula(s, "TWA · PROMEDIO PONDERADO EN 8 H", "TWA = (C₁·T₁ + C₂·T₂ + … + Cₙ·Tₙ) / 8", 4.85, 3.65, 7.9, 1.2);
-  s.addText([{ text: "Ejemplo: ", options: { bold: true, color: P.orange } }, { text: "4 h a 40 ppm y 4 h a 10 ppm  →  (40×4 + 10×4) / 8 = ", options: { color: P.navy } }, { text: "25 ppm", options: { bold: true, color: P.navy } }],
-    { x: 4.85, y: 4.95, w: 7.9, h: 0.45, fontFace: BF, fontSize: 13, margin: 0 });
-  s.addText("Si TWA > TLV-TWA, la exposición supera el límite y se requieren controles.", { x: 4.85, y: 5.6, w: 7.9, h: 0.6, fontFace: QF, italic: true, fontSize: 15, color: P.coal, margin: 0 });
+  // ============ 8. ppm y mg/m3 ============
+  s = concept("0.3 · Concentración en el aire", "ppm y mg/m³: cuánto contaminante hay en el aire", "ppm · mg/m³",
+    "ppm (partes por millón): de cada millón de partes de aire, una es la sustancia. Es una relación de volúmenes: 1 ppm = 1 mL por cada 1 000 000 mL de aire.\nmg/m³: masa del contaminante, en miligramos, en un metro cúbico de aire.",
+    "Muestreo del aire; el laboratorio puede reportar el resultado en una unidad distinta a la del límite.", { symSize: 30, defSize: 13 });
+  const un = [["ppm", "Gases y vapores", "TLV-TWA del tolueno = 20 ppm"], ["mg/m³", "Polvos, humos y neblinas (las partículas no tienen un volumen útil para ppm). También puede usarse para gases.", "TLV del polvo de madera dura = 1 mg/m³"]];
+  un.forEach(([t, u, e], i) => {
+    const x = RX + i * 3.65;
+    card(s, x, 1.7, 3.45, 2.45, P.bone);
+    s.addText(t, { x: x + 0.25, y: 1.8, w: 3.0, h: 0.55, fontFace: HF, bold: true, fontSize: 22, color: P.orange, margin: 0 });
+    s.addText([{ text: "Se usa para: ", options: { bold: true, color: P.navy } }, { text: u, options: { color: P.coal, breakLine: true } }, { text: e, options: { italic: true, color: P.navy } }], { x: x + 0.25, y: 2.4, w: 3.0, h: 1.7, fontFace: BF, fontSize: 11.5, margin: 0, valign: "top" });
+  });
+  formula(s, "CONVERSIÓN A 25 °C Y 1 ATM", "mg/m³ = ppm × PM / 24,45", RX, 4.35, RW, 1.05);
+  s.addText("Tolueno (PM 92 g/mol): 20 × 92 / 24,45 = 75,3 mg/m³  ·  inversa: ppm = mg/m³ × 24,45 / PM", { x: RX, y: 5.45, w: RW, h: 0.35, fontFace: BF, italic: true, fontSize: 11.5, color: P.navy, margin: 0 });
+  key(s, "antes de comparar con el límite, verifica que el resultado y el límite estén en la misma unidad.", 5.9, 0.62);
   footer(s);
-  s.addNotes("Partes por millón (ppm): para gases y vapores; relación de volúmenes: 1 ppm = 1 mL de gas o vapor por cada 1 000 000 mL de aire. Ejemplo: TLV-TWA del tolueno = 20 ppm.\nMiligramos por metro cúbico (mg/m³): para polvos, humos y neblinas; mide la masa de contaminante en un metro cúbico de aire. Se usa para partículas porque no tienen un volumen individual útil para expresar ppm. También puede usarse para gases. Ejemplo: TLV de polvo de madera dura = 1 mg/m³.\nConversión a 25 °C y 1 atm: mg/m³ = (ppm × PM) / 24,45 · ppm = (mg/m³ × 24,45) / PM. Tolueno (PM 92 g/mol): 20 × 92 / 24,45 = 75,3 mg/m³. Es útil cuando el laboratorio reporta en unidades distintas al límite consultado.\nTWA (Time-Weighted Average): promedio de la concentración (o del nivel de ruido) en una jornada de 8 h, ponderado por el tiempo en cada nivel. No es un promedio simple: las exposiciones más largas pesan más. Si el TWA supera el TLV-TWA de la sustancia, se requieren medidas de control.\nMini ejercicio (2 min): 6 h a 15 ppm y 2 h a 50 ppm. ¿TWA? (15×6 + 50×2) / 8 = 23,75 ppm. ¿Supera los 20 ppm del tolueno? Sí.");
+  s.addNotes("DEFINICIONES (0.3 del material): Partes por millón (ppm), para gases y vapores: de cada millón de partes de aire, una parte es la sustancia de interés. Es una relación de volúmenes: 1 ppm = 1 mL de gas o vapor por cada 1 000 000 mL de aire. Ejemplo: TLV-TWA del tolueno = 20 ppm.\nMiligramos por metro cúbico (mg/m³), para polvos, humos y neblinas: mide la masa de contaminante en un metro cúbico de aire. Se usa para partículas porque no tienen un «volumen» individual útil para expresar ppm. También puede usarse para gases. Ejemplo: TLV de polvo de madera dura = 1 mg/m³.\nConversión (a 25 °C y 1 atm): mg/m³ = (ppm × Peso Molecular) / 24,45 · ppm = (mg/m³ × 24,45) / Peso Molecular. Ejemplo: tolueno (PM = 92 g/mol), TLV-TWA = 20 ppm → 20 × 92 / 24,45 = 75,3 mg/m³. Es relevante cuando los reportes de laboratorio expresan el resultado en unidades distintas al límite consultado (pregunta 2 de la evaluación).");
 
-  // ============ 8. TLV PEL VLA ============
-  s = pres.addSlide(); bg(s, P.white);
-  kicker(s, "0.5 · Valores límite"); title(s, "TLV, PEL y VLA: el mismo concepto, tres organismos");
-  tbl(s, ["Valor", "Organismo", "Carácter", "Ejemplo"], [
-    ["TLV", "ACGIH (EE.UU.), anual", "Recomendación técnica; referente adoptado en el Anexo 3 del D.E. 255", "Benceno: 0,02 ppm (ACGIH 2024)"],
-    ["PEL", "OSHA (EE.UU.)", "Límite legal en EE.UU.; la mayoría data de 1971", "Benceno: 1 ppm (50 veces el TLV)"],
-    ["VLA", "INSST (España), anual", "Sigue de cerca a los TLV; referencia complementaria", "VLA-ED ≈ TLV-TWA · VLA-EC ≈ TLV-STEL"]],
-    { colW: [1.3, 2.6, 4.75, 3.5], rowH: [0.5, 0.75, 0.75, 0.75], fs: 12.5 });
-  const tt = [["TLV-TWA", "8 h/día · 40 h/semana", "Exposición crónica diaria: el más usado"], ["TLV-STEL", "15 min (máx. 4 veces/día, intervalos ≥ 60 min)", "Picos de sustancias irritantes o de efecto agudo"], ["TLV-C", "Ningún momento de la jornada", "Sustancias con daño irreversible en segundos"]];
-  tt.forEach(([t, p, u], i) => {
+  // ============ 9. TWA ============
+  s = concept("0.4 · Promedio ponderado en el tiempo", "TWA: la exposición de toda la jornada", "TWA",
+    "Time-Weighted Average: promedio de la concentración de un agente (o del nivel de ruido) a lo largo de una jornada de 8 horas, ponderado según el tiempo de exposición en cada nivel.",
+    "Con la concentración Cᵢ medida en cada periodo Tᵢ (en horas) de la jornada.");
+  formula(s, "FÓRMULA", "TWA = (C₁·T₁ + C₂·T₂ + … + Cₙ·Tₙ) / 8", RX, 1.7, RW, 1.3);
+  s.addText("8 = jornada estándar de referencia", { x: RX, y: 3.05, w: RW, h: 0.3, fontFace: BF, italic: true, fontSize: 11, color: "6B7686", margin: 0 });
+  card(s, RX, 3.45, RW, 1.6, P.bone);
+  s.addText("EJEMPLO", { x: RX + 0.25, y: 3.55, w: 3, h: 0.3, fontFace: HF, bold: true, fontSize: 10, color: P.orange, charSpacing: 3, margin: 0 });
+  s.addText([{ text: "4 h a 40 ppm y 4 h a 10 ppm", options: { color: P.navy, breakLine: true } }, { text: "(40 × 4 + 10 × 4) / 8 = ", options: { color: P.navy } }, { text: "25 ppm", options: { color: P.orange, bold: true } }], { x: RX + 0.25, y: 3.85, w: RW - 0.5, h: 1.1, fontFace: HF, bold: true, fontSize: 17, margin: 0, valign: "top" });
+  s.addText("No es un promedio simple: las exposiciones más largas pesan más que las cortas.", { x: RX, y: 5.15, w: RW, h: 0.6, fontFace: QF, italic: true, fontSize: 14, color: P.navy, margin: 0, valign: "middle" });
+  key(s, "si el TWA supera el TLV-TWA de la sustancia, la exposición supera el límite y se requieren controles.", 5.85, 0.7);
+  footer(s);
+  s.addNotes("DEFINICIÓN (0.4 del material): el TWA (Time-Weighted Average) es el promedio de la concentración de un agente (o del nivel de ruido) a lo largo de una jornada laboral de 8 horas, ponderado según el tiempo de exposición en cada nivel. No es un promedio simple: las exposiciones más largas pesan más que las cortas.\nFórmula: TWA = (C₁×T₁ + C₂×T₂ + … + Cₙ×Tₙ) / 8, donde Cᵢ es la concentración durante el período Tᵢ (en horas) y 8 es la jornada estándar de referencia. Si TWA > TLV-TWA de la sustancia, la exposición supera el límite y se requieren medidas de control.\nEjemplo: 4 h a 40 ppm y 4 h a 10 ppm → TWA = (40×4 + 10×4) / 8 = 25 ppm.\nMini ejercicio (2 min): 6 h a 15 ppm y 2 h a 50 ppm. ¿TWA? (15×6 + 50×2) / 8 = 23,75 ppm. ¿Supera los 20 ppm del tolueno? Sí.");
+
+  // ============ 10. TLV PEL VLA ============
+  s = concept("0.5 · Valores límite de exposición", "TLV, PEL y VLA: hasta dónde es seguro", "TLV · PEL · VLA",
+    "Los tres expresan el mismo concepto: el nivel máximo de exposición que se considera seguro. Cambia el organismo que lo publica y su carácter legal.",
+    "No se miden: se consultan (sección 8 de la HDS o publicaciones de ACGIH, OSHA e INSST) y se comparan con la exposición medida.", { symSize: 28, defH: 1.6 });
+  const lim = [["TLV", "Threshold Limit Value · ACGIH (EE.UU.), anual", "Recomendación técnica. Referente adoptado en el Anexo 3 del D.E. 255.", "Benceno: 0,02 ppm (ACGIH 2024)"], ["PEL", "Permissible Exposure Limit · OSHA (EE.UU.)", "Límite legal en EE.UU. La mayoría data de 1971; NIOSH y ACGIH los consideran obsoletos.", "Benceno: 1 ppm (50 veces el TLV)"], ["VLA", "Valor Límite Ambiental · INSST (España), anual", "Sigue de cerca a los TLV. Referencia complementaria cuando no existe TLV.", "VLA-ED ≈ TLV-TWA · VLA-EC ≈ TLV-STEL"]];
+  lim.forEach(([t, o, c, e], i) => {
+    const y = 1.7 + i * 1.42;
+    card(s, RX, y, RW, 1.3, i === 0 ? P.bone : P.white);
+    s.addShape(pres.shapes.RECTANGLE, { x: RX, y, w: 0.1, h: 1.3, fill: { color: P.orange } });
+    s.addText(t, { x: RX + 0.25, y, w: 1.1, h: 1.3, fontFace: HF, bold: true, fontSize: 22, color: P.navy, margin: 0, valign: "middle" });
+    s.addText([{ text: o, options: { bold: true, color: P.navy, breakLine: true } }, { text: c, options: { color: P.coal, breakLine: true } }, { text: e, options: { italic: true, color: P.orange } }], { x: RX + 1.4, y: y + 0.05, w: RW - 1.55, h: 1.2, fontFace: BF, fontSize: 11, margin: 0, valign: "middle" });
+  });
+  key(s, "en Ecuador, los límites del Anexo 3 del D.E. 255 son obligatorios; el TLV es su referente técnico.", 6.0, 0.55);
+  footer(s);
+  s.addNotes("DEFINICIÓN (0.5 del material): los tres hacen referencia al mismo concepto —el nivel máximo de exposición que se considera seguro— pero provienen de organismos distintos con distinto carácter legal.\nTLV (Threshold Limit Value), ACGIH, publicado anualmente: RECOMENDACIÓN técnica, no norma legal en EE.UU. Es el referente más actualizado y reconocido mundialmente; Ecuador lo adopta como referente en el Anexo 3 del D.E. 255. Ejemplo: TLV-TWA del benceno = 0,02 ppm (ACGIH 2024).\nPEL (Permissible Exposure Limit), OSHA: límite legal obligatorio de OSHA. La mayoría de los PEL datan de 1971 y no se han actualizado; NIOSH y ACGIH los consideran obsoletos. En la práctica, los higienistas en EE.UU. usan los TLV como referencia más conservadora. PEL del benceno = 1 ppm frente a TLV = 0,02 ppm: diferencia de 50 veces.\nVLA (Valor Límite Ambiental), INSST: equivalente al TLV; se actualiza anualmente y sigue muy de cerca los TLV-ACGIH. Referencia complementaria cuando no existe TLV. VLA-ED equivale al TLV-TWA; VLA-EC equivale al TLV-STEL.\nCarácter legal en Ecuador (sección 6): los límites del D.E. 255 Anexo 3, con referencia TLV, son OBLIGATORIOS en Ecuador.");
+
+  // ============ 11. TIPOS DE TLV ============
+  s = pres.addSlide(); bg(s, P.bone);
+  kicker(s, "0.5 · Tipos de TLV"); title(s, "Tres tipos de TLV según el tiempo de exposición");
+  const tt = [["TLV-TWA", "Promedio ponderado", "8 h/día · 40 h/semana", "Límite para la exposición crónica diaria. Es el más usado.", P.navy, P.white, P.orange], ["TLV-STEL", "Exposición de corta duración", "15 min continuos · máx. 4 veces/día, con intervalos ≥ 60 min", "Controla los picos de exposición a sustancias irritantes o con efectos agudos.", P.white, P.coal, P.orange], ["TLV-C", "Techo (Ceiling)", "Ningún momento de la jornada", "Concentración que no puede superarse nunca: sustancias que pueden causar daño irreversible en segundos (p. ej., H₂S a concentraciones altas).", P.orange, P.navy, P.navy]];
+  tt.forEach(([t, n, p, d, f, c, tc], i) => {
     const x = 0.6 + i * 4.1;
-    card(s, x, 4.75, 3.85, 1.65, i === 2 ? P.orange : P.navy);
-    s.addText(t, { x: x + 0.25, y: 4.85, w: 3.4, h: 0.45, fontFace: HF, bold: true, fontSize: 17, color: i === 2 ? P.navy : P.orange, margin: 0 });
-    s.addText([{ text: p, options: { bold: true, breakLine: true } }, { text: u }], { x: x + 0.25, y: 5.3, w: 3.4, h: 1.0, fontFace: BF, fontSize: 11.5, color: i === 2 ? P.navy : P.white, margin: 0, valign: "top" });
+    card(s, x, 1.75, 3.85, 4.7, f);
+    s.addText(t, { x: x + 0.3, y: 1.95, w: 3.3, h: 0.7, fontFace: HF, bold: true, fontSize: 26, color: tc, margin: 0 });
+    s.addText(n, { x: x + 0.3, y: 2.65, w: 3.3, h: 0.45, fontFace: QF, italic: true, fontSize: 16, color: c, margin: 0 });
+    s.addText("PERIODO", { x: x + 0.3, y: 3.3, w: 3.3, h: 0.3, fontFace: HF, bold: true, fontSize: 10, color: i === 2 ? P.navy : P.orange, charSpacing: 3, margin: 0 });
+    s.addText(p, { x: x + 0.3, y: 3.6, w: 3.3, h: 0.8, fontFace: HF, bold: true, fontSize: 13, color: c, margin: 0, valign: "top" });
+    s.addText("¿CUÁNDO SE USA?", { x: x + 0.3, y: 4.45, w: 3.3, h: 0.3, fontFace: HF, bold: true, fontSize: 10, color: i === 2 ? P.navy : P.orange, charSpacing: 3, margin: 0 });
+    s.addText(d, { x: x + 0.3, y: 4.75, w: 3.3, h: 1.6, fontFace: BF, fontSize: 12.5, color: c, margin: 0, valign: "top" });
   });
   footer(s);
-  s.addNotes("Los tres valores apuntan al mismo concepto —el nivel máximo de exposición que se considera seguro— pero vienen de organismos distintos y con distinto carácter legal.\nTLV (Threshold Limit Value), ACGIH: recomendación técnica, no norma legal en EE.UU.; es el referente más actualizado y reconocido; Ecuador lo adopta como referente en el Anexo 3 del D.E. 255. Ejemplo del material: TLV-TWA del benceno = 0,02 ppm (ACGIH 2024).\nPEL (Permissible Exposure Limit), OSHA: límite legal obligatorio en EE.UU. La mayoría de los PEL datan de 1971 y no se han actualizado; NIOSH y ACGIH los consideran obsoletos. En la práctica, los higienistas en EE.UU. usan los TLV por ser más conservadores. Benceno: PEL 1 ppm frente a TLV 0,02 ppm, una diferencia de 50 veces.\nVLA (Valor Límite Ambiental), INSST: se actualiza cada año y sigue muy de cerca los TLV; referencia complementaria cuando no existe TLV. VLA-ED equivale al TLV-TWA y VLA-EC al TLV-STEL.\nTipos de TLV: TWA (8 h/día, 40 h/semana; exposición crónica, el más usado); STEL (15 min continuos, máx. 4 veces al día con intervalos ≥ 60 min; picos de sustancias irritantes o de efecto agudo); C o Ceiling (no se puede superar en ningún momento; p. ej., H₂S a concentraciones altas).");
+  s.addNotes("Tipos de TLV (tabla de la sección 0.5): TLV-TWA: 8 h/día, 40 h/semana; exposición crónica diaria, el más usado. TLV-STEL: 15 minutos continuos (máx. 4 veces al día con intervalos ≥ 60 min); controla picos de exposición a sustancias irritantes o con efectos agudos. TLV-C (Ceiling): ningún momento de la jornada puede superarlo; sustancias que pueden causar daño irreversible en segundos (p. ej., H₂S a concentraciones altas).\nPregunta al grupo: un trabajador cumple el TLV-TWA de una sustancia, pero tiene picos de 15 minutos muy altos al abrir un reactor. ¿Qué límite hay que revisar además? (El STEL, y el techo si la sustancia lo tiene).");
 
-  // ============ 9. LEL ============
+  // ============ 12. LEL ============
+  s = concept("0.6 · Límite de explosividad", "LEL / LIE: el límite de la explosión", "LEL · UEL",
+    "LEL / LIE (límite inferior de explosividad): la MÍNIMA concentración de un gas o vapor en el aire por debajo de la cual la mezcla no es explosiva.\nUEL / LSE (límite superior): la máxima, por encima de la cual hay demasiado combustible y poco oxígeno.",
+    "Con detector de gases, que alarma al 10–20 % del LEL como advertencia temprana.", { symSize: 30, defSize: 12.5, defH: 2.05 });
+  s.addShape(pres.shapes.RECTANGLE, { x: RX, y: 1.75, w: 1.6, h: 0.55, fill: { color: P.sky } });
+  s.addShape(pres.shapes.RECTANGLE, { x: RX + 1.6, y: 1.75, w: 3.9, h: 0.55, fill: { color: P.orange } });
+  s.addShape(pres.shapes.RECTANGLE, { x: RX + 5.5, y: 1.75, w: 1.6, h: 0.55, fill: { color: P.sky } });
+  s.addText("Demasiado poco combustible", { x: RX, y: 1.75, w: 1.6, h: 0.55, fontFace: BF, fontSize: 9, color: P.white, align: "center", valign: "middle", margin: 2 });
+  s.addText("ZONA EXPLOSIVA", { x: RX + 1.6, y: 1.75, w: 3.9, h: 0.55, fontFace: HF, bold: true, fontSize: 13, color: P.navy, align: "center", valign: "middle", margin: 0 });
+  s.addText("Demasiado combustible", { x: RX + 5.5, y: 1.75, w: 1.6, h: 0.55, fontFace: BF, fontSize: 9, color: P.white, align: "center", valign: "middle", margin: 2 });
+  s.addText("LEL", { x: RX + 1.1, y: 2.32, w: 1.0, h: 0.3, fontFace: HF, bold: true, fontSize: 11, color: P.navy, align: "center", margin: 0 });
+  s.addText("UEL", { x: RX + 5.0, y: 2.32, w: 1.0, h: 0.3, fontFace: HF, bold: true, fontSize: 11, color: P.navy, align: "center", margin: 0 });
+  const lel = [["Hidrógeno", "4 %", "75 %"], ["Metano", "5 %", "15 %"], ["Propano", "2,1 %", "9,5 %"], ["Gasolina (vapores)", "1,4 %", "7,6 %"], ["Acetileno", "2,5 %", "100 %"], ["Alcohol etílico", "3,3 %", "19 %"]];
+  tbl(s, ["Sustancia", "LEL", "UEL"], lel, { x: RX, y: 2.75, w: 3.6, colW: [1.8, 0.9, 0.9], rowH: 0.36, fs: 10.5, hs: 10.5 });
+  card(s, RX + 3.85, 2.75, 3.25, 2.9, P.navy);
+  s.addText([{ text: "Tolueno", options: { color: P.gray, fontSize: 12, breakLine: true } }, { text: "TLV 20 ppm", options: { color: P.white, breakLine: true } }, { text: "LEL 11 000 ppm", options: { color: P.white, breakLine: true } }, { text: "550 veces", options: { color: P.orange, fontSize: 24, breakLine: true } }, { text: "el límite de salud antes de ser explosivo", options: { color: P.white, fontSize: 11, bold: false } }],
+    { x: RX + 4.1, y: 2.85, w: 2.8, h: 2.7, fontFace: HF, bold: true, fontSize: 15, margin: 0, valign: "middle" });
+  key(s, "el LEL NO es un límite de salud: protege contra incendios y explosiones. Ambas protecciones se complementan.", 5.85, 0.7);
+  footer(s);
+  s.addNotes("DEFINICIÓN (0.6 del material): el LEL (Lower Explosive Limit) o LIE (Límite Inferior de Explosividad) es la MÍNIMA concentración de un gas o vapor en el aire por debajo de la cual la mezcla no es explosiva: hay «demasiado poco combustible» para sostener una llama. El UEL / LSE (Límite Superior) es la concentración máxima por encima de la cual hay «demasiado combustible y poco oxígeno». La zona peligrosa es la que está ENTRE el LEL y el UEL. Ejemplo: LEL del metano = 5 %; por eso los detectores de gas alarman al 10–20 % del LEL como advertencia temprana.\nTabla: hidrógeno 4–75 % (muy alto, rango amplísimo); metano 5–15 % (moderado, gas natural doméstico); propano 2,1–9,5 % (alto, GLP); gasolina 1,4–7,6 % (alto, muy volátil); acetileno 2,5–100 % (muy alto, UEL prácticamente ilimitado); alcohol etílico 3,3–19 % (moderado).\nImportante: el LEL/LIE NO es un límite de salud; es un límite de SEGURIDAD CONTRA INCENDIOS Y EXPLOSIONES. Las concentraciones peligrosas para la salud (TLV) de muchos solventes son varias veces inferiores al LEL. El TLV-TWA del tolueno es 20 ppm, pero su LEL es 11 000 ppm (1,1 %): cuando hay suficiente vapor para ser explosivo, ya hay 550 veces más del límite de salud. La protección contra explosiones y la protección de la salud son complementarias, NO sustitutivas (pregunta 5 de la evaluación).");
+
+  // ============ 13. WBGT ============
+  s = concept("0.7 · Estrés térmico", "WBGT: el índice de estrés térmico por calor", "WBGT",
+    "Wet Bulb Globe Temperature (temperatura de globo y bulbo húmedo). Combina tres mediciones para estimar la carga térmica total sobre el cuerpo: temperatura del aire (bulbo seco), humedad (bulbo húmedo natural) y radiación térmica (globo negro).",
+    "Monitor WBGT portátil (ISO 7243).", { defSize: 13 });
+  formula(s, "EXTERIOR (CON SOL)", "0,7 Tbh + 0,2 Tg + 0,1 Tbs", RX, 1.7, 3.45, 1.35, true, 15);
+  formula(s, "INTERIOR (SIN SOL)", "0,7 Tbh + 0,3 Tg", RX + 3.65, 1.7, 3.45, 1.35, true, 15);
+  s.addText("Tbh: bulbo húmedo natural  ·  Tg: globo negro  ·  Tbs: bulbo seco", { x: RX, y: 3.1, w: RW, h: 0.3, fontFace: BF, italic: true, fontSize: 11, color: "6B7686", margin: 0 });
+  card(s, RX, 3.5, RW, 2.15, P.bone);
+  s.addImage({ data: ic.FaTint, x: RX + 0.3, y: 3.75, w: 0.55, h: 0.55 });
+  s.addText("¿Por qué la humedad pesa 70 %?", { x: RX + 1.05, y: 3.65, w: RW - 1.3, h: 0.5, fontFace: HF, bold: true, fontSize: 15, color: P.navy, margin: 0, valign: "middle" });
+  s.addText("El cuerpo se enfría sobre todo al evaporar el sudor. Con humedad alta, el sudor no se evapora bien y el cuerpo no puede enfriarse. Un ambiente a 30 °C, húmedo y al sol, puede ser más peligroso que uno a 35 °C, seco y a la sombra.", { x: RX + 1.05, y: 4.2, w: RW - 1.3, h: 1.4, fontFace: BF, fontSize: 12.5, color: P.coal, margin: 0, valign: "top" });
+  key(s, "en la Costa y la Amazonía de Ecuador, la humedad hace crítico el calor aunque la temperatura no sea extrema.", 5.85, 0.7);
+  footer(s);
+  s.addNotes("DEFINICIÓN (0.7 del material): el WBGT (Wet Bulb Globe Temperature — Temperatura de Globo y Bulbo Húmedo) combina tres mediciones para estimar la carga térmica total sobre el cuerpo humano: temperatura del aire (bulbo seco), humedad relativa (bulbo húmedo natural) y radiación térmica (globo negro). Un ambiente a 30 °C con alta humedad y sol directo puede ser mucho más peligroso que uno a 35 °C seco y sombreado.\nFórmulas: WBGT exterior (con carga solar) = 0,7 × Tbh + 0,2 × Tg + 0,1 × Tbs. WBGT interior (sin sol) = 0,7 × Tbh + 0,3 × Tg.\n¿Por qué pondera tanto la humedad (70 %)? El mecanismo principal de disipación de calor del cuerpo es la evaporación del sudor. Con humedad alta, el sudor no se evapora bien y el cuerpo no puede enfriarse. En Ecuador, las regiones costeras y amazónicas con alta humedad son especialmente críticas aunque la temperatura no sea extrema (pregunta 7 de la evaluación).\nInstrumento (tabla 5.1): monitor WBGT portátil; ISO 7243 / ACGIH TLV Heat.");
+
+  // ============ 14. VIBRACIÓN m/s2 ============
+  s = concept("0.8 · Aceleración vibratoria", "m/s² y A(8): cómo se expresa la vibración", "m/s² · A(8)",
+    "La vibración se mide como ACELERACIÓN, en metros por segundo al cuadrado. El valor que se reporta es el A(8): la aceleración equivalente continua, ponderada en frecuencia, durante 8 horas.",
+    "Se reporta como A(8) en m/s² y se compara con los valores de acción y límite del Anexo 3.", { symSize: 32 });
+  card(s, RX, 1.7, RW, 1.4, P.bone);
+  s.addText([{ text: "¿Por qué aceleración y no velocidad ni desplazamiento?  ", options: { bold: true, color: P.navy, breakLine: true } }, { text: "Porque el daño al tejido biológico está más relacionado con la aceleración que con la amplitud.", options: { color: P.coal } }], { x: RX + 0.25, y: 1.7, w: RW - 0.5, h: 1.4, fontFace: BF, fontSize: 13, margin: 0, valign: "middle" });
+  sub(s, "Ejemplo: martillo neumático (mano-brazo)", RX, 3.3, RW);
+  const sc = 6.6 / 25;
+  s.addShape(pres.shapes.RECTANGLE, { x: RX, y: 3.85, w: 25 * sc, h: 0.5, fill: { color: P.bone } });
+  s.addShape(pres.shapes.RECTANGLE, { x: RX + 8 * sc, y: 3.85, w: 17 * sc, h: 0.5, fill: { color: P.orange } });
+  s.addShape(pres.shapes.RECTANGLE, { x: RX + 5 * sc, y: 3.7, w: 0.05, h: 0.8, fill: { color: P.navy } });
+  s.addShape(pres.shapes.RECTANGLE, { x: RX + 2.5 * sc, y: 3.7, w: 0.05, h: 0.8, fill: { color: P.sky } });
+  s.addText("▲ Valor de acción: 2,5 m/s²", { x: RX + 2.5 * sc - 0.05, y: 4.85, w: 3.0, h: 0.3, fontFace: BF, fontSize: 10, color: P.sky, bold: true, margin: 0, valign: "top" });
+  s.addText("▲ Valor límite: 5 m/s²", { x: RX + 5 * sc - 0.05, y: 4.55, w: 3.0, h: 0.3, fontFace: BF, fontSize: 10, color: P.navy, bold: true, margin: 0, valign: "top" });
+  s.addText("Martillo neumático: 8–25 m/s²", { x: RX + 8 * sc, y: 3.85, w: 17 * sc, h: 0.5, fontFace: HF, bold: true, fontSize: 12, color: P.navy, align: "center", valign: "middle", margin: 0 });
+  s.addText("Escala 0–25 m/s² · A(8) · mano-brazo (D.E. 255, Anexo 3)", { x: RX, y: 5.15, w: RW, h: 0.3, fontFace: BF, italic: true, fontSize: 10.5, color: "6B7686", margin: 0 });
+  key(s, "un martillo neumático típico (8–25 m/s²) supera el valor límite de 5 m/s².", 5.85, 0.7);
+  footer(s);
+  s.addNotes("DEFINICIÓN (0.8 del material): las vibraciones se miden en términos de ACELERACIÓN (no de velocidad ni de desplazamiento) porque el daño al tejido biológico está más correlacionado con la aceleración que con la amplitud. El valor reportado es el A(8): aceleración equivalente continua ponderada en frecuencia durante 8 horas.\nEjemplo del material: martillo neumático, vibración mano-brazo típica de 8–25 m/s². Valor límite (VMB): 5 m/s² en A(8) según D.E. 255 Anexo 3. El valor de acción de 2,5 m/s² está en la sección 2.2 (tabla de vibraciones).\nConexión con la evaluación (pregunta 8): un operador con A(8) de 6,2 m/s² supera el valor límite de 5 m/s² y requiere medidas de control obligatorias.");
+
+  // ============ 15. FRACCIONES ============
+  s = concept("0.9 · Tamaño de partícula", "Fracción inhalable, torácica y respirable", "µm",
+    "Las partículas se clasifican por su diámetro aerodinámico. Cuanto más pequeñas, más profundo llegan en la vía respiratoria: la fracción respirable alcanza los alvéolos, donde ocurre el intercambio gaseoso.",
+    "Muestreo personal de la fracción que corresponde; para sílice, siempre fracción respirable, con ciclón.");
+  tbl(s, ["Fracción", "Diámetro", "Dónde se deposita", "Enfermedades asociadas"], [
+    ["Inhalable", "< 100 µm", "Vía aérea superior (nariz, boca, laringe)", "Rinitis, sinusitis, irritación de vías superiores"],
+    ["Torácica", "< 10 µm (PM10)", "Tráquea y bronquios principales", "Bronquitis crónica, asma ocupacional"],
+    ["Respirable", "< 4 µm (PM4)", "Alvéolos pulmonares", "Neumoconiosis, silicosis, asbestosis, EPOC"]],
+    { x: RX, y: 1.7, w: RW, colW: [1.35, 1.25, 2.15, 2.35], rowH: [0.45, 0.95, 0.95, 0.95], fs: 11, hs: 11 });
+  card(s, RX, 5.1, RW, 0.6, P.bone, 0.08);
+  s.addText("Mucho polvo visible no siempre significa mucho polvo respirable, que es el verdaderamente peligroso.", { x: RX + 0.25, y: 5.1, w: RW - 0.5, h: 0.6, fontFace: QF, italic: true, fontSize: 12.5, color: P.navy, margin: 0, valign: "middle" });
+  key(s, "para sílice libre cristalina se muestrea la fracción respirable, no el polvo total.", 5.85, 0.7);
+  footer(s);
+  s.addNotes("DEFINICIÓN (0.9 del material, tabla «Fracción inhalable vs. fracción respirable»): inhalable: diámetro aerodinámico < 100 µm; se deposita en toda la vía aérea superior (nariz, boca, laringe); rinitis, sinusitis, irritación de vías superiores. Torácica: < 10 µm (PM10); tráquea y bronquios principales; bronquitis crónica, asma ocupacional. Respirable: < 4 µm (PM4); alvéolos pulmonares (intercambio gaseoso); neumoconiosis, silicosis, asbestosis, EPOC.\nAtención: en la evaluación de polvo de sílice libre cristalina (causante de silicosis), el muestreo siempre debe ser de FRACCIÓN RESPIRABLE, no de polvo total. Un trabajador puede estar en un ambiente con mucho polvo visible (partículas grandes, inhalables) y relativamente poco polvo respirable, el verdaderamente peligroso. Por eso el muestreo personal con ciclón es el método estándar para sílice (pregunta 9 de la evaluación).");
+
+  // ============ 16. REFERENCIA RÁPIDA ============
   s = pres.addSlide(); bg(s, P.navy);
-  kicker(s, "0.6 · LEL / LIE");
-  title(s, "El LEL protege contra explosiones, no la salud", { color: P.white });
-  s.addText("Tolueno", { x: 0.6, y: 1.75, w: 5.8, h: 0.5, fontFace: HF, bold: true, fontSize: 18, color: P.gray, margin: 0 });
-  s.addText([{ text: "TLV-TWA ", options: { color: P.white } }, { text: "20 ppm", options: { color: P.orange } }], { x: 0.6, y: 2.3, w: 5.8, h: 0.7, fontFace: HF, bold: true, fontSize: 30, margin: 0 });
-  s.addText([{ text: "LEL ", options: { color: P.white } }, { text: "11 000 ppm", options: { color: P.orange } }, { text: " (1,1 %)", options: { color: P.gray, fontSize: 18 } }], { x: 0.6, y: 3.0, w: 5.8, h: 0.7, fontFace: HF, bold: true, fontSize: 30, margin: 0 });
-  card(s, 0.6, 4.0, 5.6, 1.5, P.orange, 0.1);
-  s.addText([{ text: "550 veces", options: { bold: true, fontSize: 30, breakLine: true } }, { text: "el límite de salud antes de que la mezcla sea explosiva", options: { fontSize: 13 } }], { x: 0.85, y: 4.0, w: 5.2, h: 1.5, fontFace: HF, color: P.navy, margin: 0, valign: "middle" });
-  s.addText("Detectores de gas: alarma al 10–20 % del LEL como advertencia temprana.", { x: 0.6, y: 5.75, w: 5.6, h: 0.7, fontFace: QF, italic: true, fontSize: 14, color: P.gray, margin: 0 });
-  const lel = [["Hidrógeno", 4, 75], ["Metano", 5, 15], ["Propano", 2.1, 9.5], ["Gasolina (vapores)", 1.4, 7.6], ["Acetileno", 2.5, 100], ["Alcohol etílico", 3.3, 19]];
-  s.addText("Rango explosivo (LEL → UEL, % en aire)", { x: 6.9, y: 1.75, w: 5.85, h: 0.4, fontFace: HF, bold: true, fontSize: 12, color: P.orange, margin: 0 });
-  lel.forEach(([t, a, b], i) => {
-    const y = 2.3 + i * 0.68, x0 = 9.0, sc = 3.6 / 100;
-    s.addText(t, { x: 6.9, y, w: 2.05, h: 0.5, fontFace: BF, fontSize: 12, color: P.white, margin: 0, valign: "middle" });
-    s.addShape(pres.shapes.RECTANGLE, { x: x0, y: y + 0.17, w: 3.6, h: 0.16, fill: { color: "2E4266" } });
-    s.addShape(pres.shapes.RECTANGLE, { x: x0 + a * sc, y: y + 0.1, w: Math.max((b - a) * sc, 0.05), h: 0.3, fill: { color: P.orange } });
-    s.addText(String(a).replace(".", ",") + "–" + String(b).replace(".", ",") + " %", { x: x0, y: y + 0.38, w: 3.6, h: 0.25, fontFace: BF, fontSize: 9, color: P.gray, margin: 0 });
+  kicker(s, "Referencia rápida de unidades"); title(s, "Cada unidad en una línea", { color: P.white });
+  const glo = [["dB(A)", "Intensidad sonora percibida por el oído (escala logarítmica)"], ["lux", "Iluminancia sobre el plano de trabajo"], ["ppm", "Partes de gas o vapor por millón de partes de aire (v/v)"], ["mg/m³", "Masa de contaminante por m³ de aire"], ["TWA", "Promedio ponderado de una jornada de 8 h"], ["TLV-TWA", "Límite para 8 h/día"], ["TLV-STEL", "Límite de corta duración (15 min)"], ["TLV-C", "Concentración que jamás puede superarse"], ["LEL / LIE", "Concentración mínima explosiva"], ["WBGT", "Estrés térmico: temperatura + humedad + radiación"], ["m/s² A(8)", "Aceleración vibratoria equivalente en 8 h"], ["Respirable", "Partículas < 4 µm que llegan a los alvéolos"]];
+  glo.forEach(([t, d], i) => {
+    const col = i % 3, row = Math.floor(i / 3), x = 0.6 + col * 4.1, y = 1.7 + row * 1.2;
+    card(s, x, y, 3.9, 1.05, P.coal, 0.08);
+    s.addText(t, { x: x + 0.2, y, w: 1.45, h: 1.05, fontFace: HF, bold: true, fontSize: 14, color: P.orange, margin: 0, valign: "middle" });
+    s.addText(d, { x: x + 1.65, y, w: 2.15, h: 1.05, fontFace: BF, fontSize: 11, color: P.white, margin: 0, valign: "middle" });
   });
   footer(s, true);
-  s.addNotes("LEL (Lower Explosive Limit) o LIE (Límite Inferior de Explosividad): la mínima concentración de un gas o vapor en el aire por debajo de la cual la mezcla no es explosiva (hay demasiado poco combustible). UEL o LSE (Límite Superior): la concentración por encima de la cual hay demasiado combustible y poco oxígeno. La zona peligrosa está entre el LEL y el UEL.\nEjemplo: LEL del metano = 5 %; por eso los detectores alarman al 10–20 % del LEL como advertencia temprana.\nTabla del módulo: hidrógeno 4–75 % (muy alto, rango amplísimo); metano 5–15 % (moderado, gas natural doméstico); propano 2,1–9,5 % (alto, GLP); gasolina 1,4–7,6 % (alto, muy volátil); acetileno 2,5–100 % (muy alto, UEL prácticamente ilimitado); alcohol etílico 3,3–19 % (moderado).\nImportante: el LEL/LIE no es un límite de salud, es un límite de seguridad contra incendios y explosiones. El TLV-TWA del tolueno es 20 ppm, pero su LEL es 11 000 ppm (1,1 %): cuando hay vapor suficiente para explotar, ya hay 550 veces el límite de salud. La protección contra explosiones y la protección de la salud son complementarias, no sustitutivas.");
-
-  // ============ 10. WBGT, VIBRACIÓN, FRACCIONES ============
-  s = pres.addSlide(); bg(s, P.bone);
-  kicker(s, "0.7 – 0.9 · Más unidades"); title(s, "Calor, vibración y tamaño de partícula");
-  card(s, 0.6, 1.75, 3.85, 4.7, P.white);
-  circleIcon(s, "FaThermometerHalf", 0.85, 1.95, 0.8, P.bone);
-  s.addText("WBGT", { x: 1.8, y: 1.95, w: 2.5, h: 0.8, fontFace: HF, bold: true, fontSize: 20, color: P.navy, margin: 0, valign: "middle" });
-  s.addText([{ text: "Exterior (con sol)", options: { bold: true, color: P.orange, breakLine: true } }, { text: "0,7 Tbh + 0,2 Tg + 0,1 Tbs", options: { color: P.navy, bold: true, breakLine: true } }, { text: " ", options: { fontSize: 6, breakLine: true } }, { text: "Interior (sin sol)", options: { bold: true, color: P.orange, breakLine: true } }, { text: "0,7 Tbh + 0,3 Tg", options: { color: P.navy, bold: true } }],
-    { x: 0.85, y: 2.95, w: 3.4, h: 1.6, fontFace: BF, fontSize: 13, margin: 0, valign: "top" });
-  s.addText("La humedad pesa 70 %: con sudor que no se evapora, el cuerpo no se enfría.", { x: 0.85, y: 4.75, w: 3.4, h: 1.5, fontFace: QF, italic: true, fontSize: 13.5, color: P.coal, margin: 0, valign: "top" });
-  card(s, 4.7, 1.75, 3.85, 4.7, P.white);
-  circleIcon(s, "FaWaveSquare", 4.95, 1.95, 0.8, P.bone);
-  s.addText("m/s² · A(8)", { x: 5.9, y: 1.95, w: 2.5, h: 0.8, fontFace: HF, bold: true, fontSize: 20, color: P.navy, margin: 0, valign: "middle" });
-  s.addText("La vibración se mide como aceleración: es lo que mejor se relaciona con el daño al tejido.", { x: 4.95, y: 2.95, w: 3.4, h: 1.3, fontFace: BF, fontSize: 13, color: P.coal, margin: 0, valign: "top" });
-  s.addText([{ text: "Martillo neumático: ", options: { bold: true, color: P.navy } }, { text: "8–25 m/s²", options: { bold: true, color: P.orange, breakLine: true } }, { text: "Valor límite mano-brazo: ", options: { bold: true, color: P.navy } }, { text: "5 m/s²", options: { bold: true, color: P.orange } }],
-    { x: 4.95, y: 4.4, w: 3.4, h: 1.2, fontFace: BF, fontSize: 13, margin: 0, valign: "top" });
-  card(s, 8.8, 1.75, 3.95, 4.7, P.navy);
-  circleIcon(s, "FaLungs", 9.05, 1.95, 0.8, P.orange);
-  s.addText("Fracciones", { x: 10.0, y: 1.95, w: 2.6, h: 0.8, fontFace: HF, bold: true, fontSize: 20, color: P.white, margin: 0, valign: "middle" });
-  const fr = [["Inhalable", "< 100 µm", "Vía aérea superior"], ["Torácica", "< 10 µm", "Tráquea y bronquios"], ["Respirable", "< 4 µm", "Alvéolos: silicosis"]];
-  fr.forEach(([t, d, z], i) => {
-    const y = 3.0 + i * 1.05;
-    s.addText([{ text: t + "  ", options: { bold: true, color: i === 2 ? P.orange : P.white } }, { text: d, options: { color: P.gray, breakLine: true } }, { text: z, options: { color: P.white, fontSize: 12 } }], { x: 9.05, y, w: 3.5, h: 0.95, fontFace: BF, fontSize: 14, margin: 0, valign: "top" });
-  });
-  footer(s);
-  s.addNotes("WBGT (Wet Bulb Globe Temperature): combina temperatura del aire (bulbo seco, Tbs), humedad (bulbo húmedo natural, Tbh) y radiación térmica (globo negro, Tg). Un ambiente a 30 °C con alta humedad y sol puede ser más peligroso que uno a 35 °C seco y a la sombra. Exterior: 0,7 Tbh + 0,2 Tg + 0,1 Tbs. Interior: 0,7 Tbh + 0,3 Tg. La humedad pesa 70 % porque la evaporación del sudor es el principal mecanismo para disipar calor; con humedad alta, el sudor no se evapora. En Ecuador, la Costa y la Amazonía son especialmente críticas aunque la temperatura no sea extrema.\nVibraciones (m/s²): se miden como aceleración (no velocidad ni desplazamiento) porque el daño biológico se relaciona mejor con la aceleración. Se reporta el A(8): aceleración equivalente continua ponderada en frecuencia durante 8 h. Martillo neumático: 8–25 m/s² típicos. Valor límite mano-brazo: 5 m/s² en A(8) según el D.E. 255, Anexo 3.\nFracciones de partículas: inhalable (< 100 µm; nariz, boca, laringe; rinitis, sinusitis); torácica (< 10 µm, PM10; tráquea y bronquios; bronquitis crónica, asma ocupacional); respirable (< 4 µm, PM4; alvéolos; neumoconiosis, silicosis, asbestosis, EPOC).\nAtención: para sílice libre cristalina el muestreo siempre es de fracción respirable, no de polvo total. Puede haber mucho polvo visible (partículas grandes) y relativamente poco polvo respirable, que es el verdaderamente peligroso. Por eso el método estándar es el muestreo personal con ciclón.");
+  s.addNotes("Referencia rápida del material (cierre de la sección 0): dB(A): intensidad sonora percibida por el oído (escala logarítmica) · lux: iluminancia sobre el plano de trabajo · ppm: partes de gas/vapor por millón de partes de aire (v/v) · mg/m³: masa de contaminante por m³ de aire · TWA: promedio ponderado de una jornada de 8 h · TLV-TWA: límite para 8 h/día · TLV-STEL: límite de corta duración (15 min) · TLV-C: concentración que jamás puede superarse · LEL/LIE: concentración mínima explosiva · WBGT: estrés térmico (temperatura + humedad + radiación) · m/s² A(8): aceleración vibratoria equivalente en 8 h · Fracción respirable: partículas < 4 µm que llegan a los alvéolos.\nREPASO RELÁMPAGO (3 min): di la unidad y que el grupo responda en el chat qué mide. Sugiere que hagan captura de esta diapositiva: la usarán en el caso práctico.");
 
   // ============ 11. CONCEPTO Y 4 PASOS ============
   s = pres.addSlide(); bg(s, P.white);
