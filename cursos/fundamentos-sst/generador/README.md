@@ -36,6 +36,7 @@ python3 transitions.py Modulo_01_Fundamentos_SST.pptx M1_final.pptx
 - `build_m3.js`: 31 diapositivas (agenda, dinámicas, ejemplo guiado de la matriz y pausas en las notas del orador).
 - v2: imágenes propias R1…R6 generadas con IA en Canva (`R3_div.png` es el recorte de R3 para el divisor 02).
 - `transitions.py` ahora se detiene si encuentra medidas negativas (causa del aviso de reparación de PowerPoint en el M2).
+- v3 (41 diapositivas): los bloques 3.1 y 3.2 usan la plantilla de concepto del M4 y el M5. Hay una diapositiva para cada concepto (peligro, riesgo, factor de riesgo, daño) y para cada una de las seis categorías del D.E. 255 (Arts. 41–46). Las definiciones son textuales del D.E. 255, Art. 3 (nums. 21, 30, 41 y 51). Se corrigieron: la definición de peligro (la del material era de OHSAS 18001), la lista de agentes físicos (humedad relativa sí, presión atmosférica no) y la equivalencia «de seguridad = mecánicos» (el Art. 44 tiene cuatro clases). Los artículos del Anexo 3 por categoría se verificaron en el texto oficial.
 
 ## Módulo 4 — Higiene industrial (3 h)
 

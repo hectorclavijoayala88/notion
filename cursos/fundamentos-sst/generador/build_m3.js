@@ -50,8 +50,12 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     FaBan: P.navy, FaExchangeAlt: P.navy, FaTools: P.navy, FaClipboardList: P.navy, FaHardHat: P.navy,
     FaExclamationTriangle: P.navy, FaUserInjured: P.navy, FaChartBar: P.navy, FaWeightHanging: P.navy, FaRedo: P.navy,
     FaIndustry: P.navy, FaFileSignature: P.navy, FaStethoscope: P.navy, FaCheck: P.navy, FaBoxes: P.navy, FaUserMd: P.navy,
+    FaThermometerHalf: P.navy, FaWaveSquare: P.navy, FaRadiation: P.navy, FaSun: P.navy, FaTint: P.navy, FaPlus: P.navy, FaBuilding: P.navy, FaBolt: P.navy, FaFireAlt: P.navy,
+    FaVirus: P.navy, FaBacterium: P.navy, FaBug: P.navy, FaDna: P.navy, FaDisease: P.navy, FaSmog: P.navy, FaDumbbell: P.navy, FaStreetView: P.navy, FaUsers: P.navy, FaUserClock: P.navy, FaWind: P.navy,
   };
   for (const [k, c] of Object.entries(need)) ic[k] = await icon(k, c);
+  ic.FaSeedlingN = await icon("FaSeedling", P.navy);
+  ic.FaLightbulbN = await icon("FaLightbulb", P.navy);
   ic.FaExclW = await icon("FaExclamationTriangle", P.white);
   ic.FaHardHatW = await icon("FaHardHat", P.white);
   ic.FaCalcW = await icon("FaCalculator", P.white);
@@ -158,10 +162,105 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s = divider("01", "Peligros y factores de riesgo", "Llamar a cada cosa por su nombre", "d1", "Imagen referencial generada con IA");
   s.addNotes("Antes de identificar o evaluar cualquier riesgo, el profesional SST debe dominar el vocabulario técnico con precisión. La confusión entre estos términos genera diagnósticos incorrectos y medidas de control inadecuadas.");
 
-  // ============ 5. CADENA CONCEPTOS ============
+  // ---------- plantilla de concepto (igual que M4 y M5) ----------
+  const RX = 5.65, RW = 7.1;
+  const concept = (k, ttl, sym, def, how, o = {}) => {
+    const s = pres.addSlide(); bg(s, o.bg || P.white);
+    kicker(s, k); title(s, ttl);
+    card(s, 0.6, 1.7, 4.7, 4.85, P.navy);
+    s.addText(sym, { x: 0.9, y: 1.85, w: 4.1, h: 0.85, fontFace: HF, bold: true, fontSize: o.symSize || 32, color: P.orange, margin: 0, valign: "middle" });
+    s.addText("¿QUÉ ES?", { x: 0.9, y: 2.8, w: 4.1, h: 0.3, fontFace: HF, bold: true, fontSize: 10, color: P.gray, charSpacing: 3, margin: 0 });
+    s.addText(def, { x: 0.9, y: 3.12, w: 4.1, h: o.defH || 2.0, fontFace: BF, fontSize: o.defSize || 14, color: P.white, margin: 0, valign: "top" });
+    s.addShape(pres.shapes.RECTANGLE, { x: 0.9, y: 5.2, w: 0.8, h: 0.05, fill: { color: P.orange } });
+    s.addText(o.howLabel || "FUENTE", { x: 0.9, y: 5.32, w: 4.1, h: 0.3, fontFace: HF, bold: true, fontSize: 10, color: P.gray, charSpacing: 3, margin: 0 });
+    s.addText(how, { x: 0.9, y: 5.62, w: 4.1, h: 0.85, fontFace: BF, fontSize: o.howSize || 12, color: "D6DCE4", margin: 0, valign: "top" });
+    return s;
+  };
+  const key = (s, t, y = 5.85, h = 0.7) => {
+    card(s, RX, y, RW, h, P.orange, 0.08);
+    s.addText([{ text: "Dato clave:  ", options: { bold: true } }, { text: t }], { x: RX + 0.25, y, w: RW - 0.5, h, fontFace: BF, fontSize: 12.5, color: P.navy, margin: 0, valign: "middle" });
+  };
+  const sub = (s, t, x, y, w) => s.addText(t, { x, y, w, h: 0.35, fontFace: HF, bold: true, fontSize: 13, color: P.navy, margin: 0 });
+  const example = (s, t, y, h = 1.0) => {
+    card(s, RX, y, RW, h, P.bone, 0.08);
+    s.addText([{ text: "EJEMPLO  ", options: { bold: true, color: P.orange, fontFace: HF } }, { text: t, options: { color: P.navy } }], { x: RX + 0.25, y, w: RW - 0.5, h, fontFace: BF, fontSize: 12.5, margin: 0, valign: "middle" });
+  };
+  // cuadrícula de agentes / clases con ícono
+  const cells = (s, items, cols, y, ch, fill = P.bone, fs = 12.5) => {
+    const gap = 0.15, cw = (RW - gap * (cols - 1)) / cols;
+    items.forEach(([k, t], i) => {
+      const x = RX + (i % cols) * (cw + gap), yy = y + Math.floor(i / cols) * (ch + gap);
+      card(s, x, yy, cw, ch, fill, 0.08);
+      circleIcon(s, k, x + 0.15, yy + (ch - 0.5) / 2, 0.5, P.white);
+      s.addText(t, { x: x + 0.8, y: yy, w: cw - 0.9, h: ch, fontFace: HF, bold: true, fontSize: fs, color: P.navy, margin: 0, valign: "middle" });
+    });
+  };
+  // tarjeta con título y texto (lado derecho)
+  const tcard = (s, x, y, w, h, t, d, fill = P.bone, tc = P.navy, fs = 12) => {
+    card(s, x, y, w, h, fill, 0.08);
+    s.addText(t, { x: x + 0.2, y: y + 0.12, w: w - 0.4, h: 0.35, fontFace: HF, bold: true, fontSize: 13, color: fill === P.navy ? P.orange : tc, margin: 0 });
+    s.addText(d, { x: x + 0.2, y: y + 0.5, w: w - 0.4, h: h - 0.6, fontFace: BF, fontSize: fs, color: fill === P.navy ? P.white : P.coal, margin: 0, valign: "top" });
+  };
+
+  // ============ 5. PELIGRO ============
+  s = concept("3.1 · Concepto 1 de 4", "Peligro: lo que puede hacer daño", "Peligro",
+    "Amenaza, fuente, situación, condición o característica que potencialmente pone en riesgo la vida, la seguridad y la salud de los trabajadores, así como la infraestructura o el entorno.",
+    "D.E. 255 (2024), Art. 3, num. 41.\nISO 45001:2018, término 3.19.");
+  sub(s, "Dos referentes, la misma idea", RX, 1.7, RW);
+  tcard(s, RX, 2.15, 3.45, 2.0, "Ecuador · D.E. 255", "Amplía el alcance: el peligro amenaza a las personas, pero también a la infraestructura y al entorno.");
+  tcard(s, RX + 3.65, 2.15, 3.45, 2.0, "ISO 45001:2018 · 3.19", "«Fuente con un potencial para causar lesiones y deterioro de la salud». Se centra en las personas.");
+  example(s, "En Industrias del Litoral S.A., una máquina de corte sin guarda es un peligro aunque nadie se haya lesionado todavía.", 4.35, 1.3);
+  key(s, "el peligro existe o no existe: se identifica, no se calcula.");
+  footer(s);
+  s.addNotes("Definición legal en Ecuador — D.E. 255 (2024), Art. 3, num. 41: «Peligro: es la amenaza, fuente, situación, condición o características que potencialmente pongan en riesgo la vida, afectar la seguridad y salud de los trabajadores, así como la infraestructura o el entorno».\nISO 45001:2018, 3.19: «fuente con un potencial para causar lesiones y deterioro de la salud». La nota de la norma aclara que incluye fuentes, situaciones peligrosas y circunstancias de exposición.\nCorrección respecto del texto anterior del módulo: la frase «fuente, situación o acto con potencial de causar daño en términos de lesiones o enfermedades, daño a la propiedad, daño al ambiente de trabajo…» corresponde a la antigua OHSAS 18001, no a la ISO 45001:2018. Si un participante la trae, explica que es la definición derogada.\nPregunta al grupo: nombren un peligro de su puesto. Comprueba que nombren la fuente (la máquina, el químico, la altura), no el accidente.");
+
+  // ============ 6. RIESGO ============
+  s = concept("3.1 · Concepto 2 de 4", "Riesgo: cuánto y qué tan grave", "Riesgo laboral",
+    "Probabilidad de que ocurra un evento o la exposición a peligros, y la severidad de la lesión o enfermedad que pueda producir ese evento o exposición, de modo que afecte la capacidad de trabajar de forma temporal o permanente.",
+    "D.E. 255 (2024), Art. 3, num. 51.\nISO 45001:2018, 3.21: «riesgo para la SST».", { defSize: 13, symSize: 30 });
+  card(s, RX, 1.7, RW, 1.05, P.navy, 0.1);
+  s.addText("RIESGO = PROBABILIDAD × CONSECUENCIA", { x: RX + 0.3, y: 1.7, w: RW - 0.6, h: 1.05, fontFace: HF, bold: true, fontSize: 19, color: P.white, margin: 0, valign: "middle", align: "center" });
+  tcard(s, RX, 2.95, 3.45, 1.35, "Probabilidad", "¿Qué tan posible es que el evento o la exposición ocurra?");
+  tcard(s, RX + 3.65, 2.95, 3.45, 1.35, "Consecuencia", "Si ocurre, ¿qué tan grave sería la lesión o la enfermedad?");
+  example(s, "Mismo peligro, distinto riesgo: la cortadora sin guarda que se usa 10 minutos a la semana frente a la que se opera toda la jornada.", 4.5, 1.2);
+  key(s, "el riesgo se calcula; por eso dos puestos con el mismo peligro pueden tener prioridades distintas.");
+  footer(s);
+  s.addNotes("Definición legal — D.E. 255 (2024), Art. 3, num. 51: «Riesgo laboral: es la probabilidad de que ocurra un evento o la exposición a peligros y la severidad de la lesión o enfermedad, que fuera producida por el evento o exposición; y que, afecten la posibilidad de cumplir las labores de manera temporal o permanente».\nISO 45001:2018 distingue dos términos: 3.20 «riesgo» (efecto de la incertidumbre, en sentido general) y 3.21 «riesgo para la SST» (combinación de la probabilidad de que ocurran eventos o exposiciones peligrosas relacionados con el trabajo y la severidad de las lesiones y deterioro de la salud que pueden causar). El que usamos en este curso es el 3.21.\nPuente: la matriz GTC-45 / INSST del bloque 03 es justamente una forma de poner números a esta multiplicación.");
+
+  // ============ 7. FACTOR DE RIESGO ============
+  s = concept("3.1 · Concepto 3 de 4", "Factor de riesgo: lo que inclina la balanza", "Factor de riesgo",
+    "Elemento agresor o conjunto de ellos que, estando presente en las condiciones de trabajo, puede aumentar la probabilidad de que ocurra un accidente, un incidente de trabajo o una enfermedad profesional.",
+    "D.E. 255 (2024), Art. 3, num. 30.", { symSize: 30 });
+  sub(s, "Del peligro al factor de riesgo", RX, 1.7, RW);
+  const fr = [["Peligro", "Máquina con partes móviles", P.navy, P.white], ["Factores de riesgo", "Guarda retirada · sin mantenimiento · operador sin capacitación", P.sky, P.white], ["Efecto", "Sube la probabilidad de atrapamiento", P.orange, P.navy]];
+  fr.forEach(([t, d, f, tc], i) => {
+    const x = RX + i * 2.42;
+    card(s, x, 2.15, 2.2, 2.1, f, 0.08);
+    s.addText(t, { x: x + 0.15, y: 2.25, w: 1.9, h: 0.45, fontFace: HF, bold: true, fontSize: 13, color: tc, margin: 0 });
+    s.addText(d, { x: x + 0.15, y: 2.75, w: 1.9, h: 1.4, fontFace: BF, fontSize: 12, color: tc, margin: 0, valign: "top" });
+    if (i < 2) s.addImage({ data: ic.FaArrowRight, x: x + 2.22, y: 3.05, w: 0.18, h: 0.18 });
+  });
+  tcard(s, RX, 4.45, RW, 1.2, "Uso frecuente en Ecuador", "«Factor de riesgo» también nombra las categorías: factores físicos, químicos, biológicos, de seguridad, ergonómicos y psicosociales.", P.bone, P.navy, 12);
+  key(s, "corregir los factores de riesgo baja la probabilidad; eliminar el peligro quita el riesgo de raíz.");
+  footer(s);
+  s.addNotes("Definición legal — D.E. 255 (2024), Art. 3, num. 30: «Factor de riesgo: es el elemento agresor o conjunto de ellos que, estando presente en las condiciones de trabajo, puede aumentar la probabilidad de ocurrencia de un accidente, incidente de trabajo o enfermedad profesional».\nCorrección: el texto anterior del módulo citaba una definición de terminología INSST «adaptada». Ya no hace falta: el D.E. 255 tiene definición propia y es la que debe usarse en Ecuador.\nEl mismo D.E. 255 usa «factores de riesgo» para las categorías (p. ej., Art. 3, num. 15, «factores de riesgo ergonómicos y psicosociales»), y la CD 513 del IESS habla de factores de riesgo químico, físico, biológico, ergonómico y psicosocial (Art. 9). Por eso en la práctica se oyen ambos usos.\nPregunta al grupo: con el peligro que nombraron antes, ¿qué factores de riesgo lo hacen más probable en su empresa?");
+
+  // ============ 8. DAÑO ============
+  s = concept("3.1 · Concepto 4 de 4", "Daño: el riesgo que se materializó", "Daño",
+    "Daños derivados del trabajo: enfermedades, patologías o lesiones sufridas con motivo u ocasión del trabajo.",
+    "D.E. 255 (2024), Art. 3, num. 21 (y nums. 1 y 25 para accidente y enfermedad profesional).", { howSize: 11.5 });
+  sub(s, "Dos formas de llegar al daño", RX, 1.7, RW);
+  tcard(s, RX, 2.15, 3.45, 2.3, "Accidente de trabajo", "Suceso imprevisto y repentino, por causa o con ocasión del trabajo. Lesión inmediata.\nEj.: fractura por atrapamiento.");
+  tcard(s, RX + 3.65, 2.15, 3.45, 2.3, "Enfermedad profesional", "Patología o daño por exposición a factores de riesgo propios de la actividad. Aparece con el tiempo.\nEj.: pérdida auditiva por ruido.");
+  tcard(s, RX, 4.65, RW, 1.0, "Lo que el daño nos dice", "Que el control falló o no existía. Por eso se investiga y se actualiza la evaluación (D.E. 255, Art. 47).", P.bone, P.navy, 12);
+  key(s, "prevenir es actuar antes del daño; investigar es aprender después de él.");
+  footer(s);
+  s.addNotes("Definición legal — D.E. 255 (2024), Art. 3, num. 21: «Daños derivados del trabajo: son las enfermedades, patologías o lesiones sufridas con motivo u ocasión del trabajo».\nAccidente de trabajo (Art. 3, num. 1): «todo suceso imprevisto y repentino que sobreviene por causa, consecuencia o con ocasión del trabajo originado por la actividad laboral…». Enfermedad profesional (Art. 3, num. 25): «la patología médica contraída o daño sufrido, como resultado de la exposición a factores de riesgo inherentes a la actividad laboral, que el trabajador realiza por cuenta ajena».\nCorrección: el texto anterior del módulo dejaba el concepto de daño sin fuente; ahora tiene su base legal.\nArt. 47: la identificación y evaluación se actualiza de inmediato cuando ocurren accidentes de trabajo o enfermedades profesionales.");
+
+  // ============ 9. CADENA CONCEPTOS (referencia rápida) ============
   s = pres.addSlide(); bg(s, P.bone);
-  kicker(s, "3.1 · Conceptos clave"); title(s, "Cuatro conceptos, una misma historia");
-  const cc = [["Peligro", "Fuente o condición con potencial dañino", "Máquina sin guarda de protección", P.navy, P.white], ["Factor de riesgo", "Elemento que genera o amplifica el peligro", "Ausencia de mantenimiento preventivo", P.sky, P.white], ["Riesgo", "Probabilidad × consecuencia del evento dañino", "Alta probabilidad de atrapamiento con consecuencia grave", P.orange, P.navy], ["Daño", "Lesión o enfermedad al materializarse el riesgo", "Fractura por atrapamiento en la máquina sin guarda", P.coal, P.white]];
+  kicker(s, "3.1 · Referencia rápida"); title(s, "Cuatro conceptos, una misma historia");
+  const cc = [["Peligro", "Fuente o condición con potencial dañino", "Máquina sin guarda de protección", P.navy, P.white], ["Factor de riesgo", "Lo que aumenta la probabilidad del evento", "Ausencia de mantenimiento preventivo", P.sky, P.white], ["Riesgo", "Probabilidad × consecuencia del evento dañino", "Alta probabilidad de atrapamiento con consecuencia grave", P.orange, P.navy], ["Daño", "Lesión o enfermedad al materializarse el riesgo", "Fractura por atrapamiento en la máquina sin guarda", P.coal, P.white]];
   cc.forEach(([t, d, e, fill, tc], i) => {
     const x = 0.6 + i * 3.1;
     card(s, x, 1.8, 2.75, 2.35, fill);
@@ -172,34 +271,34 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     s.addText("EJEMPLO", { x: x + 0.25, y: 4.5, w: 2.3, h: 0.3, fontFace: HF, bold: true, fontSize: 9, color: P.orange, charSpacing: 3, margin: 0 });
     s.addText(e, { x: x + 0.25, y: 4.8, w: 2.3, h: 0.95, fontFace: BF, italic: true, fontSize: 12, color: P.navy, margin: 0, valign: "top" });
   });
-  source(s, "Peligro: ISO 45001:2018, 3.19 · Riesgo: ISO 45001:2018, 3.21 · Factor de riesgo: terminología INSST adaptada · Tabla 3.1 del módulo.");
+  source(s, "Definiciones: D.E. 255 (2024), Art. 3, nums. 41, 30, 51 y 21 · ISO 45001:2018, 3.19 y 3.21 · Tabla 3.1 del módulo.");
   footer(s);
-  s.addNotes("Definiciones completas:\nPeligro: fuente, situación o acto con potencial de causar daño en términos de lesiones o enfermedades, daño a la propiedad, daño al ambiente de trabajo o una combinación de estos (ISO 45001:2018, 3.19).\nRiesgo laboral: combinación de la probabilidad de que ocurra un evento peligroso o exposición con la gravedad de las lesiones o daños que puede causar. Riesgo = Probabilidad × Consecuencia (ISO 45001:2018, 3.21).\nFactor de riesgo: elemento o conjunto de elementos que, presentes en las condiciones de trabajo, pueden desencadenar una disminución de la salud del trabajador o un efecto negativo en la empresa. Es el agente causante del riesgo (terminología INSST, adaptada al contexto ecuatoriano).\nDaño: enfermedades, patologías o lesiones sufridas con motivo u ocasión del trabajo. Es la materialización del riesgo cuando los controles fallan o no existen.\nPregunta al grupo: con un peligro de su propio puesto, ¿cuál sería el factor de riesgo, el riesgo y el daño?");
+  s.addNotes("Diapositiva de repaso: los cuatro conceptos en una sola historia, con el mismo ejemplo de principio a fin (Tabla 3.1 del módulo).\nPregunta al grupo: con un peligro de su propio puesto, ¿cuál sería el factor de riesgo, el riesgo y el daño? Pide dos o tres ejemplos y corrige en voz alta si confunden peligro con daño («caída» es el evento; «la escalera dañada» es el peligro).");
 
-  // ============ 6. CALLOUT ============
+  // ============ 10. CALLOUT ============
   s = pres.addSlide(); bg(s, P.navy);
   kicker(s, "3.1 · Error frecuente");
   s.addText([{ text: "El peligro ", options: { color: P.white } }, { text: "EXISTE.", options: { color: P.orange } }], { x: 0.6, y: 1.6, w: 12.1, h: 1.3, fontFace: HF, bold: true, fontSize: 54, margin: 0, valign: "middle" });
   s.addText([{ text: "El riesgo ", options: { color: P.white } }, { text: "SE CALCULA.", options: { color: P.orange } }], { x: 0.6, y: 2.9, w: 12.1, h: 1.3, fontFace: HF, bold: true, fontSize: 54, margin: 0, valign: "middle" });
   s.addText("Usar «peligro» y «riesgo» como sinónimos lleva a evaluar mal la prioridad de las intervenciones.", { x: 0.6, y: 4.7, w: 10, h: 1.0, fontFace: QF, italic: true, fontSize: 20, color: P.gray, margin: 0, valign: "top" });
   footer(s, true);
-  s.addNotes("Alerta del PDF: muchos trabajadores y técnicos usan «peligro» y «riesgo» como sinónimos. Es incorrecto y puede llevar a evaluar incorrectamente la prioridad de las intervenciones. El peligro EXISTE (es objetivo); el riesgo SE CALCULA (combina probabilidad y consecuencia).");
+  s.addNotes("Alerta del módulo: muchos trabajadores y técnicos usan «peligro» y «riesgo» como sinónimos. Es incorrecto y puede llevar a evaluar incorrectamente la prioridad de las intervenciones. El peligro EXISTE (es objetivo); el riesgo SE CALCULA (combina probabilidad y consecuencia).");
 
-  // ============ 7. TERMINOLOGÍA ============
+  // ============ 11. TERMINOLOGÍA ============
   s = pres.addSlide(); bg(s, P.white);
-  kicker(s, "3.1 · Terminología"); title(s, "Lo mismo, dicho por tres referentes");
-  tbl(s, ["Término", "Ecuador (D.E. 255 / CD 513)", "OSHA 29 CFR", "ISO 45001:2018"], [
-    ["Peligro", "Condición o situación con potencial de generar un accidente o enfermedad profesional", "«Hazard»: any source, situation, or act with a potential for harm", "Fuente con potencial de causar lesiones, enfermedad u otros daños (3.19)"],
-    ["Riesgo", "Probabilidad de que un peligro se materialice en daño", "«Risk»: the chance that someone will be harmed by a hazard", "Combinación de probabilidad y gravedad de consecuencias (3.21)"],
-    ["Evaluación de riesgos", "Proceso sistemático para identificar, valorar y priorizar los riesgos", "Job Hazard Analysis (JHA) como herramienta equivalente", "Proceso de valoración del riesgo (6.1.2)"]],
-    { colW: [2.15, 3.4, 3.3, 3.3], rowH: [0.55, 1.2, 1.2, 1.2], fs: 12.5 });
+  kicker(s, "3.1 · Terminología"); title(s, "Ecuador e ISO 45001: la misma idea");
+  tbl(s, ["Término", "Ecuador · D.E. 255 (2024), Art. 3", "ISO 45001:2018"], [
+    ["Peligro", "Amenaza, fuente, situación, condición o característica que puede poner en riesgo la vida, la seguridad y salud, la infraestructura o el entorno (num. 41)", "Fuente con un potencial para causar lesiones y deterioro de la salud (3.19)"],
+    ["Riesgo", "Probabilidad de un evento o exposición a peligros y severidad de la lesión o enfermedad que produciría (num. 51)", "Riesgo para la SST: probabilidad de eventos o exposiciones peligrosas y severidad de sus consecuencias (3.21)"],
+    ["Evaluación de riesgos", "Proceso para estimar la magnitud de los riesgos que no se pudieron evitar, para decidir medidas preventivas (num. 28)", "Proceso de valoración de los riesgos para la SST (6.1.2.2)"]],
+    { colW: [2.15, 5.3, 4.7], rowH: [0.55, 1.25, 1.25, 1.25], fs: 12.5 });
   footer(s);
-  s.addNotes("Tabla 3.2 del módulo. Mensaje: los tres referentes coinciden en lo esencial; la diferencia está en el lenguaje. En una empresa multinacional escucharás «hazard», «risk» y «JHA»: es el mismo trabajo que exige el D.E. 255.");
+  s.addNotes("Tabla 3.2 del módulo, corregida con los textos oficiales. Mensaje: ambos referentes coinciden en lo esencial; el D.E. 255 amplía el peligro a la infraestructura y al entorno.\nEvaluación de riesgos — D.E. 255, Art. 3, num. 28: «proceso dirigido a estimar la magnitud de aquellos riesgos de la actividad laboral que no hayan podido evitarse, obteniendo la información necesaria para que el empleador esté en condiciones de tomar una decisión sobre la necesidad de adoptar medidas preventivas».\nOSHA: en la guía OSHA 3071 (Job Hazard Analysis) se usa «hazard» como el potencial de daño y el JHA como herramienta equivalente al AST. En una multinacional escucharás «hazard», «risk» y «JHA»: es el mismo trabajo que exige el D.E. 255. Se retiró la columna de OSHA porque las citas que tenía no estaban verificadas en una norma 29 CFR.");
 
-  // ============ 8. SEIS CATEGORÍAS ============
+  // ============ 12. SEIS CATEGORÍAS ============
   s = pres.addSlide(); bg(s, P.bone);
   kicker(s, "3.2 · D.E. 255, Art. 40"); title(s, "Seis categorías de riesgos laborales");
-  const cat = [["FaVolumeUp", "Físicos", "Art. 41", "Ruido · vibraciones · iluminación · temperatura · radiaciones · presión"], ["FaFlask", "Químicos", "Art. 42", "Polvos · humos · vapores y gases · corrosivos y solventes · aerosoles · fibras"], ["FaBiohazard", "Biológicos", "Art. 43", "Bacterias · virus · hongos y parásitos · picaduras y mordeduras · fluidos biológicos"], ["FaCogs", "De seguridad", "Art. 44", "Máquinas sin protección · herramientas · altura · espacios confinados · montacargas · orden"], ["FaPeopleCarry", "Ergonómicos", "Art. 45", "Posturas forzadas · manejo manual de cargas · movimientos repetitivos · diseño del puesto"], ["FaBrain", "Psicosociales", "Art. 46", "Alta demanda y bajo control · turno nocturno · acoso · burnout · falta de apoyo"]];
+  const cat = [["FaVolumeUp", "Físicos", "Art. 41", "Temperaturas extremas · ruido · vibraciones · iluminación · radiaciones · humedad relativa"], ["FaFlask", "Químicos", "Art. 42", "Elementos o compuestos químicos, naturales o sintéticos, solos o en mezcla"], ["FaBiohazard", "Biológicos", "Art. 43", "Virus · bacterias · parásitos · hongos · vectores"], ["FaCogs", "De seguridad", "Art. 44", "Locativos · mecánicos · eléctricos · industriales mayores"], ["FaPeopleCarry", "Ergonómicos", "Art. 45", "Esfuerzo físico excesivo · movimientos repetitivos · posturas poco naturales"], ["FaBrain", "Psicosociales", "Art. 46", "Deficiencias en el diseño, la organización y la gestión del trabajo"]];
   cat.forEach(([k, t, a, d], i) => {
     const col = i % 3, row = Math.floor(i / 3), x = 0.6 + col * 4.1, y = 1.75 + row * 2.4;
     card(s, x, y, 3.85, 2.2, P.white);
@@ -207,23 +306,102 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     s.addText([{ text: t, options: { bold: true, color: P.navy, breakLine: true } }, { text: a, options: { color: P.orange, fontSize: 12 } }], { x: x + 1.25, y: y + 0.2, w: 2.5, h: 0.95, fontFace: HF, fontSize: 18, margin: 0, valign: "middle" });
     s.addText(d, { x: x + 0.25, y: y + 1.2, w: 3.4, h: 0.9, fontFace: BF, fontSize: 11.5, color: P.coal, margin: 0, valign: "top" });
   });
-  s.addText("Lo que se suele llamar «riesgo mecánico» corresponde a los riesgos de seguridad del Art. 44.", { x: 0.6, y: 6.55, w: 12, h: 0.35, fontFace: BF, italic: true, fontSize: 12, color: P.navy, margin: 0 });
+  s.addText("El «riesgo mecánico» es solo una de las clases de los riesgos de seguridad (Art. 44, num. 2).", { x: 0.6, y: 6.55, w: 12, h: 0.35, fontFace: BF, italic: true, fontSize: 12, color: P.navy, margin: 0 });
   footer(s);
-  s.addNotes("El D.E. 255 (2024), Art. 40, reconoce seis categorías: físicos, químicos, biológicos, de seguridad, ergonómicos y psicosociales (definidos en los Arts. 41 a 46).\nFísicos: ruido (impacto, continuo, intermitente); vibraciones (cuerpo entero, mano-brazo); iluminación insuficiente o excesiva; temperatura extrema; radiaciones ionizantes y no ionizantes; presión atmosférica.\nQuímicos: polvos (orgánicos, inorgánicos, neumoconiógenos); humos metálicos y de combustión; vapores y gases tóxicos, asfixiantes, irritantes; líquidos corrosivos, solventes, ácidos; aerosoles y nieblas; fibras (asbesto, fibra de vidrio).\nBiológicos: bacterias (tuberculosis, brucelosis); virus (hepatitis B y C, VIH, COVID-19); hongos y parásitos; picaduras y mordeduras; contacto con fluidos biológicos.\nDe seguridad («mecánicos»): equipos y maquinaria sin protección; herramientas defectuosas; trabajos en altura; espacios confinados; transporte y manejo de materiales; orden y limpieza deficientes.\nErgonómicos: posturas forzadas; manejo manual de cargas; movimientos repetitivos; diseño inadecuado del puesto; trabajo de pie prolongado.\nPsicosociales: alta demanda psicológica con bajo control; turno nocturno y de fin de semana; acoso laboral y violencia; burnout y fatiga por compasión; falta de apoyo social y reconocimiento.\n\nDINÁMICA «¿De qué tipo es?» (8 min): di en voz alta un peligro y que voten la categoría en el chat. Sugerencias: soldadura en espacio cerrado (químico: humos metálicos), digitador 8 h (ergonómico), enfermera que maneja jeringas (biológico), escalera portátil dañada (de seguridad), atención al público con metas imposibles (psicosocial), compresor junto al puesto (físico: ruido). Pide que justifiquen las respuestas divididas: muchos peligros tienen más de una categoría.");
+  s.addNotes("El D.E. 255 (2024), Art. 40, reconoce seis categorías: físicos, químicos, biológicos, de seguridad, ergonómicos y psicosociales, definidas en los Arts. 41 a 46. El Anexo 3 (Norma Técnica), Art. 2, repite la misma clasificación.\nCorrecciones respecto del texto anterior del módulo:\n• La lista legal de agentes físicos (Art. 41) incluye la humedad relativa y no menciona la presión atmosférica (que solo entraría como «otros que fueran determinados en instrumentos técnicos»).\n• Los riesgos de seguridad no son sinónimo de «mecánicos»: el Art. 44 los divide en locativos, mecánicos, eléctricos, industriales mayores y otros.\nA continuación vemos cada categoría con su definición legal, una por diapositiva.");
 
-  // ============ 9. ECUADOR vs OSHA ============
+  // ============ 13. FÍSICOS ============
+  s = concept("3.2 · D.E. 255, Art. 41", "Riesgos físicos: energía en el ambiente", "Físicos",
+    "Se producen por la exposición a agentes físicos —formas de energía presentes en el ambiente de trabajo— que pueden producir efectos nocivos sobre la seguridad y salud de los trabajadores.",
+    "Se miden (sonómetro, dosímetro, luxómetro…) y se comparan con los límites del Anexo 3 (Art. 48).", { howLabel: "¿CÓMO SE EVALÚA?" });
+  sub(s, "Agentes que enumera el Art. 41", RX, 1.7, RW);
+  cells(s, [["FaThermometerHalf", "Temperaturas extremas"], ["FaVolumeUp", "Ruido"], ["FaWaveSquare", "Vibraciones"], ["FaLightbulbN", "Iluminación"], ["FaRadiation", "Radiaciones ionizantes"], ["FaSun", "Radiaciones no ionizantes"], ["FaTint", "Humedad relativa"], ["FaPlus", "Otros (instrumentos técnicos)"]], 2, 2.1, 0.62);
+  example(s, "Compresor junto a la línea de envasado: ruido. Techo de zinc en la bodega: calor.", 5.12, 0.6);
+  key(s, "el Anexo 3 desarrolla los principales: ruido Art. 4, vibración Art. 5, calor Art. 8 e iluminación Art. 10.");
+  footer(s);
+  s.addNotes("D.E. 255 (2024), Art. 41: «Los riesgos físicos son aquellos que se producen debido a la exposición a agentes físicos, y que pueden producir efectos nocivos sobre la seguridad y salud de los trabajadores, siendo estos agentes los siguientes: 1. Temperaturas extremas: frío o calor; 2. Ruido; 3. Vibraciones; 4. Iluminación; 5. Radiaciones ionizantes; 6. Radiaciones no ionizantes; 7. Humedad relativa del ambiente; y, 8. Otros que fueran determinados en instrumentos técnicos nacionales e internacionales».\nAgente físico (Art. 3, num. 8): formas de energía presentes en el ambiente de trabajo con capacidad de generar daños.\nAnexo 3 (Norma Técnica): ruido Art. 4; vibración Art. 5; radiaciones ionizantes Art. 6; radiaciones no ionizantes Art. 7; calor Art. 8; frío Art. 9; iluminación Art. 10. Los límites y la medición se ven a fondo en el Módulo 4 (Higiene industrial).\nPregunta: ¿qué agente físico hay en su puesto y alguna vez se ha medido?");
+
+  // ============ 14. QUÍMICOS ============
+  s = concept("3.2 · D.E. 255, Art. 42", "Riesgos químicos: sustancias que dañan", "Químicos",
+    "Se producen por la exposición a agentes —elementos o compuestos químicos, naturales o sintéticos, solos o mezclados— que pueden causar efectos nocivos sobre la seguridad y salud de los trabajadores.",
+    "Se identifican con la ficha de datos de seguridad; se mide la concentración y se compara con el límite (Art. 48).", { howLabel: "¿CÓMO SE EVALÚA?" });
+  sub(s, "Cómo se presentan (ejemplos)", RX, 1.7, RW);
+  cells(s, [["FaSmog", "Polvos y humos"], ["FaWind", "Gases y vapores"], ["FaTint", "Líquidos y nieblas"]], 3, 2.1, 0.75);
+  sub(s, "Por dónde entran al cuerpo", RX, 3.1, RW);
+  ["Inhalación", "Piel", "Ingestión", "Parenteral"].forEach((t, i) => {
+    const x = RX + i * 1.81;
+    card(s, x, 3.5, 1.66, 0.55, i === 0 ? P.navy : P.bone, 0.08);
+    s.addText(t, { x, y: 3.5, w: 1.66, h: 0.55, fontFace: HF, bold: true, fontSize: 12, color: i === 0 ? P.white : P.navy, align: "center", valign: "middle", margin: 0 });
+  });
+  example(s, "Ácidos y bases de limpieza guardados sin segregar y sin ficha de seguridad visible (caso de la bodega).", 4.3, 1.2);
+  key(s, "el peligro depende de las propiedades de la sustancia y de cómo se usa (Art. 3, num. 9).");
+  footer(s);
+  s.addNotes("D.E. 255 (2024), Art. 42: «Los riesgos químicos son aquellos que se producen debido a la exposición a agentes, ya sea como elementos o compuestos químicos, naturales o sintéticos, por sí solos o mezclados que pueden causar efectos nocivos sobre la seguridad y salud de los trabajadores».\nAgente químico (Art. 3, num. 9): todo elemento o compuesto químico que puede presentar un riesgo por sus propiedades físico-químicas, químicas o toxicológicas y por la forma en que se utiliza o se halla presente en el ambiente de trabajo.\nAnexo 3: riesgos químicos Art. 11; clasificación de contaminantes Art. 12; evaluación por inhalación Art. 13; transporte, almacenamiento y manejo Art. 14.\nLas formas de presentación y las vías de entrada son contenido técnico general (higiene industrial), no una lista del D.E. 255. La inhalación es la vía principal en la industria; por eso aparece resaltada.");
+
+  // ============ 15. BIOLÓGICOS ============
+  s = concept("3.2 · D.E. 255, Art. 43", "Riesgos biológicos: agentes vivos", "Biológicos",
+    "Se producen por la exposición a agentes biológicos que pueden causar efectos nocivos sobre la seguridad y salud de los trabajadores.",
+    "Por la actividad y la vía de contacto (personas, animales, fluidos, residuos). No siempre se mide.", { howLabel: "¿CÓMO SE EVALÚA?" });
+  sub(s, "Agentes que enumera el Art. 43", RX, 1.7, RW);
+  cells(s, [["FaVirus", "Virus"], ["FaBacterium", "Bacterias"], ["FaDisease", "Parásitos"], ["FaSeedlingN", "Hongos"], ["FaDna", "Genéticamente modificados"], ["FaBug", "Vectores"]], 2, 2.1, 0.62);
+  example(s, "Personal de limpieza que retira residuos de los servicios higiénicos; trabajo de campo con picaduras de mosquitos (vectores).", 4.45, 1.2);
+  key(s, "el Art. 43 incluye también a los vectores y a los organismos genéticamente modificados.");
+  footer(s);
+  s.addNotes("D.E. 255 (2024), Art. 43: «Los riesgos biológicos son aquellos que se producen debido a la exposición a agentes biológicos que pueden causar efectos nocivos sobre la seguridad y salud de los trabajadores, siendo estos agentes: virus, bacterias, parásitos, hongos, con inclusión de los genéticamente modificados, vectores y otros que fueran determinados en instrumentos técnicos nacionales o internacionales».\nAgente biológico (Art. 3, num. 6): microorganismos con un determinado ciclo de vida que pueden originar alteraciones en la salud.\nAnexo 3: riesgos biológicos Art. 15; aspectos de la evaluación Art. 16; vertidos y desechos Art. 17.\nEjemplos del módulo: tuberculosis y brucelosis (bacterias); hepatitis B y C, VIH (virus); picaduras y mordeduras; fluidos biológicos en centros de salud.");
+
+  // ============ 16. DE SEGURIDAD ============
+  s = concept("3.2 · D.E. 255, Art. 44", "Riesgos de seguridad: cuatro clases", "De seguridad",
+    "Factores o circunstancias del entorno, presentes en una actividad laboral dentro o fuera de una locación, con probabilidad de causar daño o lesión al trabajador por la exposición a ellos.",
+    "Por observación e inspección; se valoran con la matriz (GTC-45 / INSST) o con FINE.", { howLabel: "¿CÓMO SE EVALÚA?" });
+  const seg = [["FaBuilding", "Locativos", "Instalaciones y sus condiciones físicas: pisos, escaleras, estanterías."], ["FaCogs", "Mecánicos", "Acción de máquinas, herramientas, piezas o materiales proyectados."], ["FaBolt", "Eléctricos", "Toda posibilidad de contacto del cuerpo con la corriente eléctrica."], ["FaFireAlt", "Industriales mayores", "Energías o fallos con sustancias peligrosas: incendio, explosión."]];
+  seg.forEach(([k, t, d], i) => {
+    const x = RX + (i % 2) * 3.625, y = 1.7 + Math.floor(i / 2) * 1.95;
+    card(s, x, y, 3.475, 1.8, P.bone, 0.08);
+    circleIcon(s, k, x + 0.2, y + 0.2, 0.6, i === 1 ? P.orange : P.white);
+    s.addText(t, { x: x + 0.95, y: y + 0.2, w: 2.4, h: 0.6, fontFace: HF, bold: true, fontSize: 14, color: P.navy, margin: 0, valign: "middle" });
+    s.addText(d, { x: x + 0.2, y: y + 0.9, w: 3.1, h: 0.8, fontFace: BF, fontSize: 11.5, color: P.coal, margin: 0, valign: "top" });
+  });
+  key(s, "«riesgo mecánico» no es sinónimo de riesgo de seguridad: es una de sus clases (num. 2).");
+  footer(s);
+  s.addNotes("D.E. 255 (2024), Art. 44: «Los riesgos de seguridad son aquellos factores o circunstancias del entorno, presentes en una actividad laboral, dentro o fuera de una locación, con probabilidad de causar daño o lesión al trabajador debido a la exposición a éstos». Clases:\n1. Locativos: factores derivados de las instalaciones y de sus condiciones físicas que, bajo circunstancias no adecuadas, pueden causar daño a la salud del trabajador y al centro de trabajo.\n2. Mecánicos: conjunto de factores con posibilidad de causar daño o lesión por la acción mecánica de elementos de máquinas, herramientas, piezas a trabajar o materiales proyectados, sólidos o fluidos.\n3. Eléctricos: toda posibilidad de contacto entre el cuerpo humano y la corriente eléctrica.\n4. Industriales mayores: factores derivados del empleo de energías y de fallos en el almacenamiento o transformación de sustancias peligrosas, con posibilidad de causar daños a los trabajadores, al centro de trabajo, al ambiente y a la población del entorno.\n5. Otros, conforme al desarrollo científico y a instrumentos nacionales e internacionales.\nLos ejemplos de la tarjeta (pisos, escaleras, incendio, explosión) son ilustrativos, no texto legal.\nAnexo 3: clasificación Art. 29; locativos desde el Art. 30 (orden y limpieza Art. 64); herramientas y máquinas Arts. 65–81 (resguardos Arts. 69–72); eléctricos Arts. 82–90; incendios desde el Art. 91 y explosivos desde el Art. 98.\nCorrección: el texto anterior presentaba «de seguridad» y «mecánicos» como equivalentes.");
+
+  // ============ 17. ERGONÓMICOS ============
+  s = concept("3.2 · D.E. 255, Art. 45", "Riesgos ergonómicos: el trabajo y el cuerpo", "Ergonómicos",
+    "Causados por esfuerzo físico excesivo, movimientos repetitivos o posturas poco naturales que pueden provocar cansancio, errores, accidentes, enfermedades profesionales o trastornos musculoesqueléticos, por un diseño inadecuado del trabajo.",
+    "Con métodos reconocidos: RULA, REBA, ecuación NIOSH, RAMP (Módulo 5).", { howLabel: "¿CÓMO SE EVALÚA?", defSize: 13 });
+  sub(s, "Las tres causas del Art. 45", RX, 1.7, RW);
+  cells(s, [["FaDumbbell", "Esfuerzo físico excesivo"], ["FaRedo", "Movimientos repetitivos"], ["FaStreetView", "Posturas poco naturales"]], 3, 2.1, 0.9, P.bone, 12);
+  tcard(s, RX, 3.2, RW, 1.15, "El origen: un diseño inadecuado", "De las instalaciones, las máquinas, los equipos, las herramientas o los puestos de trabajo.", P.navy);
+  example(s, "Auxiliar de bodega que levanta cajas de 25 kg desde el piso varias veces por hora.", 4.55, 1.1);
+  key(s, "el Anexo 3 regula cargas (Art. 20), repetitividad (Art. 21) y postura forzada (Art. 22).");
+  footer(s);
+  s.addNotes("D.E. 255 (2024), Art. 45: «Los riesgos ergonómicos son los causados por un esfuerzo físico excesivo, movimientos repetitivos o posturas poco naturales durante el desempeño de un trabajo que pueden provocar cansancio, errores, accidentes, enfermedades profesionales o trastornos músculo-esqueléticos como consecuencia de un diseño inadecuado de las instalaciones, las máquinas, los equipos, las herramientas o los puestos de trabajo».\nAnexo 3: riesgos ergonómicos Art. 18; antropometría y diseño de puestos Art. 19; manipulación de cargas Art. 20; movimientos repetitivos Art. 21; postura forzada Art. 22; trabajadoras en periodo gestacional Art. 23; personal sanitario Art. 24; confort térmico Art. 25; confort acústico Art. 26; metodología de evaluación Art. 27.\nMensaje: la definición legal pone la causa en el diseño, no en el trabajador. Se profundiza en el Módulo 5.");
+
+  // ============ 18. PSICOSOCIALES ============
+  s = concept("3.2 · D.E. 255, Art. 46", "Riesgos psicosociales: cómo se organiza", "Psicosociales",
+    "Se derivan de deficiencias en el diseño, la organización y la gestión del trabajo, y de un escaso contexto social, y pueden producir resultados psicológicos, físicos y sociales negativos para el trabajador.",
+    "Con cuestionarios validados (p. ej., CoPsoQ-istas21, F-PSICO) — Módulo 5.", { howLabel: "¿CÓMO SE EVALÚA?" });
+  sub(s, "Dos fuentes que señala el Art. 46", RX, 1.7, RW);
+  tcard(s, RX, 2.15, 3.45, 2.1, "Diseño, organización y gestión", "Carga y ritmo de trabajo, turnos y jornadas, autonomía, claridad del rol.");
+  tcard(s, RX + 3.65, 2.15, 3.45, 2.1, "Escaso contexto social", "Poco apoyo de compañeros y jefes, liderazgo deficiente, conflictos, acoso.");
+  example(s, "Atención al cliente con metas imposibles y sin pausas: la causa es la organización, no la persona.", 4.45, 1.2);
+  key(s, "el programa de prevención es obligatorio (AM MDT-2017-0082) y se registra en el SUT.");
+  footer(s);
+  s.addNotes("D.E. 255 (2024), Art. 46: «Los riesgos psicosociales son aquellos que se derivan de las deficiencias en el diseño, la organización y la gestión del trabajo, así como de un escaso contexto social del trabajo pudiendo producir resultados psicológicos, físicos y sociales negativos para el trabajador y la relación con su entorno».\nAnexo 3, Art. 28: de los riesgos psicosociales. AM MDT-2017-0082: programa de prevención de riesgos psicosociales. El AM MDT-2024-196 incluye este programa entre los registros del SUT para empleadores con más de 10 trabajadores (vigencia 12 meses).\nLos ejemplos de cada tarjeta son ilustrativos (factores habituales en los cuestionarios), no una lista del Art. 46.\nEjemplos del módulo: alta demanda con bajo control, turno nocturno y de fin de semana, acoso laboral, burnout, falta de apoyo y reconocimiento. Se profundiza en el Módulo 5.");
+
+  // ============ 19. ECUADOR vs OSHA ============
   s = pres.addSlide(); bg(s, P.white);
   kicker(s, "3.2 · Referencias normativas"); title(s, "Dónde buscar cada categoría");
   tbl(s, ["Categoría", "Ecuador (D.E. 255 y Anexo 3)", "OSHA 29 CFR"], [
-    ["Físicos", "Art. 41 · Anexo 3: ruido Art. 4, vibración Art. 5, radiaciones Art. 6, iluminación Art. 10", "1910 Subpart G (ruido 1910.95, radiaciones)"],
-    ["Químicos", "Art. 42 · Anexo 3", "1910 Subpart Z (PEL) y 1910.1200 (HazCom)"],
-    ["Biológicos", "Art. 43 · Anexo 3", "1910.1030 (patógenos de transmisión sanguínea)"],
-    ["De seguridad", "Art. 44 · Anexo 3", "1910 Subpart O (máquinas) y Subpart D (superficies)"],
-    ["Ergonómicos", "Art. 45 · Anexo 3, Arts. 19–22", "Sin norma específica (1910.900 revocada en 2001); Deber General y NIOSH"],
+    ["Físicos", "Art. 41 · Anexo 3, Arts. 4–10 (ruido 4, vibración 5, radiaciones 6–7, calor y frío 8–9, iluminación 10)", "1910 Subpart G (ruido 1910.95, radiaciones)"],
+    ["Químicos", "Art. 42 · Anexo 3, Arts. 11–14", "1910 Subpart Z (PEL) y 1910.1200 (HazCom)"],
+    ["Biológicos", "Art. 43 · Anexo 3, Arts. 15–17", "1910.1030 (patógenos de transmisión sanguínea)"],
+    ["De seguridad", "Art. 44 · Anexo 3, Art. 29 y ss. (locativos, mecánicos, eléctricos, incendios)", "1910 Subparts D (superficies), O (máquinas) y S (eléctrico)"],
+    ["Ergonómicos", "Art. 45 · Anexo 3, Arts. 18–27", "Sin norma específica (1910.900 revocada en 2001); Deber General y NIOSH"],
     ["Psicosociales", "Art. 46 · Anexo 3, Art. 28 · AM MDT-2017-0082", "Cláusula de Deber General; NIOSH"]],
-    { colW: [2.15, 5.4, 4.6], rowH: 0.62, fs: 12 });
+    { colW: [2.15, 5.6, 4.4], rowH: 0.62, fs: 12 });
   footer(s);
-  s.addNotes("Tabla 3.3 del módulo. Dato útil: OSHA no tiene norma específica de ergonomía (la 1910.900 fue revocada en 2001) ni de riesgo psicosocial; usa la Cláusula de Deber General y las guías de NIOSH. Ecuador, en cambio, sí los regula de forma expresa en el D.E. 255 y su Anexo 3, y el programa psicosocial viene del AM MDT-2017-0082.\n\nPAUSA ACTIVA 1 (10 min) al terminar esta diapositiva: de pie, estiramientos de cuello, hombros, espalda y muñecas; descanso visual; hidratación. Al volver: metodologías de identificación.");
+  s.addNotes("Tabla 3.3 del módulo, con los artículos del Anexo 3 verificados en el texto oficial. Dato útil: OSHA no tiene norma específica de ergonomía (la 1910.900 fue revocada en 2001) ni de riesgo psicosocial; usa la Cláusula de Deber General y las guías de NIOSH. Ecuador, en cambio, sí los regula de forma expresa en el D.E. 255 y su Anexo 3, y el programa psicosocial viene del AM MDT-2017-0082.\nSe añadió la Subpart S de OSHA (electricidad) porque los riesgos eléctricos forman parte de los riesgos de seguridad del Art. 44.\n\nDINÁMICA «¿De qué tipo es?» (8 min): di en voz alta un peligro y que voten la categoría en el chat. Sugerencias: soldadura en espacio cerrado (químico: humos metálicos), digitador 8 h (ergonómico), enfermera que maneja jeringas (biológico), escalera portátil dañada (de seguridad: locativo), tablero eléctrico sin tapa (de seguridad: eléctrico), atención al público con metas imposibles (psicosocial), compresor junto al puesto (físico: ruido). Pide que justifiquen las respuestas divididas: muchos peligros tienen más de una categoría.\n\nPAUSA ACTIVA 1 (10 min) al terminar esta diapositiva: de pie, estiramientos de cuello, hombros, espalda y muñecas; descanso visual; hidratación. Al volver: metodologías de identificación.");
 
   // ============ 10. DIVISOR 02 ============
   s = divider("02", "Identificación de peligros", "Recorrer, verificar y analizar la tarea", "d2", "Imagen referencial generada con IA");
