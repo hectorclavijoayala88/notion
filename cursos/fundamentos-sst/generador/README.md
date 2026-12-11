@@ -32,5 +32,10 @@ python3 transitions.py Modulo_01_Fundamentos_SST.pptx M1_final.pptx
 ## Módulo 3 — Peligros y riesgos (5 h)
 
 - `build_m3.js`: 31 diapositivas (agenda, dinámicas, ejemplo guiado de la matriz y pausas en las notas del orador).
-- v1 reutiliza imágenes del M1 (C1, C2, C4, C5, C8, C9); pendiente reemplazarlas por imágenes propias.
+- v2: imágenes propias R1…R6 generadas con IA en Canva (`R3_div.png` es el recorte de R3 para el divisor 02).
 - `transitions.py` ahora se detiene si encuentra medidas negativas (causa del aviso de reparación de PowerPoint en el M2).
+
+## Módulo 4 — Higiene industrial (3 h)
+
+- `build_m4.js`: 30 diapositivas (agenda de 180 min, rompehielos, dinámicas y pausa en las notas del orador; caso de 45 min y evaluación en la plataforma).
+- `img/canva/H1…H6.png`: imágenes propias generadas con IA en Canva (portada, divisores 01–04 y caso). `H4_div.png` es el recorte de H4 para el divisor 03.

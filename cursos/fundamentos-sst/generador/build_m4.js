@@ -36,7 +36,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     cover: await photo("canva/H1.png", 5.933, 7.5, "centre", 642),
     d1: await photo("canva/H2.png", 6.0, 7.5, "centre", 900),
     d2: await photo("canva/H3.png", 6.0, 7.5, "centre", 900),
-    d3: await photo("canva/H4.png", 6.0, 7.5, "centre", 900),
+    d3: await photo("canva/H4_div.png", 6.0, 7.5, "centre", 722),
     d4: await photo("canva/H5.png", 6.0, 7.5, "centre", 900),
     caseImg: await photo("canva/H6.png", 4.6, 3.45),
   };
