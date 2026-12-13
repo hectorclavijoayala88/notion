@@ -392,7 +392,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   // ============ 19. ECUADOR vs OSHA ============
   s = pres.addSlide(); bg(s, P.white);
   kicker(s, "3.2 · Referencias normativas"); title(s, "Dónde buscar cada categoría");
-  tbl(s, ["Categoría", "Ecuador (D.E. 255 y Anexo 3)", "OSHA 29 CFR"], [
+  tbl(s, ["Categoría", "Ecuador (D.E. 255 y Anexo 3 del AM 196)", "OSHA 29 CFR"], [
     ["Físicos", "Art. 41 · Anexo 3, Arts. 4–10 (ruido 4, vibración 5, radiaciones 6–7, calor y frío 8–9, iluminación 10)", "1910 Subpart G (ruido 1910.95, radiaciones)"],
     ["Químicos", "Art. 42 · Anexo 3, Arts. 11–14", "1910 Subpart Z (PEL) y 1910.1200 (HazCom)"],
     ["Biológicos", "Art. 43 · Anexo 3, Arts. 15–17", "1910.1030 (patógenos de transmisión sanguínea)"],
@@ -401,7 +401,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
     ["Psicosociales", "Art. 46 · Anexo 3, Art. 28 · AM MDT-2017-0082", "Cláusula de Deber General; NIOSH"]],
     { colW: [2.15, 5.6, 4.4], rowH: 0.62, fs: 12 });
   footer(s);
-  s.addNotes("Tabla 3.3 del módulo, con los artículos del Anexo 3 verificados en el texto oficial. Dato útil: OSHA no tiene norma específica de ergonomía (la 1910.900 fue revocada en 2001) ni de riesgo psicosocial; usa la Cláusula de Deber General y las guías de NIOSH. Ecuador, en cambio, sí los regula de forma expresa en el D.E. 255 y su Anexo 3, y el programa psicosocial viene del AM MDT-2017-0082.\nSe añadió la Subpart S de OSHA (electricidad) porque los riesgos eléctricos forman parte de los riesgos de seguridad del Art. 44.\n\nDINÁMICA «¿De qué tipo es?» (8 min): di en voz alta un peligro y que voten la categoría en el chat. Sugerencias: soldadura en espacio cerrado (químico: humos metálicos), digitador 8 h (ergonómico), enfermera que maneja jeringas (biológico), escalera portátil dañada (de seguridad: locativo), tablero eléctrico sin tapa (de seguridad: eléctrico), atención al público con metas imposibles (psicosocial), compresor junto al puesto (físico: ruido). Pide que justifiquen las respuestas divididas: muchos peligros tienen más de una categoría.\n\nPAUSA ACTIVA 1 (10 min) al terminar esta diapositiva: de pie, estiramientos de cuello, hombros, espalda y muñecas; descanso visual; hidratación. Al volver: metodologías de identificación.");
+  s.addNotes("Tabla 3.3 del módulo, con los artículos del Anexo 3 verificados en el texto oficial. Dato útil: OSHA no tiene norma específica de ergonomía (la 1910.900 fue revocada en 2001) ni de riesgo psicosocial; usa la Cláusula de Deber General y las guías de NIOSH. Ecuador, en cambio, sí los regula de forma expresa en el D.E. 255 y el Anexo 3 (AM MDT-2024-196), y el programa psicosocial viene del AM MDT-2017-0082.\nSe añadió la Subpart S de OSHA (electricidad) porque los riesgos eléctricos forman parte de los riesgos de seguridad del Art. 44.\n\nDINÁMICA «¿De qué tipo es?» (8 min): di en voz alta un peligro y que voten la categoría en el chat. Sugerencias: soldadura en espacio cerrado (químico: humos metálicos), digitador 8 h (ergonómico), enfermera que maneja jeringas (biológico), escalera portátil dañada (de seguridad: locativo), tablero eléctrico sin tapa (de seguridad: eléctrico), atención al público con metas imposibles (psicosocial), compresor junto al puesto (físico: ruido). Pide que justifiquen las respuestas divididas: muchos peligros tienen más de una categoría.\n\nPAUSA ACTIVA 1 (10 min) al terminar esta diapositiva: de pie, estiramientos de cuello, hombros, espalda y muñecas; descanso visual; hidratación. Al volver: metodologías de identificación.");
 
   // ============ 10. DIVISOR 02 ============
   s = divider("02", "Identificación de peligros", "Recorrer, verificar y analizar la tarea", "d2", "Imagen referencial generada con IA");
@@ -439,11 +439,11 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   s.addImage({ data: ic.FaExclamationTriangle, x: 0.85, y: 5.6, w: 0.5, h: 0.5 });
   s.addText([{ text: "Limitación: ", options: { bold: true, color: P.orange } }, { text: "solo detecta lo que está en la lista.", options: { color: P.navy } }], { x: 1.55, y: 5.35, w: 4.9, h: 1.05, fontFace: BF, fontSize: 15, margin: 0, valign: "middle" });
   card(s, 7.1, 1.75, 5.65, 4.65, P.navy);
-  s.addText("Anexo 1 del D.E. 255", { x: 7.45, y: 2.0, w: 5, h: 0.5, fontFace: HF, bold: true, fontSize: 18, color: P.orange, margin: 0 });
+  s.addText("Anexo 1 del AM MDT-2024-196", { x: 7.45, y: 2.0, w: 5, h: 0.5, fontFace: HF, bold: true, fontSize: 18, color: P.orange, margin: 0 });
   s.addText("La Lista de Verificación de Cumplimiento oficial: las empresas la usan para autoevaluar su nivel de cumplimiento en SST.", { x: 7.45, y: 2.6, w: 5.0, h: 1.6, fontFace: BF, fontSize: 15, color: P.white, margin: 0, valign: "top" });
   s.addText("Cubre los elementos del sistema de gestión de prevención de riesgos laborales.", { x: 7.45, y: 4.4, w: 5.0, h: 1.2, fontFace: QF, italic: true, fontSize: 16, color: P.gray, margin: 0, valign: "top" });
   footer(s);
-  s.addNotes("Listas de verificación: instrumentos estandarizados que guían al inspector mediante preguntas cerradas (cumple / no cumple / no aplica) organizadas por área, proceso o factor de riesgo.\nVentajas: garantizan que no se omitan peligros conocidos, permiten comparar resultados entre períodos o establecimientos y son fácilmente auditables. Limitación principal: no detectan peligros no contemplados en el instrumento.\nEl D.E. 255 incluye en su Anexo 1 la Lista de Verificación de Cumplimiento oficial (pregunta 8 de la evaluación).");
+  s.addNotes("Listas de verificación: instrumentos estandarizados que guían al inspector mediante preguntas cerradas (cumple / no cumple / no aplica) organizadas por área, proceso o factor de riesgo.\nVentajas: garantizan que no se omitan peligros conocidos, permiten comparar resultados entre períodos o establecimientos y son fácilmente auditables. Limitación principal: no detectan peligros no contemplados en el instrumento.\nEl Anexo 1 del AM MDT-2024-196, que desarrolla el D.E. 255, es la Lista de Verificación de Cumplimiento oficial (pregunta 8 de la evaluación).");
 
   // ============ 13. AST ============
   s = pres.addSlide(); bg(s, P.bone);
@@ -622,10 +622,10 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   rc.forEach(([c, t], i) => s.addText(t, { x: 0.9 + i * 1.38, y: 5.45, w: 1.28, h: 0.6, fontFace: HF, bold: true, fontSize: 11.5, color: P.navy, fill: { color: c === P.white ? "7FBF7F" : c }, align: "center", valign: "middle", margin: 0 }));
   card(s, 7.2, 1.8, 5.55, 4.6, P.navy);
   s.addText("En Ecuador", { x: 7.5, y: 2.05, w: 5, h: 0.45, fontFace: HF, bold: true, fontSize: 17, color: P.orange, margin: 0 });
-  s.addText("D.E. 255, Anexo 3, Art. 20: umbrales de evaluación, masas de referencia por sexo y edad, y transporte manual (empuje / tracción).", { x: 7.5, y: 2.6, w: 5.0, h: 1.7, fontFace: BF, fontSize: 14.5, color: P.white, margin: 0, valign: "top" });
+  s.addText("Anexo 3 del AM 196, Art. 20: umbrales de evaluación, masas de referencia por sexo y edad, y transporte manual (empuje / tracción).", { x: 7.5, y: 2.6, w: 5.0, h: 1.7, fontFace: BF, fontSize: 14.5, color: P.white, margin: 0, valign: "top" });
   s.addText("RAMP es técnicamente válido para cumplirlo; la Ecuación NIOSH lo complementa.", { x: 7.5, y: 4.5, w: 5.0, h: 1.2, fontFace: QF, italic: true, fontSize: 16, color: P.gray, margin: 0, valign: "top" });
   footer(s);
-  s.addNotes("RAMP (Risk Assessment and Management tool for manual handling Proactively) es una herramienta sueca (KTH / Lund University) para evaluar el riesgo de lesiones musculoesqueléticas por manejo manual de cargas. Evalúa dos módulos: Levantamiento y Transporte/Empuje/Tracción. Considera peso de la carga, frecuencia, postura, distancia de transporte y esfuerzo de empuje/tracción, y clasifica el riesgo en cuatro niveles (verde, amarillo, naranja, rojo), según el módulo.\nAplicación en Ecuador: el D.E. 255, Anexo 3, Art. 20 regula la manipulación de cargas (umbrales de evaluación, masas de referencia por sexo y edad y transporte manual). RAMP es técnicamente válido para cumplirlo; complementariamente puede aplicarse la Ecuación NIOSH. Se profundiza en el Módulo 5.");
+  s.addNotes("RAMP (Risk Assessment and Management tool for manual handling Proactively) es una herramienta sueca (KTH / Lund University) para evaluar el riesgo de lesiones musculoesqueléticas por manejo manual de cargas. Evalúa dos módulos: Levantamiento y Transporte/Empuje/Tracción. Considera peso de la carga, frecuencia, postura, distancia de transporte y esfuerzo de empuje/tracción, y clasifica el riesgo en cuatro niveles (verde, amarillo, naranja, rojo), según el módulo.\nAplicación en Ecuador: el Anexo 3 del AM 196, Art. 20 regula la manipulación de cargas (umbrales de evaluación, masas de referencia por sexo y edad y transporte manual). RAMP es técnicamente válido para cumplirlo; complementariamente puede aplicarse la Ecuación NIOSH. Se profundiza en el Módulo 5.");
 
   // ============ 23. NIOSH ============
   s = pres.addSlide(); bg(s, P.bone);
@@ -761,7 +761,7 @@ const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400
   });
   s.addText("Ing. Héctor Clavijo Ayala  ·  #HablemosClarodeSST", { x: 0.6, y: 6.6, w: 12.13, h: 0.4, fontFace: BF, fontSize: 12, color: P.orange, align: "center", margin: 0 });
   n++;
-  s.addNotes("Referencias del módulo: D.E. 255 (2024) y Anexos 1–3; Código del Trabajo; AM MDT-2024-196; IESS CD 513; INSST NTP 330 (1993); ICONTEC GTC-45 (2012); OSHA 3071 Job Hazard Analysis (2002); OSHA 29 CFR 1910; ISO 45001:2018; Fine (1971); Waters et al. (1993); Lind (2020), RAMP.");
+  s.addNotes("Referencias del módulo: D.E. 255 (2024); Anexos 1–3, expedidos con el AM MDT-2024-196 en desarrollo del D.E. 255; Código del Trabajo; AM MDT-2024-196; IESS CD 513; INSST NTP 330 (1993); ICONTEC GTC-45 (2012); OSHA 3071 Job Hazard Analysis (2002); OSHA 29 CFR 1910; ISO 45001:2018; Fine (1971); Waters et al. (1993); Lind (2020), RAMP.");
 
   require("fs").writeFileSync("dividers.json", JSON.stringify(dividers));
   await pres.writeFile({ fileName: "Modulo_03_Peligros_y_riesgos.pptx" });
