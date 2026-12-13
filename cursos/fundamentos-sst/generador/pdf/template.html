@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>{{TITLE}}</title>
+<style>
+@page { size: A4; margin: 20mm 17mm 20mm 17mm; }
+:root{--navy:#1A2B4A;--or:#E85D26;--bone:#F5F3EF;--sky:#5B8DB8;--coal:#2C2C2C;--gray:#9AA5B4;}
+*{box-sizing:border-box}
+body{font-family:'Montserrat','Noto Color Emoji',sans-serif;color:var(--coal);font-size:9.6pt;line-height:1.5;margin:0}
+.cover{page-break-after:always}
+.cover img{width:100%;border-radius:4px;display:block}
+.meta{margin-top:9mm;display:grid;grid-template-columns:34mm 1fr;gap:2.2mm 5mm;font-size:9.5pt}
+.meta .k{color:var(--gray);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:7.8pt;padding-top:1.2mm}
+.meta .v{color:var(--navy)}
+.ed{margin-top:7mm;padding:3mm 4mm;border-left:3px solid var(--or);background:var(--bone);font-size:8.8pt;color:var(--navy)}
+.toc{margin-top:9mm}
+.toc h3{font-size:9pt;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin:0 0 3mm}
+.toc ol{margin:0;padding-left:0;list-style:none}
+.toc li{margin:1.1mm 0;color:var(--navy)}
+.toc a{color:var(--navy);text-decoration:none}
+h2{font-size:15pt;color:var(--navy);margin:9mm 0 3mm;padding-bottom:1.6mm;border-bottom:2px solid var(--or);break-after:avoid;line-height:1.25}
+h3{font-size:11.2pt;color:var(--navy);margin:6mm 0 2mm;break-after:avoid}
+h4{font-size:10pt;color:var(--sky);margin:4mm 0 1.5mm;break-after:avoid}
+p{margin:0 0 2.4mm}
+ul,ol{margin:0 0 3mm;padding-left:6mm}
+li{margin:.8mm 0}
+b,strong{color:var(--navy)}
+hr{border:none;border-top:1px solid #DDE2E8;margin:6mm 0}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4.5mm;font-size:8.4pt;line-height:1.38;page-break-inside:auto}
+thead{display:table-header-group}
+tr{break-inside:avoid}
+th{background:var(--navy);color:#fff;text-align:left;padding:1.8mm 2.2mm;font-weight:700}
+th b{color:#fff}
+td{padding:1.6mm 2.2mm;border-bottom:1px solid #E3E6EA;vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--bone)}
+.callout{display:flex;gap:3mm;padding:3mm 4mm;margin:3mm 0 4.5mm;border-radius:3px;border-left:3px solid var(--sky);background:#EEF3F8;break-inside:avoid}
+.callout .ic{font-size:11pt;line-height:1.3}
+.callout .cb{flex:1}
+.callout .cb p:last-child,.callout .cb ul:last-child{margin-bottom:0}
+.callout.orange_bg{background:#FCEDE5;border-left-color:var(--or)}
+.callout.gray_bg{background:#F2F2F0;border-left-color:var(--gray)}
+.callout.yellow_bg{background:#FBF5E0;border-left-color:#D9A400}
+.callout.red_bg{background:#FBEAEA;border-left-color:#C0392B}
+.callout.green_bg{background:#ECF5EE;border-left-color:#3C8D5A}
+.cols{display:flex;gap:6mm;margin:2mm 0 4mm}
+.col{flex:1;min-width:0}
+em,i{color:#555}
+a{color:var(--sky)}
+.fin{margin-top:10mm;font-size:8pt;color:var(--gray);border-top:1px solid #DDE2E8;padding-top:3mm}
+</style></head><body>
+<section class="cover">
+<img src="{{BANNER}}" alt="">
+<div class="meta">
+<div class="k">Módulo</div><div class="v"><b>{{N}} de 10</b> · {{SUB}}</div>
+<div class="k">Duración</div><div class="v">{{HORAS}} horas · curso virtual de 40 horas</div>
+<div class="k">Normativa</div><div class="v">{{NORM}}</div>
+<div class="k">Objetivo</div><div class="v">{{OBJ}}</div>
+<div class="k">Autor</div><div class="v">Ing. Héctor Clavijo Ayala · Ingeniero en SST</div>
+</div>
+<div class="ed"><b>Material del alumno</b> · edición diciembre 2026 · Nota mínima de aprobación de la evaluación: 7/10.</div>
+<nav class="toc"><h3>Contenido</h3><ol>{{TOC}}</ol></nav>
+</section>
+<main>
+{{BODY}}
+</main>
+<div class="fin">Curso «Fundamentos de Seguridad y Salud en el Trabajo» · Ing. Héctor Clavijo Ayala · Material de uso exclusivo para los participantes del curso.</div>
+</body></html>

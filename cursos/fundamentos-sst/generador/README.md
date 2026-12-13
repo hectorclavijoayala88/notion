@@ -53,3 +53,13 @@ python3 transitions.py Modulo_01_Fundamentos_SST.pptx M1_final.pptx
 
 - 43 diapositivas (antes 33). Se añadió la plantilla `concept()` (igual que M3–M5) y 11 diapositivas de concepto: Anexos 1, 2 y 3; responsables de SST (D.E. 255, Arts. 18–21); organismos paritarios (Arts. 30–34, con el caso de 10 trabajadores); AT (CD 513, Art. 11), EP (Art. 6), IT (Arts. 20–25), IPP (Arts. 28–32), IPT (Arts. 33–35) e IPA (Arts. 36–39). La tabla de prestaciones queda como referencia rápida.
 - Correcciones verificadas en los textos: EP «que producen o no incapacidad laboral»; tope de la IPP con dos cifras (Art. 32: 100 SBU; Disposición Final Segunda: 50 SBU); derogatoria con la salvedad de las Transitorias Décima Segunda y Décima Tercera; avisos e índices son trámites del IESS, no registros del SUT; se retiraron FEMO y «Sistema de Gestión del IESS» (la CD 513 derogó el SART); los Anexos 1–3 se citan como expedidos con el AM MDT-2024-196 en desarrollo del D.E. 255; caso renombrado a Industrias del Litoral S.A.
+
+## PDF del alumno (desde Notion)
+
+`generador/pdf/` convierte el contenido de cada página de Notion en el PDF del alumno:
+
+1. Guardar el texto devuelto por `notion-fetch` como `mN.md` y el banner como `banner_m0N.png`.
+2. `python3 conv.py N` → `mN.html` (quita el bloque del PDF antiguo, las respuestas del instructor y las notas internas de verificación).
+3. `node render.js N` → `mN.pdf` (Chromium/Playwright, A4, pie con número de página).
+
+Los PDF generados están en `pdf_alumno/`.
